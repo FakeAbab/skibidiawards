@@ -1557,6 +1557,29 @@
             }
         }
 
+        function handleZiomekError(imgEl) {
+            const fallbacks = [
+                'slimakajki/ziomeczeknaprawiony.png',
+                'slimakajki/ziomeczeknaprawiony.jpg',
+                'slimakajki/ziomeczeknaprawiony.webp',
+                'slimakajki/ziomeczeknaprawiony.gif',
+                'slimakajki/ziomeczekfinal.png',
+                'slimakajki/ziomeczekfinal.jpg',
+                'ziomeczeknaprawiony.png',
+                'ziomeczekfinal.png'
+            ];
+            const idx = parseInt(imgEl.getAttribute('data-zf-idx') || '0', 10) + 1;
+            if (idx < fallbacks.length) {
+                imgEl.setAttribute('data-zf-idx', String(idx));
+                imgEl.src = fallbacks[idx];
+            } else {
+                imgEl.style.display = 'none';
+                if (imgEl.parentElement) {
+                    imgEl.parentElement.innerHTML = '<div style="width:220px;height:260px;display:flex;align-items:center;justify-content:center;border:2px dashed #FF5555;color:#FF8888;font-family:\'Courier New\',monospace;font-size:12px;text-align:center;padding:8px;">Brak pliku<br>slimakajki/ziomeczeknaprawiony.png</div>';
+                }
+            }
+        }
+
         function renderMediaElement(mediaSrc, fallbackLabel) {
             if (!mediaSrc) {
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
@@ -1945,7 +1968,7 @@
                         <div class="dj-stage-column">
                             <div class="dj-and-bars-row">
                                 <div class="dj-artwork-wrap">
-                                    <img id="ziomek-speaker-img" src="slimakajki/ziomeczekfinal.png" alt="Ziomek z głośnikiem">
+                                    <img id="ziomek-speaker-img" src="slimakajki/ziomeczeknaprawiony.png" data-zf-idx="0" alt="Ziomek z głośnikiem" onerror="handleZiomekError(this)">
                                 </div>
 
                                 <div class="horizontal-eq-bars">
