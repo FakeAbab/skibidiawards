@@ -356,13 +356,13 @@
             font-size: 13px;
         }
 
+        /* Jednolite tło #000033 za ziomkiem i paskami, bez ramek psujących transparentne tło */
         .dj-stage-column {
             display: flex;
             flex-direction: column;
             align-items: stretch;
             background-color: #000033;
             padding: 6px;
-            border: 2px inset #444488;
         }
 
         .dj-and-bars-row {
@@ -379,7 +379,7 @@
             z-index: 3;
             flex-shrink: 0;
             line-height: 0;
-            background-color: #000033;
+            background-color: transparent;
         }
 
         .dj-artwork-wrap img {
@@ -387,6 +387,7 @@
             max-width: 100%;
             height: auto;
             display: block;
+            background-color: transparent;
             image-rendering: pixelated;
         }
 
@@ -500,6 +501,7 @@
             text-transform: uppercase;
         }
 
+        /* Puste akwarium na dole */
         .paint-aquarium-canvas {
             position: relative;
             width: 100%;
@@ -508,31 +510,6 @@
             border: 4px solid #000000;
             overflow: hidden;
             box-sizing: border-box;
-        }
-
-        .bubble-dot {
-            position: absolute;
-            bottom: 32px;
-            border: 2px solid #FFFFFF;
-            background-color: rgba(255, 255, 255, 0.45);
-            border-radius: 50%;
-            animation: floatBubbleUp 4.8s infinite ease-in;
-            pointer-events: none;
-        }
-
-        @keyframes floatBubbleUp {
-            0%   { transform: translateY(0) scale(0.7); opacity: 0.9; }
-            50%  { transform: translateY(-95px) translateX(7px) scale(1); opacity: 0.85; }
-            100% { transform: translateY(-205px) translateX(-5px) scale(1.2); opacity: 0; }
-        }
-
-        @keyframes fishBob {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-6px); }
-        }
-
-        .paint-fish-bob {
-            animation: fishBob 3.2s infinite ease-in-out;
         }
 
         @keyframes retroSpin {
@@ -629,7 +606,7 @@
         }
 
         /* ==============================================================
-           SYSTEM GŁOSOWANIA: TRYB KOMPAKTOWY ORAZ TRYB MEDIA + PASEK Z AWATAREM
+           SYSTEM GŁOSOWANIA: TRYB KOMPAKTOWY, TRYB MEDIA + AWATAR ORAZ LISTA HONORABLE MENTION
            ============================================================== */
         .nominees-grid-6 {
             display: grid;
@@ -744,9 +721,10 @@
             border-color: #FFCC00;
         }
 
+        /* Wspólne, stałe skalowanie awatarów dla wszystkich pozycji i listy */
         .user-avatar-slot {
-            width: 42px;
-            height: 42px;
+            width: 46px;
+            height: 46px;
             flex-shrink: 0;
             background-color: #111144;
             border: 2px inset #8888CC;
@@ -756,14 +734,47 @@
             overflow: hidden;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 14px;
             color: #00FFFF;
+            position: relative;
         }
 
         .user-avatar-slot img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Podzielony awatar 50/50 dla duetu (np. Solnik + Nieintereresie) */
+        .user-avatar-slot.split-avatar {
+            display: flex;
+            flex-direction: row;
+            gap: 0;
+        }
+
+        .split-avatar-half {
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            position: relative;
+        }
+
+        .split-avatar-half:first-child {
+            border-right: 1px solid #8888CC;
+            box-sizing: border-box;
+        }
+
+        .split-avatar-half img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
             display: block;
         }
 
@@ -813,6 +824,89 @@
 
         .nominee-selected .compact-title {
             color: #FFFF00;
+        }
+
+        .hm-dropdown-panel {
+            max-width: 680px;
+            margin: 22px auto;
+            background-color: #000022;
+            border: 3px outset #6666CC;
+            padding: 18px;
+        }
+
+        .hm-select-control {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 12px;
+            font-size: 16px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            background-color: #FFFFFF;
+            color: #000000;
+            border: 3px inset #808080;
+            cursor: pointer;
+        }
+
+        .hm-selected-row {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background-color: #000044;
+            border: 3px ridge #FFCC00;
+            padding: 10px 14px;
+        }
+
+        .hm-selected-nick {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFFF00;
+            font-family: Arial, Helvetica, sans-serif;
+            word-break: break-word;
+        }
+
+        .hm-quick-list {
+            margin-top: 16px;
+            max-height: 230px;
+            overflow-y: auto;
+            border: 2px inset #555599;
+            background-color: #000018;
+            padding: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 6px;
+        }
+
+        .hm-quick-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 7px;
+            background-color: #000033;
+            border: 2px outset #444488;
+            cursor: pointer;
+            font-size: 13px;
+            color: #00FFFF;
+            text-align: left;
+        }
+
+        .hm-quick-item:hover {
+            border-color: #FFFF00;
+            background-color: #000055;
+        }
+
+        .hm-quick-item.active {
+            background-color: #660000;
+            border-style: inset;
+            border-color: #FFCC00;
+            color: #FFFF00;
+            font-weight: bold;
+        }
+
+        .hm-quick-item .user-avatar-slot {
+            width: 32px;
+            height: 32px;
+            font-size: 11px;
         }
 
         /* Modal ładowania i blokady Avast Antivirus */
@@ -919,7 +1013,7 @@
     <div id="creator-editor-modal" class="retro-overlay-modal">
         <div style="background-color: #000044; border: 4px ridge #FFCC00; padding: 20px; width: 520px; max-width: 94vw; color: #FFFFFF; font-family: 'Courier New', monospace;">
             <div style="background-color: #FFCC00; color: #000000; font-weight: bold; padding: 5px 8px; margin-bottom: 12px; display: flex; justify-content: space-between;">
-                <span>🎛️ EDYTOR TŁA I DŹWIĘKU - XAB SIDE STUDIO 2006</span>
+                <span>🎛️ EDYTOR TŁA I DŹWIĘKU - SKIBIDI AKWRM STUDIO 2006</span>
                 <span style="cursor:pointer;" onclick="closeCreatorModal()">[X]</span>
             </div>
 
@@ -959,10 +1053,10 @@
         <div id="incoming-box"></div>
     </div>
 
-    <!-- Firebase SDK -->
+    <!-- Firebase SDK + Licznik odwiedzin i online -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue, push, onDisconnect } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, set, onValue, push, onDisconnect, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA1cuClvpiH7AUkamV7KKiau6BNAlmfC88",
@@ -978,6 +1072,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
+        // Licznik osób online teraz
         const activeConnRef = push(ref(db, 'status/online'));
         set(activeConnRef, true);
         onDisconnect(activeConnRef).remove();
@@ -990,23 +1085,123 @@
                 onlineEl.textContent = `${count} ${count === 1 ? 'osoba' : (count < 5 ? 'osoby' : 'osób')}`;
             }
         });
+
+        // Stabilny licznik odwiedzin strony w Firebase Realtime Database
+        const visitsRef = ref(db, 'stats/visits');
+        const alreadyCounted = sessionStorage.getItem('skibidi_visited');
+
+        if (!alreadyCounted) {
+            runTransaction(visitsRef, (currentValue) => {
+                const base = typeof currentValue === 'number' && currentValue >= 29 ? currentValue : 29;
+                return base + 1;
+            }).then(() => {
+                sessionStorage.setItem('skibidi_visited', '1');
+            }).catch(() => {});
+        }
+
+        onValue(visitsRef, (snapshot) => {
+            const val = snapshot.val();
+            const count = typeof val === 'number' ? val : 29;
+            const formatted = String(count).padStart(7, '0');
+            if (typeof window.setVisitCounterDisplay === 'function') {
+                window.setVisitCounterDisplay(formatted);
+            }
+        });
     </script>
 
     <script>
         /* ============================================================================
-           SŁOWNIK AWATARÓW UŻYTKOWNIKÓW (wszystkie .png, małymi literami)
+           LISTA OSÓB DO HONORABLE MENTION — wyświetlane nicki bez zmian,
+           ścieżki plików awatarów małymi literami (np. tomczer. -> tomczer.png)
+           ============================================================================ */
+        const honorableMentionPeople = [
+            "Solnik",
+            "Adi",
+            "The_Szczuren",
+            "Slimakju",
+            "PioterParkur",
+            "GIGNAC",
+            "tytusek",
+            "SzalanSzop",
+            "_xis_",
+            "PeliSreli",
+            "Japkensik",
+            "Ajczok",
+            "Radzimir",
+            "Krikat",
+            "Kakashi",
+            "mrozx",
+            "xoceezz",
+            "fuzziak",
+            "malgi913",
+            "Rimuru Tokisraki",
+            "CyberNat2000",
+            "nvnxa",
+            "Kosak",
+            "Axyd",
+            "NibyFritz",
+            "Darkingsh",
+            "urzytkownik0",
+            "Tupiko",
+            "zeek",
+            "szeregowy_jebadełko",
+            "czorny",
+            "GioGio",
+            "Unikaki",
+            "sajdek$3",
+            "dzikus33k",
+            "1maatiq",
+            "KiraNe",
+            "Dżoni",
+            "młody imbir",
+            "Kar_czoch",
+            "nieintereresie",
+            "ruv",
+            "Mleczykox",
+            "vain",
+            "Essasito",
+            "Never_mind",
+            "tomczer.",
+            "karmel",
+            "cisza",
+            "Piopio",
+            "Balas",
+            "Gowbi",
+            "Kulin06",
+            "xAbab",
+            "kars00wnik",
+            "sajdek3",
+            "SCpl"
+        ];
+
+        function toLowerFilePath(path) {
+            return String(path || '').toLowerCase();
+        }
+
+        function sanitizeFileBaseName(rawName) {
+            return String(rawName || '')
+                .toLowerCase()
+                .replace(/\./g, '');
+        }
+
+        function getNickAvatarPath(nick) {
+            return `slimakajki/${sanitizeFileBaseName(nick)}.png`;
+        }
+
+        /* ============================================================================
+           SŁOWNIK AWATARÓW UŻYTKOWNIKÓW — wszystkie ścieżki małymi literami
            ============================================================================ */
         const userAvatars = {
             'rimuru': 'slimakajki/rimuru tokisaki.png',
             'slimaq': 'slimakajki/slimaq.png',
             'slimaq_2': 'slimakajki/slimaq_2.png',
             'cybernat2000': 'slimakajki/cybernat.png',
-            'xabab': '',
+            'xabab': 'slimakajki/xabab.png',
             'cydi': 'slimakajki/cydi.png',
             'pioterparkur': 'slimakajki/pioterparkur.png',
             'ajczok': 'slimakajki/ajczok.png',
             'ajczok_2': 'slimakajki/ajczok_2.png',
-            'solnik_nieintereresie': 'slimakajki/solnik.png',
+            'solnik_nieintereresie': ['slimakajki/solnik.png', 'slimakajki/nieintereresie.png'],
             'nieintereresie': 'slimakajki/nieintereresie.png',
             'peli': 'slimakajki/peli.png',
             'the_szczuren': 'slimakajki/the_szczuren.png',
@@ -1016,6 +1211,7 @@
             'dzikus33k': 'slimakajki/dzikus33k.png',
             'maxrell': '',
             'kulik': '',
+            'scpl': 'slimakajki/scpl.png',
             'solnik': 'slimakajki/solnik.png',
             'tata_parkura': '',
             'dziadek_piopio': '',
@@ -1057,7 +1253,7 @@
                     { id: 'c2_3', name: 'Jaja w Tropikach', media: '' },
                     { id: 'c2_4', name: 'Setki bobrów', media: '' },
                     { id: 'c2_5', name: 'Buddy', media: '' },
-                    { id: 'c2_6', name: 'Ajczok Movie (SpongeBob)', media: '' }
+                    { id: 'c2_6', name: 'Ajczok Movie SpongeBob', media: '' }
                 ]
             },
             {
@@ -1106,7 +1302,7 @@
                 id: 6,
                 name: "GOTY",
                 layout: "compact",
-                description: "Game of the Year (tylko tegoroczne tytuły).",
+                description: "Game of the Year tylko tegoroczne tytuły.",
                 nominees: [
                     { id: 'c6_1', name: 'Mewgenics', media: '' },
                     { id: 'c6_2', name: 'Resident Evil Requiem', media: '' },
@@ -1163,10 +1359,10 @@
                 nominees: [
                     { id: 'c10_1', name: 'Sobiechy:', userLabel: 'The_Szczuren', userKey: 'the_szczuren', media: 'slimakajki/gener1.png' },
                     { id: 'c10_2', name: 'Kebab + Warka Strong + Ninjago', userLabel: 'Ruv', userKey: 'ruv', media: 'slimakajki/gener2.png' },
-                    { id: 'c10_3', name: 'Nie interere sie (1000 dni temu)', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener3.png' },
+                    { id: 'c10_3', name: 'Nie interere sie 1000 dni temu', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener3.png' },
                     { id: 'c10_4', name: 'Narazie kupuje kwiaty jej', userLabel: 'Nataniel', userKey: 'nataniel', media: 'slimakajki/gener4.png' },
                     { id: 'c10_5', name: 'Generacyjna wiadomość #5', userLabel: 'Gener5', userKey: '', media: 'slimakajki/gener5.png' },
-                    { id: 'c10_6', name: 'Kto sponsoruje grilla (parkur 100%)', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener6.png' }
+                    { id: 'c10_6', name: 'Kto sponsoruje grilla parkur 100%', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener6.png' }
                 ]
             },
             {
@@ -1176,7 +1372,7 @@
                 description: "Postacie o statusie absolutnej legendy.",
                 nominees: [
                     { id: 'c11_1', name: 'Maxrell', userKey: 'maxrell', media: '' },
-                    { id: 'c11_2', name: 'Kulik', userKey: 'kulik', media: '' },
+                    { id: 'c11_2', name: 'SCpl', userKey: 'scpl', media: '' },
                     { id: 'c11_3', name: 'Solnik', userKey: 'solnik', media: '' },
                     { id: 'c11_4', name: 'Tata parkura', userKey: 'tata_parkura', media: '' },
                     { id: 'c11_5', name: 'Dziadek piopio', userKey: 'dziadek_piopio', media: '' },
@@ -1242,12 +1438,12 @@
             {
                 id: 16,
                 name: "HONORABLE MENTION",
-                layout: "text-input",
-                description: "Wpisz poniżej swoją własną propozycję wyróżnienia honorowego!"
+                layout: "person-dropdown",
+                description: "Wybierz osobę z listy na wyróżnienie honorowe!"
             },
             {
                 id: 17,
-                name: "Serce Skibidi [nagroda główna]",
+                name: "Serce Skibidi nagroda główna",
                 layout: "media-bar",
                 description: "Najważniejsza nagroda całej gali Skibidi Awards!",
                 nominees: [
@@ -1273,11 +1469,17 @@
             biedronkaLoaded: false
         };
 
-        let realVisitCount = 'ŁADOWANIE';
+        let realVisitCount = '0000029';
         let sfxToggle = 0;
         let returnSoundIndex = 1;
         let isTransitioning = false;
         let biedronkaTimer = null;
+
+        window.setVisitCounterDisplay = function (formattedVal) {
+            realVisitCount = formattedVal;
+            const counterEl = document.getElementById('visit-counter-display');
+            if (counterEl) counterEl.textContent = realVisitCount;
+        };
 
         // Północ 6 grudnia 2026 czasu polskiego (CET = UTC+1 -> 2026-12-05T23:00:00Z)
         const STASIAJKI_TARGET_MS = Date.UTC(2026, 11, 5, 23, 0, 0, 0);
@@ -1380,29 +1582,6 @@
                 requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
-        }
-
-        async function updateRealVisitCounter() {
-            try {
-                const alreadyCounted = sessionStorage.getItem('skibidi_visited');
-                const endpoint = alreadyCounted
-                    ? 'https://api.counterapi.dev/v1/fakeabab-skibidiawards/visits'
-                    : 'https://api.counterapi.dev/v1/fakeabab-skibidiawards/visits/up';
-
-                const res = await fetch(endpoint);
-                const data = await res.json();
-                if (data && typeof data.count === 'number') {
-                    sessionStorage.setItem('skibidi_visited', '1');
-                    realVisitCount = String(data.count).padStart(7, '0');
-                } else {
-                    realVisitCount = '0000029';
-                }
-            } catch (e) {
-                realVisitCount = '0000029';
-            }
-
-            const counterEl = document.getElementById('visit-counter-display');
-            if (counterEl) counterEl.textContent = realVisitCount;
         }
 
         function getActiveAudioSource() {
@@ -1563,11 +1742,9 @@
                 'slimakajki/ziomeczeknaprawiony.jpg',
                 'slimakajki/ziomeczeknaprawiony.webp',
                 'slimakajki/ziomeczeknaprawiony.gif',
-                'slimakajki/ziomeczekfinal.png',
-                'slimakajki/ziomeczekfinal.jpg',
-                'ziomeczeknaprawiony.png',
-                'ziomeczekfinal.png'
-            ];
+                'ziomeczeknaprawiony.png'
+            ].map(toLowerFilePath);
+
             const idx = parseInt(imgEl.getAttribute('data-zf-idx') || '0', 10) + 1;
             if (idx < fallbacks.length) {
                 imgEl.setAttribute('data-zf-idx', String(idx));
@@ -1585,15 +1762,15 @@
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
             }
 
-            const lower = mediaSrc.toLowerCase();
-            if (lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov')) {
-                return `<video src="${mediaSrc}" controls loop playsinline onclick="event.stopPropagation()"></video>`;
+            const lowerPath = toLowerFilePath(mediaSrc);
+            if (lowerPath.endsWith('.mp4') || lowerPath.endsWith('.webm') || lowerPath.endsWith('.mov')) {
+                return `<video src="${lowerPath}" controls loop playsinline onclick="event.stopPropagation()"></video>`;
             }
 
-            const dotIdx = mediaSrc.lastIndexOf('.');
-            const basePath = dotIdx > -1 ? mediaSrc.slice(0, dotIdx) : mediaSrc;
+            const dotIdx = lowerPath.lastIndexOf('.');
+            const basePath = dotIdx > -1 ? lowerPath.slice(0, dotIdx) : lowerPath;
             const candidates = [
-                mediaSrc,
+                lowerPath,
                 `${basePath}.png`,
                 `${basePath}.jpg`,
                 `${basePath}.jpeg`,
@@ -1624,7 +1801,7 @@
                     const list = JSON.parse(decodeURIComponent(raw));
                     if (idx < list.length) {
                         imgEl.setAttribute('data-fallback-idx', String(idx));
-                        imgEl.src = list[idx];
+                        imgEl.src = toLowerFilePath(list[idx]);
                         return;
                     }
                 } catch (e) {}
@@ -1637,22 +1814,19 @@
         }
 
         function handleAvatarError(imgEl, initials) {
-            const currentSrc = imgEl.getAttribute('src') || '';
+            const currentSrc = toLowerFilePath(imgEl.getAttribute('src') || '');
             const attempt = parseInt(imgEl.getAttribute('data-av-attempt') || '0', 10);
             const match = currentSrc.match(/^(.*\/)([^/]+)(\.[^.]+)$/);
 
             if (match) {
-                const folder = match[1];
-                const baseName = match[2];
-                const ext = match[3];
+                const folder = match[1].toLowerCase();
+                const baseName = sanitizeFileBaseName(match[2]);
                 const alternatives = [
                     `${folder}${baseName}.png`,
                     `${folder}${baseName}.jpg`,
                     `${folder}${baseName}.jpeg`,
                     `${folder}${baseName}.gif`,
-                    `${folder}${baseName.charAt(0).toUpperCase() + baseName.slice(1)}${ext}`,
-                    `${folder}${baseName.charAt(0).toUpperCase() + baseName.slice(1)}.png`,
-                    `${folder}${baseName.charAt(0).toUpperCase() + baseName.slice(1)}.jpg`
+                    `${folder}${baseName}.webp`
                 ];
                 const uniqueAlts = [...new Set(alternatives)].filter(u => u !== currentSrc);
 
@@ -1664,8 +1838,42 @@
             }
 
             if (imgEl.parentElement) {
-                imgEl.parentElement.innerHTML = `<span>${initials}</span>`;
+                imgEl.parentElement.innerHTML = `<span title="Placeholder awatara">${initials}</span>`;
             }
+        }
+
+        function renderAvatarWithFallback(avatarSrc, label) {
+            const safeLabel = (label || 'Avatar').replace(/"/g, '&quot;');
+
+            if (Array.isArray(avatarSrc) && avatarSrc.length >= 2) {
+                const leftPath = toLowerFilePath(avatarSrc[0]);
+                const rightPath = toLowerFilePath(avatarSrc[1]);
+                const parts = safeLabel.split('+').map(s => s.trim());
+                const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+                const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+
+                return `
+                    <div class="user-avatar-slot split-avatar" title="${safeLabel}">
+                        <div class="split-avatar-half">
+                            <img src="${leftPath}" alt="${parts[0] || 'Lewy'}" onerror="handleAvatarError(this, '${initLeft}')">
+                        </div>
+                        <div class="split-avatar-half">
+                            <img src="${rightPath}" alt="${parts[1] || 'Prawy'}" onerror="handleAvatarError(this, '${initRight}')">
+                        </div>
+                    </div>
+                `;
+            }
+
+            const initials = (label || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+            if (!avatarSrc) {
+                return `<div class="user-avatar-slot" title="${safeLabel}"><span>${initials}</span></div>`;
+            }
+            const lowerAvatarSrc = toLowerFilePath(avatarSrc);
+            return `
+                <div class="user-avatar-slot" title="${safeLabel}">
+                    <img src="${lowerAvatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                </div>
+            `;
         }
 
         function buildHtmlForCurrentState() {
@@ -1815,23 +2023,61 @@
                 const selectedId = state.votes[cat.id];
                 let bodyHtml = '';
 
-                if (cat.layout === 'text-input') {
-                    const currentVal = state.customTextVotes[cat.id] || '';
+                if (cat.layout === 'person-dropdown') {
+                    const selectedNick = state.customTextVotes[cat.id] || '';
+                    const optionsHtml = honorableMentionPeople.map((nick) => {
+                        const isSel = selectedNick === nick;
+                        return `<option value="${nick.replace(/"/g, '&quot;')}" ${isSel ? 'selected' : ''}>${nick}</option>`;
+                    }).join('');
+
+                    const previewAvatar = selectedNick ? renderAvatarWithFallback(getNickAvatarPath(selectedNick), selectedNick) : '';
+                    const previewBlock = selectedNick
+                        ? `
+                            <div class="hm-selected-row">
+                                ${previewAvatar}
+                                <div>
+                                    <div style="font-size: 11px; color: #00FFFF; font-family: 'Courier New', monospace;">WYBRANA OSOBA:</div>
+                                    <div class="hm-selected-nick">★ ${selectedNick}</div>
+                                </div>
+                            </div>
+                        `
+                        : `
+                            <div class="hm-selected-row" style="opacity: 0.75;">
+                                <div class="user-avatar-slot"><span>?</span></div>
+                                <div style="color: #BBBBDD; font-family: 'Courier New', monospace; font-size: 13px;">
+                                    Nie wybrano jeszcze nikogo z listy.
+                                </div>
+                            </div>
+                        `;
+
+                    const quickListHtml = honorableMentionPeople.map((nick) => {
+                        const activeClass = selectedNick === nick ? 'active' : '';
+                        const safeEscaped = nick.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        return `
+                            <button type="button" class="hm-quick-item ${activeClass}" onclick="selectHonorablePerson('${safeEscaped}')">
+                                ${renderAvatarWithFallback(getNickAvatarPath(nick), nick)}
+                                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${nick}</span>
+                            </button>
+                        `;
+                    }).join('');
+
                     bodyHtml = `
-                        <div style="max-width: 640px; margin: 26px auto; background-color: #000022; border: 3px inset #6666CC; padding: 20px; text-align: center;">
-                            <label for="honorable-input" style="display: block; color: #FFFF00; font-family: 'Courier New', monospace; font-weight: bold; font-size: 15px; margin-bottom: 12px;">
-                                ✍️ WPISZ SWOJE WYRÓŻNIENIE HONOROWE:
+                        <div class="hm-dropdown-panel">
+                            <label for="hm-person-select" style="display: block; color: #FFFF00; font-family: 'Courier New', monospace; font-weight: bold; font-size: 15px; margin-bottom: 10px;">
+                                📋 ROZWIŃ LISTĘ OSÓB:
                             </label>
-                            <input
-                                type="text"
-                                id="honorable-input"
-                                value="${currentVal.replace(/"/g, '&quot;')}"
-                                oninput="updateCustomTextVote(${cat.id}, this.value)"
-                                placeholder="Wpisz osobę, akcję, cytat lub cokolwiek uważasz..."
-                                style="width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; font-family: Arial, sans-serif; background-color: #FFFFFF; color: #000000; border: 3px inset #808080;"
-                            >
-                            <div style="margin-top: 10px; font-size: 12px; color: #00FF00; font-family: 'Courier New', monospace;">
-                                (Twój wpis zapisuje się automatycznie podczas pisania)
+                            <select id="hm-person-select" class="hm-select-control" onchange="selectHonorablePerson(this.value)">
+                                <option value="">-- Wybierz osobę z listy --</option>
+                                ${optionsHtml}
+                            </select>
+
+                            ${previewBlock}
+
+                            <div style="margin-top: 14px; font-size: 12px; color: #00FFFF; font-family: 'Courier New', monospace;">
+                                Podgląd listy z awatarami (awatar po lewej, nick po prawej — kliknij dowolny wiersz):
+                            </div>
+                            <div class="hm-quick-list">
+                                ${quickListHtml}
                             </div>
                         </div>
                     `;
@@ -1846,9 +2092,6 @@
                             const imgBlock = nom.media
                                 ? `<div class="compact-image-box">${renderMediaElement(nom.media, nom.name)}</div>`
                                 : '';
-                            const subLabel = nom.userLabel
-                                ? `<div style="font-size: 11px; color: #BBBBDD; margin-bottom: 4px;">(${nom.userLabel})</div>`
-                                : '';
 
                             bodyHtml += `
                                 <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
@@ -1856,7 +2099,6 @@
                                     <div class="compact-title">
                                         ${isSelected ? '★ ' + nom.name + ' ★' : nom.name}
                                     </div>
-                                    ${subLabel}
                                     <div style="margin-top: 6px; font-size: 11px; font-family: Arial; color: ${isSelected ? '#00FF00' : '#888888'};">
                                         ${isSelected ? '[ WYBRANO ]' : '[ Kliknij aby wybrać ]'}
                                     </div>
@@ -1864,11 +2106,8 @@
                             `;
                         } else {
                             const avatarSrc = (nom.userKey && userAvatars[nom.userKey]) ? userAvatars[nom.userKey] : '';
-                            const displayNick = nom.userLabel || nom.name;
-                            const initials = displayNick.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
-                            const avatarHtml = avatarSrc
-                                ? `<img src="${avatarSrc}" alt="${displayNick}" onerror="handleAvatarError(this, '${initials}')">`
-                                : `<span>${initials}</span>`;
+                            const avatarLabel = nom.userLabel || nom.name;
+                            const avatarHtml = renderAvatarWithFallback(avatarSrc, avatarLabel);
 
                             let topStageHtml = '';
                             if (cat.id === 12) {
@@ -1879,9 +2118,7 @@
                                 topStageHtml = renderMediaElement(nom.media, nom.name);
                             }
 
-                            const barLabel = (cat.id === 12 || !nom.userLabel)
-                                ? displayNick
-                                : `${nom.name} (${nom.userLabel})`;
+                            const barLabel = nom.name;
 
                             bodyHtml += `
                                 <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
@@ -1890,9 +2127,7 @@
                                     </div>
 
                                     <div class="nominee-bottom-bar">
-                                        <div class="user-avatar-slot" title="${displayNick}">
-                                            ${avatarHtml}
-                                        </div>
+                                        ${avatarHtml}
                                         <div class="nominee-bar-text">
                                             <div class="nominee-bar-title">
                                                 ${isSelected ? '★ ' + barLabel : barLabel}
@@ -1907,7 +2142,7 @@
                     bodyHtml += '</div>';
                 }
 
-                const hasSelection = cat.layout === 'text-input'
+                const hasSelection = cat.layout === 'person-dropdown'
                     ? Boolean((state.customTextVotes[cat.id] || '').trim())
                     : Boolean(selectedId);
 
@@ -1944,9 +2179,9 @@
 
             if (state.view === 'home') {
                 mainContentHtml = `
-                    <!-- 1. MIGAJĄCA RAMKA POWITALNA "WITAJ W XAB SIDE" -->
+                    <!-- 1. MIGAJĄCA RAMKA POWITALNA "WITAJ W SKIBIDI AKWRM" -->
                     <div class="xab-welcome-banner">
-                        <h1>WITAJ W <span>XAB SIDE</span></h1>
+                        <h1>WITAJ W <span>SKIBIDI AKWRM</span></h1>
                         <p>
                             miejscu gdzie dostęp mają sami fajnoludzie (&gt;_◠) ✌️<br>
                             więc jeżeli się tu dostałeś <i>toooo</i> ( ͡~ ͜ʖ ͡°)<br>
@@ -1956,7 +2191,7 @@
                         </p>
                     </div>
 
-                    <!-- 2. ŚRODKOWY UKŁAD: KOMIKS PO LEWEJ | POWIĘKSZONY ZIOMEK + GŁOŚNIK + PASKI + ODTWARZACZ PO PRAWEJ -->
+                    <!-- 2. ŚRODKOWY UKŁAD: KOMIKS PO LEWEJ | ZIOMEK + PASKI + ODTWARZACZ PO PRAWEJ -->
                     <div class="middle-split-grid">
                         <div class="comic-box-wrapper">
                             <div class="comic-title">KOMIKS TYGODNIA</div>
@@ -2008,14 +2243,14 @@
                 let rowsHtml = '';
                 categories.forEach((cat, idx) => {
                     let displayChoice = '---';
-                    if (cat.layout === 'text-input') {
-                        const txt = (state.customTextVotes[cat.id] || '').trim();
-                        displayChoice = txt ? '✍️ ' + txt : '---';
+                    if (cat.layout === 'person-dropdown') {
+                        const chosenPerson = (state.customTextVotes[cat.id] || '').trim();
+                        displayChoice = chosenPerson ? '🌟 ' + chosenPerson : '---';
                     } else {
                         const nomId = state.votes[cat.id];
                         const nom = cat.nominees.find(n => n.id === nomId);
                         if (nom) {
-                            displayChoice = '🏆 ' + nom.name + (nom.userLabel ? ` (${nom.userLabel})` : '');
+                            displayChoice = '🏆 ' + nom.name;
                         }
                     }
 
@@ -2070,7 +2305,7 @@
                                 <img src="slimakajki/tekst-skibidiawards.png" alt="SKIBIDI AWARDS 2006" style="max-width: 100%; height: auto; border: 2px solid #333;">
                             </div>
                             <div style="margin-top: 8px;">
-                                <img src="slimakajki/TEKST-GLOSUJTERAZ.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; height: auto;">
+                                <img src="slimakajki/tekst-glosujteraz.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; height: auto;">
                             </div>
                             <div style="margin-top: 10px; margin-bottom: 6px;">
                                 <span class="header-side-arrow">➡➡</span>
@@ -2127,7 +2362,7 @@
                                     <div style="font-weight: bold; color: #CC0000; border-bottom: 1px dashed #998800; padding-bottom: 3px; margin-bottom: 4px;">
                                         📌 OGŁOSZENIE OD AUTORA:
                                     </div>
-                                    Wielki konkurs na najlepszy nutowy klimat w tle! Kliknij <b>ADD</b> w odtwarzaczu obok ziomka, wrzuć swój plik i przetestuj wizualizację! 🎧🔥
+                                    wrzuć swoje najlepsze zgłoszenie do autora strony na pv! (dc: xAbab)
                                 </div>
 
                                 <svg class="pointer-to-dj" viewBox="0 0 430 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2148,114 +2383,7 @@
                                 <div class="aquarium-header-text">
                                     AKWARIUM DLA TYCH CO ZAGŁOSOWALI
                                 </div>
-                                <div class="paint-aquarium-canvas">
-                                    <svg viewBox="0 0 1060 240" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-                                        <polygon points="120,0 210,0 270,210 160,210" fill="rgba(255,255,255,0.12)"/>
-                                        <polygon points="480,0 590,0 640,210 510,210" fill="rgba(255,255,255,0.10)"/>
-                                        <polygon points="820,0 910,0 960,210 850,210" fill="rgba(255,255,255,0.12)"/>
-
-                                        <path d="M0 202 Q 260 186 540 206 T 1060 196 L 1060 240 L 0 240 Z" fill="#F4C430" stroke="#000000" stroke-width="2.5"/>
-
-                                        <ellipse cx="95" cy="222" rx="9" ry="5" fill="#CC3333" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="185" cy="228" rx="11" ry="5" fill="#8844CC" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="290" cy="218" rx="8" ry="4" fill="#33AA44" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="470" cy="226" rx="12" ry="5" fill="#FF6600" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="640" cy="222" rx="10" ry="5" fill="#CC3333" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="755" cy="229" rx="9" ry="4" fill="#3366CC" stroke="#000" stroke-width="1.5"/>
-                                        <ellipse cx="980" cy="220" rx="11" ry="5" fill="#8844CC" stroke="#000" stroke-width="1.5"/>
-
-                                        <polygon points="150,206 155,216 167,217 158,224 161,235 150,228 139,235 142,224 133,217 145,216" fill="#FF66B2" stroke="#000" stroke-width="1.8"/>
-
-                                        <path d="M685 215 Q 698 196 711 215 Z" fill="#FFF0F5" stroke="#000" stroke-width="1.8"/>
-                                        <line x1="698" y1="201" x2="698" y2="215" stroke="#000" stroke-width="1.2"/>
-                                        <line x1="691" y1="204" x2="695" y2="215" stroke="#000" stroke-width="1.2"/>
-                                        <line x1="705" y1="204" x2="701" y2="215" stroke="#000" stroke-width="1.2"/>
-
-                                        <path d="M45 208 Q 25 130 50 55 Q 72 120 62 208 Z" fill="#7CFC00" stroke="#000" stroke-width="2.2"/>
-                                        <path d="M115 212 Q 90 110 125 28 Q 150 115 134 212 Z" fill="#7CFC00" stroke="#000" stroke-width="2.2"/>
-                                        <path d="M210 206 Q 190 95 225 18 Q 250 110 230 206 Z" fill="#55DD00" stroke="#000" stroke-width="2.2"/>
-                                        <path d="M295 208 Q 278 125 305 55 Q 325 125 312 208 Z" fill="#7CFC00" stroke="#000" stroke-width="2.2"/>
-
-                                        <path d="M345 214 Q 368 165 415 168 Q 465 172 482 214 Z" fill="#888888" stroke="#000" stroke-width="2.2"/>
-                                        <path d="M380 182 Q 405 176 425 184" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-
-                                        <g>
-                                            <rect x="520" y="138" width="76" height="68" fill="#A9A9A9" stroke="#000" stroke-width="2.2"/>
-                                            <rect x="520" y="126" width="14" height="12" fill="#A9A9A9" stroke="#000" stroke-width="2"/>
-                                            <rect x="541" y="126" width="14" height="12" fill="#A9A9A9" stroke="#000" stroke-width="2"/>
-                                            <rect x="562" y="126" width="14" height="12" fill="#A9A9A9" stroke="#000" stroke-width="2"/>
-                                            <rect x="582" y="126" width="14" height="12" fill="#A9A9A9" stroke="#000" stroke-width="2"/>
-                                            <rect x="596" y="114" width="26" height="92" fill="#909090" stroke="#000" stroke-width="2.2"/>
-                                            <polygon points="592,114 609,88 626,114" fill="#CC3333" stroke="#000" stroke-width="2"/>
-                                            <line x1="609" y1="88" x2="609" y2="70" stroke="#000" stroke-width="2"/>
-                                            <polygon points="609,70 628,76 609,82" fill="#FFFF00" stroke="#000" stroke-width="1.5"/>
-                                            <path d="M546 206 L546 174 Q558 160 570 174 L570 206 Z" fill="#111111" stroke="#000" stroke-width="2"/>
-                                            <rect x="530" y="148" width="10" height="14" fill="#222222" stroke="#000" stroke-width="1.5"/>
-                                            <rect x="576" y="148" width="10" height="14" fill="#222222" stroke="#000" stroke-width="1.5"/>
-                                        </g>
-
-                                        <g>
-                                            <rect x="780" y="168" width="64" height="36" fill="#8B4513" stroke="#000" stroke-width="2.2"/>
-                                            <ellipse cx="812" cy="168" rx="28" ry="8" fill="#FFD700" stroke="#000" stroke-width="1.8"/>
-                                            <circle cx="802" cy="165" r="4" fill="#FFFF00" stroke="#000" stroke-width="1.2"/>
-                                            <circle cx="815" cy="163" r="4" fill="#FFFF00" stroke="#000" stroke-width="1.2"/>
-                                            <circle cx="826" cy="166" r="4" fill="#FFFF00" stroke="#000" stroke-width="1.2"/>
-                                            <path d="M778 166 L786 144 Q812 136 838 144 L846 166 Z" fill="#A0522D" stroke="#000" stroke-width="2.2"/>
-                                            <rect x="780" y="168" width="6" height="36" fill="#DAA520" stroke="#000" stroke-width="1.5"/>
-                                            <rect x="838" y="168" width="6" height="36" fill="#DAA520" stroke="#000" stroke-width="1.5"/>
-                                            <rect x="808" y="172" width="8" height="10" fill="#FFD700" stroke="#000" stroke-width="1.5"/>
-                                        </g>
-
-                                        <g>
-                                            <path d="M915 204 L 915 45" stroke="#00AA44" stroke-width="4.5"/>
-                                            <ellipse cx="892" cy="72" rx="24" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                            <ellipse cx="938" cy="88" rx="24" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                            <ellipse cx="890" cy="112" rx="27" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                            <ellipse cx="940" cy="130" rx="26" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                            <ellipse cx="892" cy="155" rx="25" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                            <ellipse cx="938" cy="172" rx="23" ry="7" fill="#00CC55" stroke="#000" stroke-width="1.8"/>
-                                        </g>
-
-                                        <path d="M1010 202 Q 995 120 1020 55 Q 1040 120 1028 202 Z" fill="#66EE00" stroke="#000" stroke-width="2.2"/>
-
-                                        <g class="paint-fish-bob">
-                                            <polygon points="340,78 312,58 318,78 312,98" fill="#FF8C00" stroke="#000" stroke-width="2.2"/>
-                                            <polygon points="365,58 380,42 392,60" fill="#FFA500" stroke="#000" stroke-width="2"/>
-                                            <polygon points="370,96 382,110 390,94" fill="#FFA500" stroke="#000" stroke-width="2"/>
-                                            <ellipse cx="378" cy="78" rx="38" ry="20" fill="#FF7700" stroke="#000" stroke-width="2.4"/>
-                                            <path d="M368 60 Q 362 78 368 96" fill="none" stroke="#FFFF00" stroke-width="3.5"/>
-                                            <path d="M385 59 Q 379 78 385 97" fill="none" stroke="#FFFF00" stroke-width="3.5"/>
-                                            <circle cx="402" cy="73" r="5" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
-                                            <circle cx="404" cy="73" r="2.2" fill="#000000"/>
-                                            <path d="M404 84 Q 410 87 414 82" fill="none" stroke="#000" stroke-width="2"/>
-                                        </g>
-
-                                        <g class="paint-fish-bob" style="animation-delay: 1.1s;">
-                                            <polygon points="755,66 782,48 776,66 782,84" fill="#FF1493" stroke="#000" stroke-width="2.2"/>
-                                            <polygon points="715,48 728,34 740,50" fill="#DA70D6" stroke="#000" stroke-width="2"/>
-                                            <ellipse cx="722" cy="66" rx="34" ry="18" fill="#BA55D3" stroke="#000" stroke-width="2.4"/>
-                                            <circle cx="700" cy="62" r="4.8" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
-                                            <circle cx="698" cy="62" r="2" fill="#000000"/>
-                                            <ellipse cx="689" cy="70" rx="3" ry="2" fill="#FF69B4" stroke="#000" stroke-width="1.5"/>
-                                        </g>
-
-                                        <g class="paint-fish-bob" style="animation-delay: 2.2s;">
-                                            <polygon points="480,115 462,104 466,115 462,126" fill="#FFFF00" stroke="#000" stroke-width="2"/>
-                                            <ellipse cx="502" cy="115" rx="22" ry="12" fill="#1E90FF" stroke="#000" stroke-width="2"/>
-                                            <circle cx="515" cy="112" r="3.5" fill="#FFFFFF" stroke="#000" stroke-width="1.5"/>
-                                            <circle cx="516" cy="112" r="1.5" fill="#000000"/>
-                                        </g>
-                                    </svg>
-
-                                    <div class="bubble-dot" style="left: 14%; width: 10px; height: 10px; animation-duration: 3.6s;"></div>
-                                    <div class="bubble-dot" style="left: 23%; width: 14px; height: 14px; animation-duration: 4.8s; animation-delay: 1s;"></div>
-                                    <div class="bubble-dot" style="left: 41%; width: 9px; height: 9px; animation-duration: 3.9s; animation-delay: 0.5s;"></div>
-                                    <div class="bubble-dot" style="left: 56%; width: 11px; height: 11px; animation-duration: 4.3s; animation-delay: 1.7s;"></div>
-                                    <div class="bubble-dot" style="left: 76%; bottom: 72px; width: 11px; height: 11px; animation-duration: 3.2s; animation-delay: 0.2s;"></div>
-                                    <div class="bubble-dot" style="left: 77.5%; bottom: 72px; width: 15px; height: 15px; animation-duration: 4.1s; animation-delay: 1.3s;"></div>
-                                    <div class="bubble-dot" style="left: 75%; bottom: 72px; width: 8px; height: 8px; animation-duration: 2.9s; animation-delay: 2.1s;"></div>
-                                    <div class="bubble-dot" style="left: 88%; width: 13px; height: 13px; animation-duration: 4.4s; animation-delay: 0.8s;"></div>
-                                </div>
+                                <div class="paint-aquarium-canvas"></div>
                             </div>
                             <div style="margin-top: 10px; font-size: 11px; color: #808080; font-family: Arial, sans-serif;">
                                 Copyright &copy; 2006 SKIBIDI AWARDS TEAM. Wszelkie prawa zastrzeżone. Kopiowanie bez zgody zabronione!
@@ -2391,17 +2519,18 @@
             render();
         }
 
-        function updateCustomTextVote(catId, textValue) {
-            state.customTextVotes[catId] = textValue;
+        function selectHonorablePerson(nick) {
+            state.customTextVotes[16] = nick || '';
+            render();
         }
 
         function nextCategory() {
             const cat = categories[state.currentCategoryIndex];
 
-            if (cat.layout === 'text-input') {
-                const txt = (state.customTextVotes[cat.id] || '').trim();
-                if (!txt) {
-                    alert("Wpisz najpierw swoją propozycję w polu tekstowym!");
+            if (cat.layout === 'person-dropdown') {
+                const chosen = (state.customTextVotes[cat.id] || '').trim();
+                if (!chosen) {
+                    alert("Wybierz najpierw osobę z wysuwanej listy!");
                     return;
                 }
             } else if (!state.votes[cat.id]) {
@@ -2419,9 +2548,9 @@
         function copyVotes() {
             let text = "=== MOJE TYPY - SKIBIDI AWARDS 2006 ===\n";
             categories.forEach((cat, idx) => {
-                if (cat.layout === 'text-input') {
-                    const txt = (state.customTextVotes[cat.id] || '').trim();
-                    text += `${idx + 1}. ${cat.name}: ${txt || 'Brak'}\n`;
+                if (cat.layout === 'person-dropdown') {
+                    const chosen = (state.customTextVotes[cat.id] || '').trim();
+                    text += `${idx + 1}. ${cat.name}: ${chosen || 'Brak'}\n`;
                 } else {
                     const nom = cat.nominees.find(n => n.id === state.votes[cat.id]);
                     text += `${idx + 1}. ${cat.name}: ${nom ? nom.name : 'Brak'}\n`;
@@ -2437,7 +2566,6 @@
 
         // Start
         render();
-        updateRealVisitCounter();
         startHorizontalVisualizerLoop();
     </script>
 </body>
