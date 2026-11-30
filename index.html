@@ -356,12 +356,12 @@
             font-size: 13px;
         }
 
-        /* Jednolite tło #000033 za ziomkiem i paskami, bez ramek psujących transparentne tło */
+        /* Przezroczyste tło w scenie ziomka, żeby nowy PNG z alpha channel wyglądał czysto */
         .dj-stage-column {
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            background-color: #000033;
+            background-color: transparent;
             padding: 6px;
         }
 
@@ -371,7 +371,7 @@
             justify-content: flex-start;
             position: relative;
             min-height: 395px;
-            background-color: #000033;
+            background-color: transparent;
         }
 
         .dj-artwork-wrap {
@@ -388,7 +388,6 @@
             height: auto;
             display: block;
             background-color: transparent;
-            image-rendering: pixelated;
         }
 
         .horizontal-eq-bars {
@@ -401,7 +400,7 @@
             margin-left: -6px;
             z-index: 2;
             padding: 4px 0;
-            background-color: #000033;
+            background-color: transparent;
         }
 
         .h-bar {
@@ -1473,7 +1472,28 @@
         let sfxToggle = 0;
         let returnSoundIndex = 1;
         let isTransitioning = false;
+        let transitionWatchdog = null;
         let biedronkaTimer = null;
+
+        function resetTransitionBoxes() {
+            if (transitionWatchdog) {
+                clearTimeout(transitionWatchdog);
+                transitionWatchdog = null;
+            }
+            isTransitioning = false;
+            const currentBox = document.getElementById('current-box');
+            const incomingBox = document.getElementById('incoming-box');
+            if (currentBox) {
+                currentBox.style.display = 'block';
+            }
+            if (incomingBox) {
+                incomingBox.style.transition = 'none';
+                incomingBox.className = '';
+                incomingBox.innerHTML = '';
+                void incomingBox.offsetWidth;
+                incomingBox.style.transition = '';
+            }
+        }
 
         window.setVisitCounterDisplay = function (formattedVal) {
             realVisitCount = formattedVal;
@@ -1738,11 +1758,10 @@
 
         function handleZiomekError(imgEl) {
             const fallbacks = [
-                'slimakajki/ziomeczeknaprawiony.png',
-                'slimakajki/ziomeczeknaprawiony.jpg',
-                'slimakajki/ziomeczeknaprawiony.webp',
-                'slimakajki/ziomeczeknaprawiony.gif',
-                'ziomeczeknaprawiony.png'
+                'slimakajki/ziomeczekpng.png',
+                'slimakajki/ziomeczekpng.webp',
+                'slimakajki/ziomeczekpng.gif',
+                'ziomeczekpng.png'
             ].map(toLowerFilePath);
 
             const idx = parseInt(imgEl.getAttribute('data-zf-idx') || '0', 10) + 1;
@@ -1752,7 +1771,7 @@
             } else {
                 imgEl.style.display = 'none';
                 if (imgEl.parentElement) {
-                    imgEl.parentElement.innerHTML = '<div style="width:220px;height:260px;display:flex;align-items:center;justify-content:center;border:2px dashed #FF5555;color:#FF8888;font-family:\'Courier New\',monospace;font-size:12px;text-align:center;padding:8px;">Brak pliku<br>slimakajki/ziomeczeknaprawiony.png</div>';
+                    imgEl.parentElement.innerHTML = '<div style="width:220px;height:260px;display:flex;align-items:center;justify-content:center;border:2px dashed #FF5555;color:#FF8888;font-family:\'Courier New\',monospace;font-size:12px;text-align:center;padding:8px;">Brak pliku<br>slimakajki/ziomeczekpng.png</div>';
                 }
             }
         }
@@ -2203,7 +2222,7 @@
                         <div class="dj-stage-column">
                             <div class="dj-and-bars-row">
                                 <div class="dj-artwork-wrap">
-                                    <img id="ziomek-speaker-img" src="slimakajki/ziomeczeknaprawiony.png" data-zf-idx="0" alt="Ziomek z głośnikiem" onerror="handleZiomekError(this)">
+                                    <img id="ziomek-speaker-img" src="slimakajki/ziomeczekpng.png" data-zf-idx="0" alt="Ziomek z głośnikiem" onerror="handleZiomekError(this)">
                                 </div>
 
                                 <div class="horizontal-eq-bars">
@@ -2305,11 +2324,11 @@
                                 <img src="slimakajki/tekst-skibidiawards.png" alt="SKIBIDI AWARDS 2006" style="max-width: 100%; height: auto; border: 2px solid #333;">
                             </div>
                             <div style="margin-top: 8px;">
-                                <img src="slimakajki/tekst-glosujteraz.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; height: auto;">
+                                <img src="slimakajki/tekst-glosujteraz.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; height: auto; cursor: pointer;" onclick="startVoting()">
                             </div>
                             <div style="margin-top: 10px; margin-bottom: 6px;">
                                 <span class="header-side-arrow">➡➡</span>
-                                <button class="retro-btn" onclick="startVoting()">&gt;&gt; KLIKNIJ TUTAJ ABY GŁOSOWAĆ &lt;&lt;</button>
+                                <button type="button" class="retro-btn" onclick="startVoting()">&gt;&gt; KLIKNIJ TUTAJ ABY GŁOSOWAĆ &lt;&lt;</button>
                                 <span class="header-side-arrow">⬅⬅</span>
                             </div>
                             <div style="font-size: 12px; color: #00FF00; font-family: 'Courier New', monospace;">
@@ -2362,6 +2381,7 @@
                                     <div style="font-weight: bold; color: #CC0000; border-bottom: 1px dashed #998800; padding-bottom: 3px; margin-bottom: 4px;">
                                         📌 OGŁOSZENIE OD AUTORA:
                                     </div>
+                                    elo ziomki, nie spamcie na gg z chainami bo banuje z listy! jak macie jakis kozacki pomysl na strone albo beke to pisac śmiało;<br>
                                     wrzuć swoje najlepsze zgłoszenie do autora strony na pv! (dc: xAbab)
                                 </div>
 
@@ -2395,6 +2415,7 @@
         }
 
         function render() {
+            resetTransitionBoxes();
             const currentBox = document.getElementById('current-box');
             currentBox.innerHTML = buildHtmlForCurrentState();
             currentBox.style.display = 'block';
@@ -2402,7 +2423,9 @@
         }
 
         function runBoxedStarWipe(updateStateCallback) {
-            if (isTransitioning) return;
+            if (isTransitioning) {
+                resetTransitionBoxes();
+            }
             isTransitioning = true;
             playAlternatingTransitionSound();
 
@@ -2417,19 +2440,15 @@
             void incomingBox.offsetWidth;
             incomingBox.classList.add('star-wipe-open');
 
-            setTimeout(() => {
+            transitionWatchdog = setTimeout(() => {
                 render();
-                incomingBox.style.transition = 'none';
-                incomingBox.className = '';
-                incomingBox.innerHTML = '';
-                void incomingBox.offsetWidth;
-                incomingBox.style.transition = '';
-                isTransitioning = false;
             }, 1100);
         }
 
         function runSlideReturnWipe(updateStateCallback) {
-            if (isTransitioning) return;
+            if (isTransitioning) {
+                resetTransitionBoxes();
+            }
             isTransitioning = true;
             playReturnCyclingSound();
 
@@ -2444,14 +2463,8 @@
             void incomingBox.offsetWidth;
             incomingBox.classList.add('slide-wipe-open');
 
-            setTimeout(() => {
+            transitionWatchdog = setTimeout(() => {
                 render();
-                incomingBox.style.transition = 'none';
-                incomingBox.className = '';
-                incomingBox.innerHTML = '';
-                void incomingBox.offsetWidth;
-                incomingBox.style.transition = '';
-                isTransitioning = false;
             }, 580);
         }
 
