@@ -134,6 +134,46 @@
             position: relative;
         }
 
+        /* Adnotacja-tutorial na pierwszej kategorii w stylu wczesnych lat 2000 */
+        .early2000s-tutorial-note {
+            background-color: #000024;
+            border: 3px ridge #00FFFF;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.2), 3px 3px 0px #000000;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #FFFFFF;
+        }
+
+        .tutorial-note-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dashed #4488AA;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            color: #FFFF00;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .tutorial-note-body b {
+            color: #00FF00;
+        }
+
+        .tutorial-note-body span.hl-cyan {
+            color: #00FFFF;
+            font-weight: bold;
+        }
+
+        .tutorial-note-body span.hl-gold {
+            color: #FFCC00;
+            font-weight: bold;
+        }
+
         .main-table {
             width: 100%;
             background-color: rgba(0, 0, 102, 0.94);
@@ -155,9 +195,19 @@
             padding: 8px;
         }
 
+        .header-main-logo {
+            max-width: 760px;
+            width: 100%;
+            max-height: 92px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 6px auto 2px auto;
+        }
+
         .header-cta-row {
-            margin-top: 8px;
-            margin-bottom: 4px;
+            margin-top: 6px;
+            margin-bottom: 2px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -962,6 +1012,11 @@
             line-height: 1.1;
             padding: 1px;
             box-sizing: border-box;
+        }
+
+        .user-avatar-slot.wide-label {
+            font-size: 8.5px;
+            letter-spacing: -0.3px;
         }
 
         .user-avatar-slot img {
@@ -1819,7 +1874,8 @@
             isCustomTrackActive: false,
             isMuted: false,
             isPaused: false,
-            biedronkaLoaded: false
+            biedronkaLoaded: false,
+            showCat1Tutorial: true
         };
 
         let realVisitCount = '0000029';
@@ -1829,9 +1885,6 @@
         let transitionWatchdog = null;
         let biedronkaTimer = null;
 
-        /* ============================================================================
-           PŁYNNE WYCISZANIE I WRACANIE MUZYKI W TLE (~1.5s)
-           ============================================================================ */
         let bgFadeFrame = null;
         let bgSavedVolume = 0.6;
         let bgDuckedForMedia = false;
@@ -1905,9 +1958,6 @@
             });
         }
 
-        /* ============================================================================
-           LIGHTBOX + OBSŁUGA WIELU KLIPÓW (np. UNIKAKI)
-           ============================================================================ */
         let lightboxContext = {
             nomineeId: null,
             clipIndex: 0,
@@ -2420,16 +2470,17 @@
             }
         }
 
-        function renderMediaElement(mediaSrc, fallbackLabel, exactExtOnly = false, extraFallbacks = []) {
+        function renderMediaElement(mediaSrc, fallbackLabel, exactExtOnly = false, extraFallbacks = [], extraClass = '') {
             if (!mediaSrc) {
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
             }
 
             const safeLabel = (fallbackLabel || 'Nominacja').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+            const clsAttr = extraClass ? ` class="${extraClass}"` : '';
 
             if (isVideoPath(mediaSrc)) {
                 return `
-                    <video
+                    <video${clsAttr}
                         src="${mediaSrc}"
                         muted
                         loop
@@ -2458,7 +2509,7 @@
             const fallbackAttr = encodeURIComponent(JSON.stringify(uniqueCandidates));
 
             return `
-                <img
+                <img${clsAttr}
                     src="${uniqueCandidates[0]}"
                     data-fallbacks="${fallbackAttr}"
                     data-fallback-idx="0"
@@ -2547,6 +2598,9 @@
             }
 
             if (imgEl.parentElement) {
+                if (fallbackText === 'WSZYSCY') {
+                    imgEl.parentElement.classList.add('wide-label');
+                }
                 imgEl.parentElement.innerHTML = `<span title="Placeholder awatara">${fallbackText}</span>`;
             }
         }
@@ -2574,12 +2628,35 @@
             }
 
             const fallbackText = getFallbackLabelForEntity(label);
+            const wideClass = fallbackText === 'WSZYSCY' ? ' wide-label' : '';
             if (!avatarSrc) {
-                return `<div class="user-avatar-slot" title="${safeLabel}"><span>${fallbackText}</span></div>`;
+                return `<div class="user-avatar-slot${wideClass}" title="${safeLabel}"><span>${fallbackText}</span></div>`;
             }
             return `
-                <div class="user-avatar-slot" title="${safeLabel}">
+                <div class="user-avatar-slot${wideClass}" title="${safeLabel}">
                     <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${fallbackText}')">
+                </div>
+            `;
+        }
+
+        function dismissCat1Tutorial() {
+            state.showCat1Tutorial = false;
+            render();
+        }
+
+        function renderCat1TutorialNote() {
+            if (state.currentCategoryIndex !== 0 || !state.showCat1Tutorial) {
+                return '';
+            }
+            return `
+                <div class="early2000s-tutorial-note">
+                    <div class="tutorial-note-top">
+                        <span>💡 INSTRUKCJA OBSŁUGI KARTY (ZANIM ZACZNIESZ KLIKAĆ NA PAŁĘ)</span>
+                        <button type="button" class="retro-btn-small" style="padding:2px 8px; font-size:11px;" onclick="dismissCat1Tutorial()">✖ UKRYJ</button>
+                    </div>
+                    <div class="tutorial-note-body">
+                        Siema! Żeby nic Ci nie uciekło podczas głosowania — <span class="hl-cyan">górne okienko z obrazkiem albo filmikiem</span> służy do <span class="hl-gold">odpalenia i powiększenia materiału</span> (jak jest filmik z dźwiękiem, kliknij w okienko, żeby otworzyć go z dźwiękiem, a strzałkami przełączysz kolejne ujęcia, jak są). Dopiero <span class="hl-gold">dolny pasek / podpis z nazwą</span> służy do <span class="hl-cyan">oddania głosu</span> (zaznaczy się na czerwono-złoto). Nie pomiń filmików, bo szkoda przegapić! ✌️
+                    </div>
                 </div>
             `;
         }
@@ -2927,6 +3004,8 @@
                             <button class="retro-btn-small" onclick="showHome()">✖ WYJDŹ</button>
                         </div>
 
+                        ${renderCat1TutorialNote()}
+
                         <div style="text-align: center; margin-bottom: 6px; border-bottom: 2px groove #FFCC00; padding-bottom: 6px;">
                             <h1 style="color: #FFCC00; margin: 1px 0; font-size: 23px; text-shadow: 2px 2px #000000; text-transform: uppercase;">
                                 ${cat.name}
@@ -3051,16 +3130,11 @@
                         <div style="text-align: center; border-bottom: 2px solid #FFCC00; padding-bottom: 8px; margin-bottom: 10px;">
                             <span style="background-color: #FF0000; color: #FFF; padding: 2px 6px; font-size: 11px; font-weight: bold;">OFICJALNA KARTA GŁOSOWANIA</span>
                             <h2 style="color: #FFFF00; margin: 6px 0 2px 0;">SKIBIDI AWARDS 2006 - MOJE TYPY</h2>
-                            <span style="font-size: 11px; color: #AAAAAA; font-family: 'Courier New', monospace;">Zrób PrintScreen (PrtScn) i wklej w Painta!</span>
                         </div>
 
                         <table style="width: 100%; border-collapse: collapse;">
                             ${rowsHtml}
                         </table>
-
-                        <div style="text-align: center; margin-top: 12px; font-size: 12px; color: #00FFFF; font-family: 'Courier New', monospace;">
-                            Wygenerowano na: skibidiawards2006.prv.pl
-                        </div>
                     </div>
 
                     <div style="text-align: center; margin-top: 12px;">
@@ -3077,11 +3151,11 @@
                             <div class="marquee-bar">
                                 <marquee scrollamount="6">*** UWAGA! RUSZYŁO OFICJALNE GŁOSOWANIE NA SKIBIDI AWARDS 2006! ODDAJ SWÓJ GŁOS JUŻ TERAZ I POKAŻ KTO RZĄDZI W SIECI! ***</marquee>
                             </div>
-                            <div style="margin-top: 6px;">
-                                ${renderMediaElement('slimakajki/TEKST-SKIBIDIAWARDS.png', 'SKIBIDI AWARDS 2006', true)}
+                            <div>
+                                ${renderMediaElement('slimakajki/TEKST-SKIBIDIAWARDS.png', 'SKIBIDI AWARDS 2006', true, [], 'header-main-logo')}
                             </div>
-                            <div style="margin-top: 4px;">
-                                <img src="slimakajki/TEKST-GLOSUJTERAZ.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; max-height: 54px; height: auto; cursor: pointer;" onclick="startVoting()">
+                            <div style="margin-top: 2px;">
+                                <img src="slimakajki/TEKST-GLOSUJTERAZ.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; max-height: 46px; height: auto; cursor: pointer;" onclick="startVoting()">
                             </div>
                             <div class="header-cta-row">
                                 <span class="header-side-arrow">➡➡</span>
