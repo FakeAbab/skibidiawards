@@ -821,6 +821,44 @@
             display: block;
         }
 
+        .multi-clip-controls {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            right: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .clip-nav-btn {
+            pointer-events: auto;
+            background-color: rgba(0, 0, 40, 0.9);
+            color: #FFFF00;
+            border: 2px outset #FFCC00;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 2px 6px;
+            cursor: pointer;
+        }
+
+        .clip-nav-btn:hover {
+            background-color: #330066;
+            color: #00FFFF;
+        }
+
+        .clip-counter-badge {
+            background-color: rgba(0, 0, 0, 0.82);
+            color: #00FF00;
+            border: 1px solid #5555AA;
+            font-family: "Courier New", monospace;
+            font-size: 10.5px;
+            padding: 1px 5px;
+        }
+
         .media-stage-full-avatar {
             width: 100%;
             height: 100%;
@@ -1140,8 +1178,10 @@
         .lightbox-body {
             padding: 12px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 10px;
             overflow: auto;
             max-height: 76vh;
             background-color: #000014;
@@ -1150,9 +1190,17 @@
         .lightbox-body img,
         .lightbox-body video {
             max-width: 100%;
-            max-height: 70vh;
+            max-height: 62vh;
             object-fit: contain;
             display: block;
+        }
+
+        .lightbox-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
         }
 
         .retro-overlay-modal {
@@ -1435,10 +1483,6 @@
             "Dziadek piopio"
         ];
 
-        function toLowerFilePath(path) {
-            return String(path || '').toLowerCase();
-        }
-
         function sanitizeFileBaseName(rawName) {
             return String(rawName || '')
                 .toLowerCase()
@@ -1581,7 +1625,7 @@
                 description: "Dwie autorskie produkcje w bezpośrednim starciu!",
                 nominees: [
                     { id: 'c7_1', name: '180°', userLabel: 'CyberNat2000', userKey: 'cybernat2000', media: 'slimakajki/180stopni.mp4', exactExtOnly: true },
-                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/fnafpiopios.mp4', extraFallbacks: ['slimakajki/fnafpiopios.mov'] }
+                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/Five_Nights_at_Piopios.mp4', exactExtOnly: true }
                 ]
             },
             {
@@ -1593,7 +1637,7 @@
                     { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
                     { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
                     { id: 'c8_3', name: 'Dzikus33k', userKey: 'dzikus33k', media: '' },
-                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/pioterparkur.jpg', extraFallbacks: ['slimakajki/pioterparkur.png'] },
+                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
                     { id: 'c8_5', name: 'xAbab', userKey: 'xabab', media: '' },
                     { id: 'c8_6', name: 'Peli', userKey: 'peli', media: '' }
                 ]
@@ -1605,7 +1649,7 @@
                 description: "Największy błąd taktyczny w prawdziwym życiu.",
                 nominees: [
                     { id: 'c9_1', name: 'Zmiana płci xd', userLabel: 'CyDi', userKey: 'cydi', media: '' },
-                    { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: '' },
+                    { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
                     { id: 'c9_3', name: 'Donos na biskita', userLabel: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
                     { id: 'c9_4', name: 'Niezdanie matury', userLabel: 'Rimuru Tokisaki', userKey: 'rimuru', media: 'slimakajki/niezdaniematury.jpg', exactExtOnly: true },
                     { id: 'c9_5', name: 'Wyprawa do lasu po ratowanie streaka na tt', userLabel: 'Solnik + Nieintereresie', userKey: 'solnik_nieintereresie', media: '' },
@@ -1622,7 +1666,7 @@
                     { id: 'c10_2', name: 'Kebab + Warka Strong + Ninjago', userLabel: 'Ruv', userKey: 'ruv', media: 'slimakajki/gener2.png' },
                     { id: 'c10_3', name: 'nieintereresie 1000 dni offline', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener3.png' },
                     { id: 'c10_4', name: 'Narazie kupuje kwiaty jej', userLabel: 'Nataniel', userKey: 'nataniel', media: 'slimakajki/gener4.png' },
-                    { id: 'c10_5', name: 'Parkur.', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/gener5.png' },
+                    { id: 'c10_5', name: 'Parkur.', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
                     { id: 'c10_6', name: 'Kto sponsoruje grila', userLabel: 'Balas', userKey: 'balas', media: 'slimakajki/gener6.png' }
                 ]
             },
@@ -1660,8 +1704,15 @@
                 layout: "media-bar",
                 description: "Najlepszy gracz w całym zestawieniu.",
                 nominees: [
-                    { id: 'c13_1', name: 'Unikaki', userKey: 'unikaki', media: '' },
-                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/pioterparkur.jpg', extraFallbacks: ['slimakajki/pioterparkur.png'] },
+                    {
+                        id: 'c13_1',
+                        name: 'Unikaki',
+                        userKey: 'unikaki',
+                        media: 'slimakajki/unikaki1.mp4',
+                        mediaList: ['slimakajki/unikaki1.mp4', 'slimakajki/unikaki2.mp4'],
+                        exactExtOnly: true
+                    },
+                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
                     { id: 'c13_3', name: 'Nataniel', userKey: 'nataniel', media: '' },
                     { id: 'c13_4', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c13_5', name: 'NibyFritz', userKey: 'nibyfritz', media: '' },
@@ -1718,11 +1769,19 @@
             }
         ];
 
+        const nomineeById = {};
+        categories.forEach((cat) => {
+            (cat.nominees || []).forEach((nom) => {
+                nomineeById[nom.id] = nom;
+            });
+        });
+
         let state = {
             view: 'home',
             currentCategoryIndex: 0,
             votes: {},
             customTextVotes: {},
+            clipIndices: { c13_1: 0 },
             currentTrackName: 'ryby2.mp4 - Oryginalny Sound Akwarium 2006',
             isCustomTrackActive: false,
             isMuted: false,
@@ -1737,58 +1796,237 @@
         let transitionWatchdog = null;
         let biedronkaTimer = null;
 
-        function openMediaLightbox(encodedSrc, encodedTitle, isVideo, encodedFallbackSrc = '') {
-            const modal = document.getElementById('media-lightbox-modal');
-            const titleEl = document.getElementById('lightbox-title');
+        /* ============================================================================
+           PŁYNNE WYCISZANIE I WRACANIE MUZYKI W TLE (~1.5s)
+           ============================================================================ */
+        let bgFadeFrame = null;
+        let bgSavedVolume = 0.6;
+        let bgDuckedForMedia = false;
+
+        function getActiveAudioSource() {
+            return state.isCustomTrackActive
+                ? document.getElementById('custom-track-player')
+                : document.getElementById('bg-fish-video');
+        }
+
+        function animateBgVolume(targetVolume, durationMs = 1500, onComplete = null) {
+            const media = getActiveAudioSource();
+            if (!media) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+            if (bgFadeFrame) {
+                cancelAnimationFrame(bgFadeFrame);
+                bgFadeFrame = null;
+            }
+
+            const startVolume = typeof media.volume === 'number' ? media.volume : 0.6;
+            const clampedTarget = Math.max(0, Math.min(1, targetVolume));
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                media.volume = startVolume + (clampedTarget - startVolume) * progress;
+
+                if (progress < 1) {
+                    bgFadeFrame = requestAnimationFrame(step);
+                } else {
+                    media.volume = clampedTarget;
+                    bgFadeFrame = null;
+                    if (typeof onComplete === 'function') onComplete();
+                }
+            }
+
+            bgFadeFrame = requestAnimationFrame(step);
+        }
+
+        function duckBackgroundForMedia() {
+            const media = getActiveAudioSource();
+            if (!media || state.isMuted || state.isPaused) return;
+            if (!bgDuckedForMedia) {
+                bgSavedVolume = media.volume > 0.02 ? media.volume : 0.6;
+                bgDuckedForMedia = true;
+            }
+            animateBgVolume(0, 1500);
+        }
+
+        function restoreBackgroundAfterMedia() {
+            const media = getActiveAudioSource();
+            if (!bgDuckedForMedia) return;
+            bgDuckedForMedia = false;
+            if (!media || state.isMuted || state.isPaused) return;
+            animateBgVolume(bgSavedVolume, 1500);
+        }
+
+        function bindSubmissionVideoFade(videoEl) {
+            if (!videoEl) return;
+            videoEl.addEventListener('play', () => {
+                duckBackgroundForMedia();
+            });
+            videoEl.addEventListener('pause', () => {
+                restoreBackgroundAfterMedia();
+            });
+            videoEl.addEventListener('ended', () => {
+                restoreBackgroundAfterMedia();
+            });
+        }
+
+        /* ============================================================================
+           LIGHTBOX + OBSŁUGA WIELU KLIPÓW (np. UNIKAKI)
+           ============================================================================ */
+        let lightboxContext = {
+            nomineeId: null,
+            clipIndex: 0,
+            fallbackSrc: '',
+            title: '',
+            isVideo: false
+        };
+
+        function isVideoPath(path) {
+            const lower = String(path || '').toLowerCase();
+            return lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
+        }
+
+        function getNomineeClips(nom) {
+            if (!nom) return [];
+            if (Array.isArray(nom.mediaList) && nom.mediaList.length > 0) {
+                return nom.mediaList.slice();
+            }
+            return nom.media ? [nom.media] : [];
+        }
+
+        function cycleNomineeClip(nomineeId, delta, event) {
+            if (event) event.stopPropagation();
+            const nom = nomineeById[nomineeId];
+            const clips = getNomineeClips(nom);
+            if (clips.length <= 1) return;
+
+            const current = state.clipIndices[nomineeId] || 0;
+            const nextIdx = (current + delta + clips.length) % clips.length;
+            state.clipIndices[nomineeId] = nextIdx;
+            render();
+        }
+
+        function renderLightboxBody() {
             const bodyEl = document.getElementById('lightbox-body');
-            if (!modal || !titleEl || !bodyEl) return;
+            const titleEl = document.getElementById('lightbox-title');
+            if (!bodyEl || !titleEl) return;
 
-            const src = decodeURIComponent(encodedSrc || '');
-            const fallbackSrc = decodeURIComponent(encodedFallbackSrc || '');
-            const title = decodeURIComponent(encodedTitle || 'Podgląd');
-            titleEl.textContent = `🔍 PODGLĄD: ${title}`;
+            const nom = lightboxContext.nomineeId ? nomineeById[lightboxContext.nomineeId] : null;
+            const clips = nom ? getNomineeClips(nom) : [];
+            const hasMulti = clips.length > 1;
+            const activeSrc = hasMulti
+                ? clips[lightboxContext.clipIndex % clips.length]
+                : lightboxContext.fallbackSrc;
+            const activeIsVideo = hasMulti ? isVideoPath(activeSrc) : lightboxContext.isVideo;
 
-            if (isVideo) {
-                const safeTitleAttr = title.replace(/"/g, '&quot;').replace(/'/g, "\\'");
-                const safeFallbackAttr = fallbackSrc.replace(/"/g, '&quot;');
-                bodyEl.innerHTML = `
+            const clipSuffix = hasMulti
+                ? ` [${(lightboxContext.clipIndex % clips.length) + 1}/${clips.length}]`
+                : '';
+            titleEl.textContent = `🔍 PODGLĄD: ${lightboxContext.title || 'Podgląd'}${clipSuffix}`;
+
+            let mediaHtml = '';
+            if (activeIsVideo) {
+                const safeTitleAttr = (lightboxContext.title || 'Wideo').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+                mediaHtml = `
                     <video
-                        src="${src}"
-                        data-fallback-src="${safeFallbackAttr}"
+                        id="lightbox-video-el"
+                        src="${activeSrc}"
                         controls
                         autoplay
-                        loop
                         playsinline
                         preload="metadata"
                         onerror="handleVideoFallback(this, '${safeTitleAttr}', true)"
                     ></video>
                 `;
             } else {
-                bodyEl.innerHTML = `<img src="${src}" alt="${title.replace(/"/g, '&quot;')}">`;
+                mediaHtml = `<img src="${activeSrc}" alt="${(lightboxContext.title || 'Obraz').replace(/"/g, '&quot;')}">`;
             }
 
+            const navHtml = hasMulti
+                ? `
+                    <div class="lightbox-nav-bar">
+                        <button type="button" class="retro-btn-small" onclick="stepLightboxClip(-1)">◀ POPRZEDNI</button>
+                        <span style="color:#00FF00; font-family:'Courier New', monospace; font-weight:bold;">
+                            Nagranie ${(lightboxContext.clipIndex % clips.length) + 1} z ${clips.length}
+                        </span>
+                        <button type="button" class="retro-btn-small" onclick="stepLightboxClip(1)">NASTĘPNY ▶</button>
+                    </div>
+                `
+                : '';
+
+            bodyEl.innerHTML = `${mediaHtml}${navHtml}`;
+
+            if (activeIsVideo) {
+                const vidEl = document.getElementById('lightbox-video-el');
+                bindSubmissionVideoFade(vidEl);
+                duckBackgroundForMedia();
+            } else {
+                restoreBackgroundAfterMedia();
+            }
+        }
+
+        function stepLightboxClip(delta) {
+            const nom = lightboxContext.nomineeId ? nomineeById[lightboxContext.nomineeId] : null;
+            const clips = getNomineeClips(nom);
+            if (clips.length <= 1) return;
+
+            const prevVid = document.getElementById('lightbox-video-el');
+            if (prevVid) prevVid.pause();
+
+            lightboxContext.clipIndex = (lightboxContext.clipIndex + delta + clips.length) % clips.length;
+            if (lightboxContext.nomineeId) {
+                state.clipIndices[lightboxContext.nomineeId] = lightboxContext.clipIndex;
+            }
+            renderLightboxBody();
+        }
+
+        function openMediaLightbox(encodedSrc, encodedTitle, isVideo, nomineeId = '') {
+            const modal = document.getElementById('media-lightbox-modal');
+            if (!modal) return;
+
+            const src = decodeURIComponent(encodedSrc || '');
+            const title = decodeURIComponent(encodedTitle || 'Podgląd');
+            const nom = nomineeId ? nomineeById[nomineeId] : null;
+            const clips = getNomineeClips(nom);
+            const idx = nomineeId ? (state.clipIndices[nomineeId] || 0) : 0;
+
+            lightboxContext = {
+                nomineeId: nomineeId || null,
+                clipIndex: clips.length > 0 ? idx % clips.length : 0,
+                fallbackSrc: src,
+                title,
+                isVideo: Boolean(isVideo)
+            };
+
+            renderLightboxBody();
             modal.style.display = 'flex';
         }
 
-        function openStagePreviewFromElement(stageEl, fallbackTitle) {
+        function openStagePreviewFromElement(stageEl, fallbackTitle, nomineeId = '') {
             if (!stageEl) return;
             const vid = stageEl.querySelector('video');
             if (vid) {
-                const vidSrc = vid.currentSrc || vid.getAttribute('src') || '';
-                const vidFallback = vid.getAttribute('data-fallback-src') || '';
+                const vidSrc = vid.getAttribute('src') || vid.currentSrc || '';
                 if (vidSrc) {
                     openMediaLightbox(
                         encodeURIComponent(vidSrc),
                         encodeURIComponent(fallbackTitle || 'Wideo'),
                         true,
-                        encodeURIComponent(vidFallback)
+                        nomineeId
                     );
                     return;
                 }
             }
             const img = stageEl.querySelector('img');
             if (img && img.src) {
-                openMediaLightbox(encodeURIComponent(img.src), encodeURIComponent(fallbackTitle || img.alt || 'Obraz'), false);
+                openMediaLightbox(
+                    encodeURIComponent(img.getAttribute('src') || img.src),
+                    encodeURIComponent(fallbackTitle || img.alt || 'Obraz'),
+                    false,
+                    nomineeId
+                );
             }
         }
 
@@ -1801,6 +2039,7 @@
                 if (vid) vid.pause();
                 bodyEl.innerHTML = '';
             }
+            restoreBackgroundAfterMedia();
             if (modal) modal.style.display = 'none';
         }
 
@@ -1938,17 +2177,13 @@
             requestAnimationFrame(tick);
         }
 
-        function getActiveAudioSource() {
-            return state.isCustomTrackActive
-                ? document.getElementById('custom-track-player')
-                : document.getElementById('bg-fish-video');
-        }
-
         function ensureFishAudioPlaying() {
             const activeMedia = getActiveAudioSource();
             if (activeMedia && !state.isPaused) {
                 activeMedia.muted = state.isMuted;
-                activeMedia.volume = 0.6;
+                if (!bgDuckedForMedia) {
+                    activeMedia.volume = bgSavedVolume;
+                }
                 connectMediaToVisualizer(activeMedia);
                 if (activeMedia.paused) {
                     activeMedia.play().catch(() => {});
@@ -1996,6 +2231,9 @@
             if (!activeMedia) return;
             state.isMuted = !state.isMuted;
             activeMedia.muted = state.isMuted;
+            if (!state.isMuted && !bgDuckedForMedia) {
+                activeMedia.volume = bgSavedVolume;
+            }
             const btn = document.getElementById('player-mute-btn');
             if (btn) btn.textContent = state.isMuted ? '🔇' : '🔊';
         }
@@ -2049,7 +2287,8 @@
                 const customPlayer = document.getElementById('custom-track-player');
                 customPlayer.src = trackUrl;
                 customPlayer.muted = false;
-                customPlayer.volume = 0.8;
+                bgSavedVolume = 0.8;
+                customPlayer.volume = bgDuckedForMedia ? 0 : 0.8;
                 state.isCustomTrackActive = true;
                 state.isPaused = false;
                 state.isMuted = false;
@@ -2113,7 +2352,7 @@
                 'slimakajki/ziomeczekpng.webp',
                 'slimakajki/ziomeczekpng.gif',
                 'ziomeczekpng.png'
-            ].map(toLowerFilePath);
+            ];
 
             const idx = parseInt(imgEl.getAttribute('data-zf-idx') || '0', 10) + 1;
             if (idx < fallbacks.length) {
@@ -2128,16 +2367,7 @@
         }
 
         function handleVideoFallback(videoEl, labelText, isLightbox = false) {
-            const fallbackSrc = toLowerFilePath(videoEl.getAttribute('data-fallback-src') || '');
-            const alreadyTriedFallback = videoEl.getAttribute('data-fb-tried') === '1';
-
-            if (fallbackSrc && !alreadyTriedFallback && videoEl.src.indexOf(fallbackSrc) === -1) {
-                videoEl.setAttribute('data-fb-tried', '1');
-                videoEl.src = fallbackSrc;
-                videoEl.load();
-                return;
-            }
-
+            restoreBackgroundAfterMedia();
             if (isLightbox) {
                 if (videoEl.parentElement) {
                     videoEl.parentElement.innerHTML = `
@@ -2162,17 +2392,12 @@
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
             }
 
-            const lowerPath = toLowerFilePath(mediaSrc);
             const safeLabel = (fallbackLabel || 'Nominacja').replace(/"/g, '&quot;').replace(/'/g, "\\'");
 
-            if (lowerPath.endsWith('.mp4') || lowerPath.endsWith('.webm') || lowerPath.endsWith('.mov')) {
-                const videoFallback = Array.isArray(extraFallbacks) && extraFallbacks.length > 0
-                    ? toLowerFilePath(extraFallbacks[0])
-                    : '';
+            if (isVideoPath(mediaSrc)) {
                 return `
                     <video
-                        src="${lowerPath}"
-                        data-fallback-src="${videoFallback}"
+                        src="${mediaSrc}"
                         muted
                         loop
                         playsinline
@@ -2182,19 +2407,19 @@
                 `;
             }
 
-            const dotIdx = lowerPath.lastIndexOf('.');
-            const basePath = dotIdx > -1 ? lowerPath.slice(0, dotIdx) : lowerPath;
-            const extraLower = Array.isArray(extraFallbacks) ? extraFallbacks.map(toLowerFilePath) : [];
+            const dotIdx = mediaSrc.lastIndexOf('.');
+            const basePath = dotIdx > -1 ? mediaSrc.slice(0, dotIdx) : mediaSrc;
+            const extraList = Array.isArray(extraFallbacks) ? extraFallbacks : [];
             const candidates = exactExtOnly
-                ? [lowerPath, ...extraLower]
+                ? [mediaSrc, ...extraList]
                 : [
-                    lowerPath,
+                    mediaSrc,
                     `${basePath}.png`,
                     `${basePath}.jpg`,
                     `${basePath}.jpeg`,
                     `${basePath}.gif`,
                     `${basePath}.webp`,
-                    ...extraLower
+                    ...extraList
                 ];
             const uniqueCandidates = [...new Set(candidates)];
             const fallbackAttr = encodeURIComponent(JSON.stringify(uniqueCandidates));
@@ -2219,7 +2444,7 @@
                     const list = JSON.parse(decodeURIComponent(raw));
                     if (idx < list.length) {
                         imgEl.setAttribute('data-fallback-idx', String(idx));
-                        imgEl.src = toLowerFilePath(list[idx]);
+                        imgEl.src = list[idx];
                         return;
                     }
                 } catch (e) {}
@@ -2235,8 +2460,8 @@
             const safeLabel = (label || 'Avatar').replace(/"/g, '&quot;');
 
             if (Array.isArray(avatarSrc) && avatarSrc.length >= 2) {
-                const leftPath = toLowerFilePath(avatarSrc[0]);
-                const rightPath = toLowerFilePath(avatarSrc[1]);
+                const leftPath = avatarSrc[0];
+                const rightPath = avatarSrc[1];
                 const parts = safeLabel.split('+').map(s => s.trim());
                 const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
                 const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
@@ -2257,21 +2482,20 @@
             if (!avatarSrc) {
                 return `<div class="media-stage-full-avatar" title="${safeLabel}"><span>${initials}</span></div>`;
             }
-            const lowerAvatarSrc = toLowerFilePath(avatarSrc);
             return `
                 <div class="media-stage-full-avatar" title="${safeLabel}">
-                    <img src="${lowerAvatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
                 </div>
             `;
         }
 
         function handleAvatarError(imgEl, initials) {
-            const currentSrc = toLowerFilePath(imgEl.getAttribute('src') || '');
+            const currentSrc = imgEl.getAttribute('src') || '';
             const attempt = parseInt(imgEl.getAttribute('data-av-attempt') || '0', 10);
             const match = currentSrc.match(/^(.*\/)([^/]+)(\.[^.]+)$/);
 
             if (match) {
-                const folder = match[1].toLowerCase();
+                const folder = match[1];
                 const baseName = sanitizeFileBaseName(match[2]);
                 const alternatives = [
                     `${folder}${baseName}.png`,
@@ -2298,8 +2522,8 @@
             const safeLabel = (label || 'Avatar').replace(/"/g, '&quot;');
 
             if (Array.isArray(avatarSrc) && avatarSrc.length >= 2) {
-                const leftPath = toLowerFilePath(avatarSrc[0]);
-                const rightPath = toLowerFilePath(avatarSrc[1]);
+                const leftPath = avatarSrc[0];
+                const rightPath = avatarSrc[1];
                 const parts = safeLabel.split('+').map(s => s.trim());
                 const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
                 const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
@@ -2320,10 +2544,9 @@
             if (!avatarSrc) {
                 return `<div class="user-avatar-slot" title="${safeLabel}"><span>${initials}</span></div>`;
             }
-            const lowerAvatarSrc = toLowerFilePath(avatarSrc);
             return `
                 <div class="user-avatar-slot" title="${safeLabel}">
-                    <img src="${lowerAvatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
                 </div>
             `;
         }
@@ -2544,9 +2767,23 @@
                     cat.nominees.forEach((nom) => {
                         const isSelected = selectedId === nom.id;
                         const safeNomName = (nom.name || '').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+                        const clips = getNomineeClips(nom);
+                        const hasMulti = clips.length > 1;
+                        const activeClipIdx = hasMulti ? ((state.clipIndices[nom.id] || 0) % clips.length) : 0;
+                        const activeMediaSrc = hasMulti ? clips[activeClipIdx] : nom.media;
+
+                        const clipOverlayHtml = hasMulti
+                            ? `
+                                <div class="multi-clip-controls" onclick="event.stopPropagation()">
+                                    <button type="button" class="clip-nav-btn" onclick="cycleNomineeClip('${nom.id}', -1, event)">◀</button>
+                                    <span class="clip-counter-badge">${activeClipIdx + 1}/${clips.length}</span>
+                                    <button type="button" class="clip-nav-btn" onclick="cycleNomineeClip('${nom.id}', 1, event)">▶</button>
+                                </div>
+                            `
+                            : '';
 
                         if (cat.layout === 'compact') {
-                            const hasMedia = Boolean(nom.media);
+                            const hasMedia = Boolean(activeMediaSrc);
 
                             if (!hasMedia) {
                                 bodyHtml += `
@@ -2562,8 +2799,9 @@
                             } else {
                                 bodyHtml += `
                                     <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}">
-                                        <div class="compact-image-box" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}')">
-                                            ${renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)}
+                                        <div class="compact-image-box" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}', '${nom.id}')">
+                                            ${renderMediaElement(activeMediaSrc, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)}
+                                            ${clipOverlayHtml}
                                         </div>
                                         <div class="compact-vote-zone" onclick="selectNominee(${cat.id}, '${nom.id}')">
                                             <div class="compact-title">
@@ -2581,17 +2819,17 @@
                             const avatarLabel = nom.userLabel || nom.name;
                             const avatarHtml = renderAvatarWithFallback(avatarSrc, avatarLabel);
 
-                            const hasStageMedia = Boolean(nom.media || nom.fullAvatarStage);
+                            const hasStageMedia = Boolean(activeMediaSrc || nom.fullAvatarStage);
 
                             let topStageHtml = '';
                             if (nom.fullAvatarStage) {
                                 topStageHtml = renderFullStageAvatar(avatarSrc, avatarLabel);
                             } else if (cat.id === 12) {
-                                topStageHtml = nom.media
-                                    ? renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)
+                                topStageHtml = activeMediaSrc
+                                    ? renderMediaElement(activeMediaSrc, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)
                                     : `<div class="media-stage-quote">${nom.name}</div>`;
                             } else {
-                                topStageHtml = renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks);
+                                topStageHtml = renderMediaElement(activeMediaSrc, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks);
                             }
 
                             const barLabel = nom.name;
@@ -2616,8 +2854,9 @@
                             } else {
                                 bodyHtml += `
                                     <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}">
-                                        <div class="media-stage-box preview-clickable" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}')">
+                                        <div class="media-stage-box preview-clickable" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}', '${nom.id}')">
                                             ${topStageHtml}
+                                            ${clipOverlayHtml}
                                         </div>
 
                                         <div class="nominee-bottom-bar" title="Kliknij pasek, aby zagłosować" onclick="selectNominee(${cat.id}, '${nom.id}')">
