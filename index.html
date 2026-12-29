@@ -1138,6 +1138,17 @@
             font-size: 11px;
         }
 
+        .voting-footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            border-top: 2px groove #808080;
+            padding-top: 8px;
+        }
+
         /* Modal powiększonego podglądu materiału z kategorii */
         #media-lightbox-modal {
             display: none;
@@ -1537,7 +1548,7 @@
                 id: 1,
                 name: "Ekipowa gra roku",
                 layout: "compact",
-                description: "Wybierz najlepszą wspólną grę ekipy!",
+                description: "Wybierz najbardziej pamiętną ekipową grę 2026!",
                 nominees: [
                     { id: 'c1_1', name: 'Rocket League', media: 'slimakajki/rocket league.jpg' },
                     { id: 'c1_2', name: 'Counter-Strike 2', media: 'slimakajki/cs2.jpg' },
@@ -1551,7 +1562,7 @@
                 id: 2,
                 name: "Cinema roku",
                 layout: "compact",
-                description: "Absolutne kino tegorocznych seansów.",
+                description: "ABSOLUTE AJCZOKINEMA",
                 nominees: [
                     { id: 'c2_1', name: 'Spermagedon', media: 'slimakajki/spermagedon.jpg' },
                     { id: 'c2_2', name: 'Balls Up', media: 'slimakajki/balls up.jpg' },
@@ -1565,7 +1576,7 @@
                 id: 3,
                 name: "Okazcjonalny gość",
                 layout: "media-bar",
-                description: "Wpada rzadko, ale jak już wbije, to zostawia ślad.",
+                description: "Wpada rzadko, ale jak już wbije, to zostawia ślad",
                 nominees: [
                     { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', media: '', fullAvatarStage: true },
                     { id: 'c3_2', name: 'Axyd', userKey: 'axyd', media: '', fullAvatarStage: true },
@@ -1579,7 +1590,7 @@
                 id: 4,
                 name: "Słowo roku",
                 layout: "compact",
-                description: "Najważniejsze słowo lub hasło minionych miesięcy.",
+                description: "Te sformułowanie będą studiować za w chuj lat",
                 nominees: [
                     { id: 'c4_1', name: 'Ajm siołi', media: '' },
                     { id: 'c4_2', name: 'Łot', media: '' },
@@ -1593,7 +1604,7 @@
                 id: 5,
                 name: "Najlepsze alter ego",
                 layout: "media-bar",
-                description: "Które wcielenie zasługuje na statuetkę?",
+                description: "Przynajmniej tutaj rimuru ma równe szanse",
                 nominees: [
                     { id: 'c5_1', name: 'Zamasu', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/zamasu.png', exactExtOnly: true },
                     { id: 'c5_2', name: 'Gejo satoru', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/gejosatoru.png', exactExtOnly: true },
@@ -1607,7 +1618,7 @@
                 id: 6,
                 name: "GOTY",
                 layout: "compact",
-                description: "Game of the Year tylko tegoroczne tytuły.",
+                description: "wyjeb te kategorie abab po chuj ona tu",
                 nominees: [
                     { id: 'c6_1', name: 'Mewgenics', media: 'slimakajki/mewgenics.jpg', exactExtOnly: true },
                     { id: 'c6_2', name: 'Resident Evil Requiem', media: 'slimakajki/resudent evil.jpg', exactExtOnly: true },
@@ -1622,7 +1633,7 @@
                 name: "Skibidi gra roku",
                 layout: "media-bar",
                 centeredTwo: true,
-                description: "Dwie autorskie produkcje w bezpośrednim starciu!",
+                description: "za rok będzie dużo więcej w tej kategorii, ale póki co mamy to co mamy",
                 nominees: [
                     { id: 'c7_1', name: '180°', userLabel: 'CyberNat2000', userKey: 'cybernat2000', media: 'slimakajki/180stopni.mp4', exactExtOnly: true },
                     { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/Five_Nights_at_Piopios.mp4', exactExtOnly: true }
@@ -1632,7 +1643,7 @@
                 id: 8,
                 name: "Cwel roku",
                 layout: "media-bar",
-                description: "Wybierz głównego kandydata w tej zaszczytnej kategorii.",
+                description: "Najzaszczytniejszy tytuł",
                 nominees: [
                     { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
                     { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
@@ -1646,7 +1657,7 @@
                 id: 9,
                 name: "Najgorsze zagranie IRL",
                 layout: "media-bar",
-                description: "Największy błąd taktyczny w prawdziwym życiu.",
+                description: "Czasem lepiej zagrać chujowo w gierce niż w prawdziwym życiu",
                 nominees: [
                     { id: 'c9_1', name: 'Zmiana płci xd', userLabel: 'CyDi', userKey: 'cydi', media: '' },
                     { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
@@ -1660,7 +1671,7 @@
                 id: 10,
                 name: "Generacyjna wiadomość",
                 layout: "media-bar",
-                description: "Wiadomości, które przeszły do historii serwera.",
+                description: "Wiadomości które przeszły do historii serwera",
                 nominees: [
                     { id: 'c10_1', name: 'Szczuren & Sobiechy', userLabel: 'The_Szczuren', userKey: 'the_szczuren', media: 'slimakajki/gener1.png' },
                     { id: 'c10_2', name: 'Kebab + Warka Strong + Ninjago', userLabel: 'Ruv', userKey: 'ruv', media: 'slimakajki/gener2.png' },
@@ -1674,7 +1685,7 @@
                 id: 11,
                 name: "Legenda",
                 layout: "media-bar",
-                description: "Postacie o statusie absolutnej legendy.",
+                description: "Nie pojawia się na serwerze ale słyszał o nim praktycznie każdy",
                 nominees: [
                     { id: 'c11_1', name: 'Maxrell', userKey: 'maxrell', media: '' },
                     { id: 'c11_2', name: 'SCpl', userKey: 'scpl', media: '' },
@@ -1688,7 +1699,7 @@
                 id: 12,
                 name: "Mem roku",
                 layout: "media-bar",
-                description: "Najlepszy mem mijającego roku.",
+                description: "jeja.pl memiki memy gierki nigery",
                 nominees: [
                     { id: 'c12_1', name: 'Gril u parkura', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.mp4', exactExtOnly: true },
                     { id: 'c12_2', name: 'Sobiechy:', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/sobiechy.gif', exactExtOnly: true },
@@ -1702,7 +1713,7 @@
                 id: 13,
                 name: "Gamer roku",
                 layout: "media-bar",
-                description: "Najlepszy gracz w całym zestawieniu.",
+                description: "Edwardy Gierki i takie tam",
                 nominees: [
                     {
                         id: 'c13_1',
@@ -1723,7 +1734,7 @@
                 id: 14,
                 name: "Projekt roku",
                 layout: "media-bar",
-                description: "Najważniejszy projekt stworzony przez społeczność.",
+                description: "Trzeba doceniać gdy ktoś stara się robić cokolwiek na tym serwerze",
                 nominees: [
                     { id: 'c14_1', name: 'Biskit7pl', userLabel: 'Slimakju', userKey: 'slimakju', media: '' },
                     { id: 'c14_2', name: 'Hetman + Impresja', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/hetmanimpresja.png', exactExtOnly: true },
@@ -1737,7 +1748,7 @@
                 id: 15,
                 name: "Dusza Towarzystwa VC",
                 layout: "media-bar",
-                description: "Kto najlepiej trzyma klimat na kanale głosowym?",
+                description: "Kto najlepiej trzyma vibe na kanale głosowym?",
                 nominees: [
                     { id: 'c15_1', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c15_2', name: 'Balas', userKey: 'balas', media: '' },
@@ -1751,13 +1762,13 @@
                 id: 16,
                 name: "HONORABLE MENTION",
                 layout: "person-dropdown",
-                description: "Wybierz osobę z listy na wyróżnienie honorowe!"
+                description: "Jeżeli uważasz że ktoś zasługuje na dodatkowe wyróżnienie za ten rok, to twoja szansa na wybranie K O G O K O L W I E K."
             },
             {
                 id: 17,
                 name: "Serce Skibidi nagroda główna",
                 layout: "media-bar",
-                description: "Najważniejsza nagroda całej gali Skibidi Awards!",
+                description: "NAGRODA. GŁÓWNA.",
                 nominees: [
                     { id: 'c17_1', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c17_2', name: 'Balas', userKey: 'balas', media: '' },
@@ -2897,13 +2908,19 @@
 
                         ${bodyHtml}
 
-                        <div style="display: flex; justify-content: space-between; margin-top: 10px; border-top: 2px groove #808080; padding-top: 8px;">
+                        <div class="voting-footer-nav">
                             <button class="retro-btn-small" onclick="prevCategory()">
                                 ${state.currentCategoryIndex === 0 ? '&lt;&lt; REGULAMIN' : '&lt;&lt; POPRZEDNIA KATEGORIA'}
                             </button>
-                            <button class="retro-btn-small" style="background-color: ${hasSelection ? '#FFCC00' : '#888888'}; font-size: 13.5px;" onclick="nextCategory()">
-                                ${state.currentCategoryIndex === total - 1 ? 'ZOBACZ KARTĘ WYNIKÓW &gt;&gt;' : 'NASTĘPNA KATEGORIA &gt;&gt;'}
-                            </button>
+
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <button class="retro-btn-small" style="background-color: #333377; color: #00FFFF; border-color: #8888FF;" onclick="skipCategory()">
+                                    ${state.currentCategoryIndex === total - 1 ? 'SKIP &gt;&gt; KARTA WYNIKÓW' : 'SKIP KATEGORII &gt;&gt;'}
+                                </button>
+                                <button class="retro-btn-small" style="background-color: ${hasSelection ? '#FFCC00' : '#888888'}; font-size: 13.5px;" onclick="nextCategory()">
+                                    ${state.currentCategoryIndex === total - 1 ? 'ZOBACZ KARTĘ WYNIKÓW &gt;&gt;' : 'NASTĘPNA KATEGORIA &gt;&gt;'}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -3033,7 +3050,7 @@
                                 <marquee scrollamount="6">*** UWAGA! RUSZYŁO OFICJALNE GŁOSOWANIE NA SKIBIDI AWARDS 2006! ODDAJ SWÓJ GŁOS JUŻ TERAZ I POKAŻ KTO RZĄDZI W SIECI! ***</marquee>
                             </div>
                             <div style="margin-top: 6px;">
-                                <img src="slimakajki/TEKST-SKIBIDIAWARDS.gif" alt="SKIBIDI AWARDS 2006" style="max-width: 100%; max-height: 76px; height: auto; border: 2px solid #333;">
+                                ${renderMediaElement('slimakajki/TEKST-SKIBIDIAWARDS.png', 'SKIBIDI AWARDS 2006', true)}
                             </div>
                             <div style="margin-top: 4px;">
                                 <img src="slimakajki/TEKST-GLOSUJTERAZ.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; max-height: 54px; height: auto; cursor: pointer;" onclick="startVoting()">
@@ -3280,17 +3297,25 @@
             render();
         }
 
+        function skipCategory() {
+            if (state.currentCategoryIndex < categories.length - 1) {
+                runBoxedStarWipe(() => { state.currentCategoryIndex++; });
+            } else {
+                runBoxedStarWipe(() => { state.view = 'summary'; });
+            }
+        }
+
         function nextCategory() {
             const cat = categories[state.currentCategoryIndex];
 
             if (cat.layout === 'person-dropdown') {
                 const chosen = (state.customTextVotes[cat.id] || '').trim();
                 if (!chosen) {
-                    alert("Wybierz najpierw osobę z listy!");
+                    alert("Wybierz najpierw osobę z listy albo kliknij SKIP KATEGORII!");
                     return;
                 }
             } else if (!state.votes[cat.id]) {
-                alert("Musisz najpierw wybrać swojego faworyta w tej kategorii!");
+                alert("Musisz najpierw wybrać swojego faworyta albo kliknąć SKIP KATEGORII!");
                 return;
             }
 
