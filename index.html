@@ -868,8 +868,12 @@
             background-color: #09092B;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 32px;
+            font-size: 28px;
             color: #00FFFF;
+            padding: 6px;
+            box-sizing: border-box;
+            text-align: center;
+            word-break: break-word;
         }
 
         .media-stage-full-avatar img {
@@ -882,6 +886,7 @@
 
         .media-stage-full-avatar.split-full {
             flex-direction: row;
+            padding: 0;
         }
 
         .media-stage-full-avatar.split-full .split-half {
@@ -950,9 +955,13 @@
             overflow: hidden;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12px;
             color: #00FFFF;
             position: relative;
+            text-align: center;
+            line-height: 1.1;
+            padding: 1px;
+            box-sizing: border-box;
         }
 
         .user-avatar-slot img {
@@ -967,6 +976,7 @@
             display: flex;
             flex-direction: row;
             gap: 0;
+            padding: 0;
         }
 
         .split-avatar-half {
@@ -1135,7 +1145,7 @@
         .hm-quick-item .user-avatar-slot {
             width: 30px;
             height: 30px;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .voting-footer-nav {
@@ -1504,6 +1514,15 @@
             return `slimakajki/${sanitizeFileBaseName(nick)}.png`;
         }
 
+        function getFallbackLabelForEntity(label) {
+            const cleaned = String(label || '').trim();
+            if (/^wszyscy$/i.test(cleaned)) {
+                return 'WSZYSCY';
+            }
+            const initials = cleaned.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase();
+            return initials || '?';
+        }
+
         /* ============================================================================
            SŁOWNIK AWATARÓW UŻYTKOWNIKÓW
            ============================================================================ */
@@ -1525,12 +1544,12 @@
             'ruv': 'slimakajki/ruvzgloszenie.png',
             'darkin': 'slimakajki/darkin.png',
             'dzikus33k': 'slimakajki/dzikus33k.png',
-            'maxrell': '',
-            'kulik': '',
+            'maxrell': 'slimakajki/maxrell.png',
+            'kulik': 'slimakajki/kulik.png',
             'scpl': 'slimakajki/scpl.png',
             'solnik': 'slimakajki/solnik.png',
-            'tata_parkura': '',
-            'dziadek_piopio': '',
+            'tata_parkura': 'slimakajki/tata parkura.png',
+            'dziadek_piopio': 'slimakajki/dziadek piopio.png',
             'nataniel': 'slimakajki/nataniel.png',
             'wszyscy': '',
             'unikaki': 'slimakajki/unikaki.png',
@@ -1594,6 +1613,7 @@
                 nominees: [
                     { id: 'c4_1', name: 'Ajm siołi', media: '' },
                     { id: 'c4_2', name: 'Łot', media: '' },
+                    // Tutaj zmieniasz słowo w kategorii "Słowo roku" (działa wszędzie: w wyborze, podsumowaniu i kopii na GG):
                     { id: 'c4_3', name: 'Negro', media: '' },
                     { id: 'c4_4', name: 'Pit-ca', media: '' },
                     { id: 'c4_5', name: 'Kortyzol', media: '' },
@@ -1766,7 +1786,7 @@
             },
             {
                 id: 17,
-                name: "Serce Skibidi nagroda główna",
+                name: "SERCE SKIBIDI",
                 layout: "media-bar",
                 description: "NAGRODA. GŁÓWNA.",
                 nominees: [
@@ -1779,6 +1799,8 @@
                 ]
             }
         ];
+
+        const AVATAR_STAGE_CATEGORIES = new Set([8, 9, 11, 13, 14, 15, 17]);
 
         const nomineeById = {};
         categories.forEach((cat) => {
@@ -2474,8 +2496,8 @@
                 const leftPath = avatarSrc[0];
                 const rightPath = avatarSrc[1];
                 const parts = safeLabel.split('+').map(s => s.trim());
-                const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
-                const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+                const initLeft = getFallbackLabelForEntity(parts[0] || '?');
+                const initRight = getFallbackLabelForEntity(parts[1] || '?');
 
                 return `
                     <div class="media-stage-full-avatar split-full" title="${safeLabel}">
@@ -2489,18 +2511,18 @@
                 `;
             }
 
-            const initials = (label || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+            const fallbackText = getFallbackLabelForEntity(label);
             if (!avatarSrc) {
-                return `<div class="media-stage-full-avatar" title="${safeLabel}"><span>${initials}</span></div>`;
+                return `<div class="media-stage-full-avatar" title="${safeLabel}"><span>${fallbackText}</span></div>`;
             }
             return `
                 <div class="media-stage-full-avatar" title="${safeLabel}">
-                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${fallbackText}')">
                 </div>
             `;
         }
 
-        function handleAvatarError(imgEl, initials) {
+        function handleAvatarError(imgEl, fallbackText) {
             const currentSrc = imgEl.getAttribute('src') || '';
             const attempt = parseInt(imgEl.getAttribute('data-av-attempt') || '0', 10);
             const match = currentSrc.match(/^(.*\/)([^/]+)(\.[^.]+)$/);
@@ -2525,7 +2547,7 @@
             }
 
             if (imgEl.parentElement) {
-                imgEl.parentElement.innerHTML = `<span title="Placeholder awatara">${initials}</span>`;
+                imgEl.parentElement.innerHTML = `<span title="Placeholder awatara">${fallbackText}</span>`;
             }
         }
 
@@ -2536,8 +2558,8 @@
                 const leftPath = avatarSrc[0];
                 const rightPath = avatarSrc[1];
                 const parts = safeLabel.split('+').map(s => s.trim());
-                const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
-                const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+                const initLeft = getFallbackLabelForEntity(parts[0] || '?');
+                const initRight = getFallbackLabelForEntity(parts[1] || '?');
 
                 return `
                     <div class="user-avatar-slot split-avatar" title="${safeLabel}">
@@ -2551,13 +2573,13 @@
                 `;
             }
 
-            const initials = (label || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+            const fallbackText = getFallbackLabelForEntity(label);
             if (!avatarSrc) {
-                return `<div class="user-avatar-slot" title="${safeLabel}"><span>${initials}</span></div>`;
+                return `<div class="user-avatar-slot" title="${safeLabel}"><span>${fallbackText}</span></div>`;
             }
             return `
                 <div class="user-avatar-slot" title="${safeLabel}">
-                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                    <img src="${avatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${fallbackText}')">
                 </div>
             `;
         }
@@ -2830,10 +2852,11 @@
                             const avatarLabel = nom.userLabel || nom.name;
                             const avatarHtml = renderAvatarWithFallback(avatarSrc, avatarLabel);
 
-                            const hasStageMedia = Boolean(activeMediaSrc || nom.fullAvatarStage);
+                            const useAvatarInsteadOfMissingMedia = !activeMediaSrc && AVATAR_STAGE_CATEGORIES.has(cat.id);
+                            const hasStageMedia = Boolean(activeMediaSrc || nom.fullAvatarStage || useAvatarInsteadOfMissingMedia);
 
                             let topStageHtml = '';
-                            if (nom.fullAvatarStage) {
+                            if (nom.fullAvatarStage || useAvatarInsteadOfMissingMedia) {
                                 topStageHtml = renderFullStageAvatar(avatarSrc, avatarLabel);
                             } else if (cat.id === 12) {
                                 topStageHtml = activeMediaSrc
@@ -2863,9 +2886,14 @@
                                     </div>
                                 `;
                             } else {
+                                const canZoomStage = Boolean(activeMediaSrc || nom.fullAvatarStage || (useAvatarInsteadOfMissingMedia && avatarSrc));
+                                const zoomAttr = canZoomStage
+                                    ? `class="media-stage-box preview-clickable" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}', '${nom.id}')"`
+                                    : `class="media-stage-box" onclick="selectNominee(${cat.id}, '${nom.id}')" style="cursor:pointer;"`;
+
                                 bodyHtml += `
                                     <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}">
-                                        <div class="media-stage-box preview-clickable" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}', '${nom.id}')">
+                                        <div ${zoomAttr}>
                                             ${topStageHtml}
                                             ${clipOverlayHtml}
                                         </div>
