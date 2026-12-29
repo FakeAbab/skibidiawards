@@ -301,43 +301,45 @@
             border: 3px dashed var(--gold);
         }
 
-        /* Interaktywne strefy budynków (hotspoty) */
+        /* Równe, ujednolicone kwadraciki podświetlające na mapie */
         .hotspot {
             position: absolute;
+            width: 18%;
+            height: 20%;
+            transform: translate(-50%, -50%);
             cursor: pointer;
-            border-radius: 10px;
-            border: 2px solid transparent;
-            background-color: rgba(255, 204, 0, 0.0);
-            transition: all 0.16s ease;
+            border-radius: 6px;
+            border: 2px solid rgba(255, 204, 0, 0.35);
+            background-color: rgba(255, 204, 0, 0.04);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 4px;
+            transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
             z-index: 5;
         }
 
         .hotspot:hover,
         .hotspot:focus-visible {
             border: 3px solid var(--yellow);
-            background-color: rgba(255, 255, 0, 0.16);
+            background-color: rgba(255, 255, 0, 0.2);
             box-shadow:
-                0 0 16px rgba(255, 255, 0, 0.9),
-                inset 0 0 14px rgba(255, 204, 0, 0.5);
-            transform: scale(1.035) translateY(-2px);
+                0 0 14px rgba(255, 255, 0, 0.85),
+                inset 0 0 10px rgba(255, 204, 0, 0.45);
             z-index: 10;
             outline: none;
         }
 
         .hotspot-badge {
-            position: absolute;
-            bottom: 2px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(0, 0, 0, 0.82);
+            background-color: rgba(0, 0, 0, 0.88);
             color: var(--yellow);
             border: 1px solid var(--gold);
             font-size: 10px;
             font-weight: bold;
-            padding: 1px 5px;
+            padding: 1px 6px;
             white-space: nowrap;
             pointer-events: none;
-            opacity: 0.9;
+            line-height: 1.3;
         }
 
         /* Tooltip na mapie */
@@ -630,57 +632,46 @@
             <div class="room-layout">
                 <div class="room-scene-box">
                     <h2 style="color:var(--gold); margin-bottom:8px; font-size:18px;">🏠 TWÓJ POKÓJ — SULBINY, UL. GŁÓWNA 6/9</h2>
-                    <!-- Klimatyczna grafika SVG typowego polskiego pokoju -->
                     <svg class="room-svg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Ściana i podłoga -->
                         <rect x="0" y="0" width="640" height="260" fill="#2A3142"/>
                         <rect x="0" y="260" width="640" height="120" fill="#5A3E2B"/>
                         <line x1="0" y1="260" x2="640" y2="260" stroke="#1E140D" stroke-width="4"/>
-                        <!-- Listwa i panele -->
                         <line x1="0" y1="300" x2="640" y2="300" stroke="#452E1E" stroke-width="2"/>
                         <line x1="0" y1="340" x2="640" y2="340" stroke="#452E1E" stroke-width="2"/>
 
-                        <!-- Okno z widokiem na Sulbiny -->
                         <rect x="240" y="34" width="160" height="120" fill="#1C3F60" stroke="#8C6239" stroke-width="8"/>
                         <circle cx="355" cy="70" r="16" fill="#FFE066"/>
                         <rect x="240" y="122" width="160" height="32" fill="#274E13"/>
                         <line x1="320" y1="34" x2="320" y2="154" stroke="#8C6239" stroke-width="5"/>
                         <line x1="240" y1="94" x2="400" y2="94" stroke="#8C6239" stroke-width="5"/>
 
-                        <!-- Kalendarz na ścianie -->
                         <rect x="65" y="48" width="90" height="106" fill="#F8F8F8" stroke="#000" stroke-width="2"/>
                         <rect x="65" y="48" width="90" height="24" fill="#CC0000"/>
                         <text x="110" y="64" font-size="11" font-family="Arial Black" fill="#FFF" text-anchor="middle">KALENDARZ</text>
                         <text id="svg-cal-day" x="110" y="110" font-size="34" font-family="Arial Black" fill="#000" text-anchor="middle">1</text>
                         <text id="svg-cal-rent" x="110" y="138" font-size="10" font-family="Courier New" fill="#CC0000" font-weight="bold" text-anchor="middle">100 zł</text>
 
-                        <!-- Plakat -->
                         <rect x="470" y="44" width="110" height="120" fill="#000044" stroke="#FFCC00" stroke-width="3"/>
                         <text x="525" y="74" font-size="13" font-family="Impact" fill="#FFCC00" text-anchor="middle">SULBINY</text>
                         <text x="525" y="96" font-size="11" font-family="Arial" fill="#00FFFF" text-anchor="middle">SKIBIDI</text>
                         <text x="525" y="114" font-size="11" font-family="Arial" fill="#00FFFF" text-anchor="middle">AWARDS</text>
                         <text x="525" y="136" font-size="14" font-family="Courier New" fill="#00FF00" font-weight="bold" text-anchor="middle">2006</text>
 
-                        <!-- Łóżko -->
                         <rect x="28" y="218" width="220" height="84" fill="#4A321F" stroke="#1E140D" stroke-width="3"/>
                         <rect x="38" y="206" width="54" height="26" rx="6" fill="#E8E8E8" stroke="#999"/>
                         <rect x="88" y="212" width="150" height="58" fill="#1F4E79" stroke="#102C45" stroke-width="2"/>
                         <rect x="24" y="190" width="16" height="118" fill="#3B2616"/>
 
-                        <!-- Biurko i stary komputer CRT -->
                         <rect x="380" y="210" width="220" height="16" fill="#8C6239" stroke="#2B1B0E" stroke-width="2"/>
                         <rect x="392" y="226" width="16" height="86" fill="#634224"/>
                         <rect x="572" y="226" width="16" height="86" fill="#634224"/>
-                        <!-- Monitor CRT -->
                         <rect x="440" y="142" width="88" height="62" rx="6" fill="#D4CFC4" stroke="#555" stroke-width="3"/>
                         <rect x="450" y="150" width="68" height="44" fill="#0055AA"/>
                         <text x="484" y="176" font-size="10" font-family="Courier New" fill="#00FF00" text-anchor="middle">WIN XP</text>
                         <rect x="470" y="204" width="28" height="6" fill="#AAA"/>
-                        <!-- Puszka energetyka i butelka -->
                         <rect x="546" y="186" width="14" height="24" fill="#00CC44" stroke="#000"/>
                         <rect x="566" y="180" width="12" height="30" fill="#663300" stroke="#000"/>
                         <rect x="569" y="172" width="6" height="8" fill="#663300"/>
-                        <!-- Krzesło -->
                         <rect x="454" y="246" width="58" height="14" fill="#222" stroke="#000"/>
                         <rect x="478" y="260" width="10" height="44" fill="#444"/>
                     </svg>
@@ -725,50 +716,41 @@
                 <div class="map-container" id="map-container">
                     <img id="sulbiny-map-img" src="sulbiny.jpg" alt="Mapa Sulbin" onerror="handleMapImageError()">
 
-                    <!-- Fallback jeśli plik sulbiny.jpg nie leży w tym samym folderze -->
                     <div id="map-missing-fallback" class="map-missing-fallback">
                         <h2>⚠️ Nie znaleziono pliku <code>sulbiny.jpg</code></h2>
-                        <p>Upewnij się, że plik <b>sulbiny.jpg</b> znajduje się w tym samym folderze co <code>my-life-at-sulbiny.html</code>,<br>albo przeciągnij i upuść obrazek mapy tutaj lub kliknij przycisk <b>"Wgraj własny sulbiny.jpg"</b> powyżej.</p>
+                        <p>Upewnij się, że plik <b>sulbiny.jpg</b> znajduje się w tym samym folderze co <code>my-life-at-sulbiny.html</code>,<br>albo kliknij przycisk <b>"Wgraj własny sulbiny.jpg"</b> powyżej.</p>
                     </div>
 
-                    <!-- 8 PRECYZYJNIE WYPOZYCJONOWANYCH HOTSPOTÓW -->
-                    <div class="hotspot" style="left:2%; top:15%; width:19%; height:27%;"
-                         data-place="kasyno" onclick="openPlace('kasyno')" tabindex="0">
+                    <!-- RÓWNE KWADRACIKI PODŚWIETLAJĄCE (wyśrodkowane przez left/top + translate(-50%, -50%)) -->
+                    <div class="hotspot" style="left:11%; top:28%;" data-place="kasyno" onclick="openPlace('kasyno')" tabindex="0">
                         <span class="hotspot-badge">🎰 KASYNO</span>
                     </div>
 
-                    <div class="hotspot" style="left:36%; top:27%; width:17%; height:16%;"
-                         data-place="biedronka" onclick="openPlace('biedronka')" tabindex="0">
+                    <div class="hotspot" style="left:44.5%; top:35%;" data-place="biedronka" onclick="openPlace('biedronka')" tabindex="0">
                         <span class="hotspot-badge">🐞 BIEDRONKA</span>
                     </div>
 
-                    <div class="hotspot" style="left:72%; top:18%; width:22%; height:28%;"
-                         data-place="dom" onclick="openPlace('dom')" tabindex="0">
+                    <div class="hotspot" style="left:83%; top:32%;" data-place="dom" onclick="openPlace('dom')" tabindex="0">
                         <span class="hotspot-badge">🏠 DOM</span>
                     </div>
 
-                    <div class="hotspot" style="left:24%; top:44%; width:17%; height:15%;"
-                         data-place="boisko" onclick="openPlace('boisko')" tabindex="0">
+                    <div class="hotspot" style="left:32.5%; top:51.5%;" data-place="boisko" onclick="openPlace('boisko')" tabindex="0">
                         <span class="hotspot-badge">⚽ BOISKO</span>
                     </div>
 
-                    <div class="hotspot" style="left:45%; top:46%; width:16%; height:17%;"
-                         data-place="gym" onclick="openPlace('gym')" tabindex="0">
+                    <div class="hotspot" style="left:53%; top:54.5%;" data-place="gym" onclick="openPlace('gym')" tabindex="0">
                         <span class="hotspot-badge">💪 GYM</span>
                     </div>
 
-                    <div class="hotspot" style="left:2%; top:75%; width:18%; height:21%;"
-                         data-place="burdel" onclick="openPlace('burdel')" tabindex="0">
+                    <div class="hotspot" style="left:11%; top:85.5%;" data-place="burdel" onclick="openPlace('burdel')" tabindex="0">
                         <span class="hotspot-badge">👠 BURDEL</span>
                     </div>
 
-                    <div class="hotspot" style="left:28%; top:79%; width:32%; height:18%;"
-                         data-place="burgopak" onclick="openPlace('burgopak')" tabindex="0">
+                    <div class="hotspot" style="left:44%; top:88%;" data-place="burgopak" onclick="openPlace('burgopak')" tabindex="0">
                         <span class="hotspot-badge">🏭 BURGOPAK</span>
                     </div>
 
-                    <div class="hotspot" style="left:72%; top:70%; width:19%; height:25%;"
-                         data-place="pitca" onclick="openPlace('pitca')" tabindex="0">
+                    <div class="hotspot" style="left:81.5%; top:82.5%;" data-place="pitca" onclick="openPlace('pitca')" tabindex="0">
                         <span class="hotspot-badge">🍕 PIT-CA</span>
                     </div>
                 </div>
@@ -817,9 +799,6 @@
 </div>
 
 <script>
-    /* =========================================================
-       DANE I STAN GRY
-       ========================================================= */
     const DAYS_PL = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
 
     const PLACE_INFO = {
@@ -850,882 +829,655 @@
         },
         burdel: {
             title: '👠 Klub "Pod Czerwonym Dachem"',
-            desc: 'Ekskluzywna rozrywka (18+, parodyjna wersja tekstowa).',
-            hours: 'Otwarte: 18:00 – 04:00 (w dzień zamknięte!)'
+            desc: 'Ekskluzywna rozrywka (18+, parodyjna wersja tekstowa) — podbija Rozrywkę, ale kosztuje.',
+            hours: 'Otwarte: 18:00 – 04:00'
         },
         burgopak: {
-            title: '🏭 Burgopak (Praca)',
-            desc: 'Zatrudnij się i pakuj zestawy na czas! Główny sposób na zarobek.',
-            hours: 'Zmiana: Pon–Pt, 14:00 – 22:00'
+            title: '🏭 BURGOPAK',
+            desc: 'Fabryka burgerów i paczek! Zatrudnij się i złóż zamówienie na czas, żeby zarobić.',
+            hours: 'Otwarte: 07:00 – 22:00'
         },
         pitca: {
-            title: '🍕 Pit-ca',
-            desc: 'Najlepsza pizza w całych Sulbinach! Syci na długo i poprawia humor.',
-            hours: 'Otwarte: 10:00 – 23:00'
+            title: '🍕 PIT-CA',
+            desc: 'Kultowa pizzeria w Sulbinach. Szybko nasyca i poprawia humor.',
+            hours: 'Otwarte: 11:00 – 23:30'
         }
     };
 
-    const BURGER_ITEMS = [
-        { id: 'bun', label: '🍞 Bułka' },
-        { id: 'patty', label: '🥩 Kotlet' },
-        { id: 'cheese', label: '🧀 Ser' },
-        { id: 'sauce', label: '🥫 Sos' },
-        { id: 'box', label: '📦 Karton' }
-    ];
+    const INGREDIENTS = ['Bułka', 'Kotlet', 'Ser', 'Ogórek', 'Sos'];
+    const SLOT_SYMBOLS = ['🍒', '🍋', '🔔', '7️⃣'];
 
-    let state = {};
-    let workSession = null;
-    let workTimerInterval = null;
-    let audioCtx = null;
+    let state = {
+        day: 1,
+        minutes: 10 * 60,
+        money: 150,
+        rentPaidToday: false,
+        job: 'Bezrobotny',
+        energy: 85,
+        hunger: 80,
+        fun: 75,
+        strength: 10,
+        muted: false,
+        currentOrder: [],
+        orderProgress: 0
+    };
 
-    function createInitialState() {
-        return {
-            day: 1,
-            hour: 10,
-            minute: 0,
-            money: 150,
-            rent: 100,
-            rentPaid: false,
-            energy: 85,
-            hunger: 80,
-            fun: 75,
-            strength: 10,
-            employed: false,
-            workedToday: false,
-            muted: false,
-            gameOver: false,
-            currentView: 'room'
-        };
+    let toastTimer = null;
+
+    function getRentAmount() {
+        return 100 + (state.day - 1) * 50;
     }
 
-    /* =========================================================
-       SYNTETYZOWANE DŹWIĘKI (WEB AUDIO API)
-       ========================================================= */
-    function playTone(freq, duration = 0.12, type = 'square', volume = 0.08) {
+    function formatTime(totalMins) {
+        const clamped = ((totalMins % 1440) + 1440) % 1440;
+        const h = Math.floor(clamped / 60);
+        const m = clamped % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function logMsg(msg) {
+        const el = document.getElementById('last-log');
+        if (el) el.textContent = msg;
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.style.display = 'none';
+        }, 2600);
+    }
+
+    function beep(freq = 520, durationMs = 70) {
         if (state.muted) return;
         try {
-            if (!audioCtx) {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AC();
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new Ctx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
             osc.frequency.value = freq;
-            gain.gain.value = volume;
+            gain.gain.value = 0.05;
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(ctx.destination);
             osc.start();
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-            osc.stop(audioCtx.currentTime + duration);
+            setTimeout(() => {
+                osc.stop();
+                ctx.close();
+            }, durationMs);
         } catch (e) {}
-    }
-
-    function playSuccessSound() {
-        playTone(523, 0.09, 'square', 0.07);
-        setTimeout(() => playTone(659, 0.09, 'square', 0.07), 85);
-        setTimeout(() => playTone(784, 0.18, 'square', 0.08), 170);
-    }
-
-    function playFailSound() {
-        playTone(220, 0.14, 'sawtooth', 0.08);
-        setTimeout(() => playTone(160, 0.22, 'sawtooth', 0.08), 120);
     }
 
     function toggleMute() {
         state.muted = !state.muted;
-        document.getElementById('btn-mute').textContent = state.muted ? '🔇 Dźwięk: WYŁ' : '🔊 Dźwięk: WŁ';
+        const btn = document.getElementById('btn-mute');
+        if (btn) btn.textContent = state.muted ? '🔇 Dźwięk: WYŁ' : '🔊 Dźwięk: WŁ';
     }
 
-    /* =========================================================
-       POMOCNICZE: CZAS, STATYSTYKI, LOGI, TOAST
-       ========================================================= */
-    function clamp(v, min = 0, max = 100) {
-        return Math.max(min, Math.min(max, Math.round(v)));
+    function clampStats() {
+        state.energy = Math.max(0, Math.min(100, state.energy));
+        state.hunger = Math.max(0, Math.min(100, state.hunger));
+        state.fun = Math.max(0, Math.min(100, state.fun));
+        state.strength = Math.max(0, Math.min(100, state.strength));
+        state.money = Math.max(0, state.money);
     }
 
-    function getDayIndex() {
-        return (state.day - 1) % 7; // 0=Pon ... 6=Nd
+    function triggerEviction(reasonText) {
+        const overlay = document.getElementById('gameover-overlay');
+        const reasonEl = document.getElementById('gameover-reason');
+        const statsEl = document.getElementById('gameover-stats');
+        if (reasonEl) reasonEl.textContent = reasonText;
+        if (statsEl) statsEl.textContent = `Przeżyto dni: ${state.day} | Końcowa gotówka: ${state.money} zł | Siła: ${state.strength}%`;
+        if (overlay) overlay.classList.add('open');
     }
 
-    function getDayName() {
-        return DAYS_PL[getDayIndex()];
-    }
+    function advanceTime(mins) {
+        const oldTotal = state.minutes;
+        const newTotal = oldTotal + mins;
+        const hoursPassed = mins / 60;
 
-    function formatTime() {
-        return String(state.hour).padStart(2, '0') + ':' + String(state.minute).padStart(2, '0');
-    }
+        state.energy -= Math.round(hoursPassed * 7);
+        state.hunger -= Math.round(hoursPassed * 8);
+        state.fun -= Math.round(hoursPassed * 5);
+        clampStats();
 
-    function setLog(msg) {
-        document.getElementById('last-log').textContent = msg;
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-        const el = document.getElementById('toast-banner');
-        el.textContent = msg;
-        el.style.display = 'block';
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
-    }
-
-    function modifyStats({ money = 0, energy = 0, hunger = 0, fun = 0, strength = 0 }) {
-        state.money = Math.max(0, Math.round(state.money + money));
-        state.energy = clamp(state.energy + energy);
-        state.hunger = clamp(state.hunger + hunger);
-        state.fun = clamp(state.fun + fun);
-        state.strength = clamp(state.strength + strength);
-    }
-
-    function advanceTime(minutesToAdd) {
-        if (state.gameOver) return;
-        const total = state.hour * 60 + state.minute + minutesToAdd;
-
-        // Pasywny spadek głodu i energii z upływem czasu
-        const hoursPassed = minutesToAdd / 60;
-        modifyStats({
-            hunger: -Math.round(hoursPassed * 3),
-            energy: -Math.round(hoursPassed * 2)
-        });
-
-        if (total >= 24 * 60) {
-            if (!state.rentPaid) {
-                state.hour = 0;
-                state.minute = 0;
+        if (newTotal >= 1440) {
+            if (!state.rentPaidToday) {
                 updateHUD();
-                triggerGameOver('Wybiła północ (00:00), a Ty nie zapłaciłeś czynszu! Właściciel eksmitował Cię z Sulbin.');
+                triggerEviction('Wybiła północ (00:00), a dzisiejszy czynsz nie został zapłacony! Właściciel zrobił eksmisję.');
                 return;
             }
-            const daysAdvanced = Math.floor(total / (24 * 60));
-            const rem = total % (24 * 60);
-            state.day += daysAdvanced;
-            state.hour = Math.floor(rem / 60);
-            state.minute = rem % 60;
-            state.rent += 50 * daysAdvanced;
-            state.rentPaid = false;
-            state.workedToday = false;
-            showToast(`🌅 Nowy dzień! Dzień ${state.day} (${getDayName()}). Nowy czynsz: ${state.rent} zł.`);
+            state.day += 1;
+            state.minutes = newTotal % 1440;
+            state.rentPaidToday = false;
+            logMsg(`Nowy dzień! Dzień ${state.day} (${DAYS_PL[(state.day - 1) % 7]}). Czynsz wynosi teraz ${getRentAmount()} zł.`);
         } else {
-            state.hour = Math.floor(total / 60);
-            state.minute = total % 60;
+            state.minutes = newTotal;
         }
-        updateHUD();
-    }
 
-    function triggerGameOver(reason) {
-        state.gameOver = true;
-        closePlaceModal();
-        playFailSound();
-        document.getElementById('gameover-reason').textContent = reason;
-        document.getElementById('gameover-stats').textContent =
-            `Przetrwałeś: ${state.day} dni | Zostało gotówki: ${state.money} zł | Siła: ${state.strength}%`;
-        document.getElementById('gameover-overlay').classList.add('open');
+        updateHUD();
     }
 
     function updateHUD() {
-        document.getElementById('hud-day').textContent = `Dzień ${state.day} (${getDayName()})`;
-        document.getElementById('hud-time').textContent = formatTime();
-        document.getElementById('hud-job').textContent = state.employed ? 'Praca: Burgopak' : 'Praca: Bezrobotny';
+        const dayName = DAYS_PL[(state.day - 1) % 7];
+        const rent = getRentAmount();
 
+        document.getElementById('hud-day').textContent = `Dzień ${state.day} (${dayName})`;
+        document.getElementById('hud-time').textContent = formatTime(state.minutes);
+        document.getElementById('hud-job').textContent = `Praca: ${state.job}`;
         document.getElementById('stat-money').textContent = `${state.money} zł`;
-        document.getElementById('stat-rent').textContent = `${state.rent} zł`;
+        document.getElementById('stat-rent').textContent = `${rent} zł`;
 
-        const rentStatusText = state.rentPaid ? 'OPŁACONY NA DZIŚ ✔' : 'NIEOPŁACONY NA DZIŚ!';
-        const rentClass = state.rentPaid ? 'rent-status-paid' : 'rent-status-unpaid';
-
-        const r1 = document.getElementById('stat-rent-status');
-        r1.textContent = rentStatusText;
-        r1.className = rentClass;
-
-        const r2 = document.getElementById('room-rent-status');
-        if (r2) {
-            r2.textContent = state.rentPaid ? 'OPŁACONY ✔' : 'NIEOPŁACONY';
-            r2.className = rentClass;
+        const rentStatusEl = document.getElementById('stat-rent-status');
+        const roomRentStatusEl = document.getElementById('room-rent-status');
+        if (state.rentPaidToday) {
+            rentStatusEl.textContent = 'OPŁACONY NA DZIŚ';
+            rentStatusEl.className = 'rent-status-paid';
+            roomRentStatusEl.textContent = 'OPŁACONY';
+            roomRentStatusEl.className = 'rent-status-paid';
+        } else {
+            rentStatusEl.textContent = 'NIEOPŁACONY NA DZIŚ!';
+            rentStatusEl.className = 'rent-status-unpaid';
+            roomRentStatusEl.textContent = 'NIEOPŁACONY';
+            roomRentStatusEl.className = 'rent-status-unpaid';
         }
 
-        document.getElementById('room-day-info').textContent = `Dzień ${state.day} (${getDayName()})`;
-        document.getElementById('room-rent-amount').textContent = `${state.rent} zł`;
+        document.getElementById('room-day-info').textContent = `Dzień ${state.day} (${dayName})`;
+        document.getElementById('room-rent-amount').textContent = `${rent} zł`;
+        document.getElementById('svg-cal-day').textContent = String(state.day);
+        document.getElementById('svg-cal-rent').textContent = `${rent} zł`;
 
-        const payBtn = document.getElementById('btn-pay-rent');
-        payBtn.disabled = state.rentPaid;
-        payBtn.textContent = state.rentPaid ? '✔ CZYNSZ OPŁACONY' : `💵 OPŁAĆ CZYNSZ (${state.rent} zł)`;
-
-        document.getElementById('svg-cal-day').textContent = state.day;
-        document.getElementById('svg-cal-rent').textContent = state.rentPaid ? 'OPŁAC.' : `${state.rent} zł`;
-
-        // Paski statystyk
-        const bars = [
-            ['energy', state.energy],
-            ['hunger', state.hunger],
-            ['fun', state.fun],
-            ['strength', state.strength]
-        ];
-        bars.forEach(([key, val]) => {
-            document.getElementById(`stat-${key}-txt`).textContent = `${val}%`;
-            document.getElementById(`stat-${key}-bar`).style.width = `${val}%`;
-        });
+        const setBar = (txtId, barId, val) => {
+            document.getElementById(txtId).textContent = `${val}%`;
+            document.getElementById(barId).style.width = `${val}%`;
+        };
+        setBar('stat-energy-txt', 'stat-energy-bar', state.energy);
+        setBar('stat-hunger-txt', 'stat-hunger-bar', state.hunger);
+        setBar('stat-fun-txt', 'stat-fun-bar', state.fun);
+        setBar('stat-strength-txt', 'stat-strength-bar', state.strength);
     }
 
-    /* =========================================================
-       NAWIGACJA: POKÓJ <-> MAPA
-       ========================================================= */
     function showRoom() {
-        state.currentView = 'room';
         document.getElementById('view-room').classList.add('active');
         document.getElementById('view-map').classList.remove('active');
         document.getElementById('btn-toggle-view').textContent = '🗺️ Mapa Sulbin';
-        playTone(400, 0.06);
-        updateHUD();
+        beep(440, 60);
     }
 
     function showMap() {
-        state.currentView = 'map';
         document.getElementById('view-map').classList.add('active');
         document.getElementById('view-room').classList.remove('active');
-        document.getElementById('btn-toggle-view').textContent = '🏠 Wróć do Pokoju';
-        playTone(480, 0.06);
+        document.getElementById('btn-toggle-view').textContent = '🏠 Pokój';
+        beep(587, 60);
     }
 
     function toggleMainView() {
-        if (state.currentView === 'room') showMap();
-        else showRoom();
+        const isMap = document.getElementById('view-map').classList.contains('active');
+        if (isMap) showRoom();
+        else showMap();
     }
 
-    /* =========================================================
-       OBSŁUGA OBRAZKA MAPY (FALLBACK + DRAG & DROP / INPUT)
-       ========================================================= */
-    function handleMapImageError() {
-        const img = document.getElementById('sulbiny-map-img');
-        const fb = document.getElementById('map-missing-fallback');
-        img.style.display = 'none';
-        fb.style.display = 'block';
-        document.querySelectorAll('.hotspot').forEach(h => h.style.display = 'none');
-    }
-
-    function applyUploadedMapFile(file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        const url = URL.createObjectURL(file);
-        const img = document.getElementById('sulbiny-map-img');
-        const fb = document.getElementById('map-missing-fallback');
-        img.src = url;
-        img.style.display = 'block';
-        fb.style.display = 'none';
-        document.querySelectorAll('.hotspot').forEach(h => h.style.display = 'block');
-        showToast('✅ Załadowano obrazek mapy Sulbin!');
-    }
-
-    function handleMapUpload(e) {
-        const file = e.target.files && e.target.files[0];
-        if (file) applyUploadedMapFile(file);
-    }
-
-    // Drag & Drop na kontener mapy
-    const mapContainer = document.getElementById('map-container');
-    mapContainer.addEventListener('dragover', (e) => { e.preventDefault(); });
-    mapContainer.addEventListener('drop', (e) => {
-        e.preventDefault();
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-            applyUploadedMapFile(e.dataTransfer.files[0]);
-        }
-    });
-
-    /* =========================================================
-       TOOLTIP NA MAPIE
-       ========================================================= */
-    const tooltip = document.getElementById('map-tooltip');
-    document.querySelectorAll('.hotspot').forEach((hs) => {
-        hs.addEventListener('mouseenter', () => {
-            const info = PLACE_INFO[hs.dataset.place];
-            if (!info) return;
-            document.getElementById('tt-title').textContent = info.title;
-            document.getElementById('tt-desc').textContent = info.desc;
-            document.getElementById('tt-hours').textContent = info.hours;
-            tooltip.style.display = 'block';
-            playTone(620, 0.03, 'triangle', 0.03);
-        });
-        hs.addEventListener('mousemove', (e) => {
-            const x = Math.min(window.innerWidth - 275, e.clientX + 16);
-            const y = Math.min(window.innerHeight - 110, e.clientY + 16);
-            tooltip.style.left = `${x}px`;
-            tooltip.style.top = `${y}px`;
-        });
-        hs.addEventListener('mouseleave', () => {
-            tooltip.style.display = 'none';
-        });
-    });
-
-    /* =========================================================
-       AKCJE W POKOJU
-       ========================================================= */
     function payRent() {
-        if (state.rentPaid) {
-            showToast('Czynsz na dziś jest już opłacony!');
+        const rent = getRentAmount();
+        if (state.rentPaidToday) {
+            showToast('Dzisiejszy czynsz jest już opłacony!');
             return;
         }
-        if (state.money < state.rent) {
-            playFailSound();
-            showToast(`Za mało gotówki! Potrzebujesz ${state.rent} zł, masz ${state.money} zł.`);
+        if (state.money < rent) {
+            showToast(`Za mało gotówki! Potrzebujesz ${rent} zł.`);
+            logMsg(`Brakuje ${rent - state.money} zł na opłacenie czynszu.`);
             return;
         }
-        state.money -= state.rent;
-        state.rentPaid = true;
-        playSuccessSound();
-        setLog(`Opłacono czynsz za Dzień ${state.day} (${state.rent} zł). Możesz spać spokojnie!`);
-        showToast('✔ Czynsz opłacony! Eksmisja oddalona.');
+        state.money -= rent;
+        state.rentPaidToday = true;
+        beep(784, 110);
         updateHUD();
+        showToast(`Opłacono czynsz (${rent} zł)!`);
+        logMsg(`Opłacono czynsz za Dzień ${state.day} (${rent} zł).`);
     }
 
     function takeNap() {
-        modifyStats({ energy: 30, fun: 4 });
+        state.energy += 30;
+        beep(392, 90);
         advanceTime(120);
-        playTone(300, 0.15, 'sine', 0.06);
-        setLog('Zrobiłeś 2-godzinną drzemkę (+30% Energii).');
-        showToast('😴 Drzemka +30% Energii');
+        logMsg('Drzemka zaliczona (+2h, +30% Energii).');
+        showToast('Drzemka: +30% Energii');
     }
 
     function sleepUntilMorning() {
-        if (!state.rentPaid) {
-            playFailSound();
-            showToast('Najpierw opłać czynsz, bo w nocy Cię eksmitują!');
+        if (!state.rentPaidToday) {
+            showToast('Najpierw opłać dzisiejszy czynsz, zanim pójdziesz spać na kolejny dzień!');
+            logMsg('Nie możesz przejść do kolejnego dnia bez opłaconego czynszu.');
             return;
         }
+        state.energy = 100;
         state.day += 1;
-        state.hour = 9;
-        state.minute = 0;
-        state.rent += 50;
-        state.rentPaid = false;
-        state.workedToday = false;
-        modifyStats({ energy: 100, hunger: -12 });
-        playSuccessSound();
-        setLog(`Wyspałeś się do rana! Dzień ${state.day} (${getDayName()}). Nowy czynsz: ${state.rent} zł.`);
-        showToast(`🌅 Nowy dzień! Czynsz wzrósł do ${state.rent} zł.`);
+        state.minutes = 8 * 60;
+        state.rentPaidToday = false;
+        beep(659, 120);
         updateHUD();
+        logMsg(`Dzień dobry! Zaczyna się Dzień ${state.day}. Czynsz wynosi ${getRentAmount()} zł.`);
+        showToast(`Nowy dzień (${state.day}) — Energia 100%!`);
     }
 
     function playOnPC() {
-        if (state.energy < 10) {
-            playFailSound();
-            showToast('Jesteś zbyt zmęczony, żeby grać!');
-            return;
-        }
-        modifyStats({ fun: 20, energy: -8, hunger: -5 });
+        state.fun += 20;
+        beep(600, 70);
         advanceTime(60);
-        playTone(540, 0.1, 'square', 0.05);
-        setLog('Zagrałeś godzinkę na starym kompie CRT (+20% Rozrywki).');
-        showToast('💻 +20% Rozrywki!');
+        logMsg('Sesja na starym PC (+1h, +20% Rozrywki).');
+        showToast('Stary PC: +20% Rozrywki');
     }
 
-    /* =========================================================
-       OTWIERANIE LOKACJI I MODALI
-       ========================================================= */
-    function openPlace(placeKey) {
-        tooltip.style.display = 'none';
-        playTone(500, 0.06);
+    function handleMapImageError() {
+        const img = document.getElementById('sulbiny-map-img');
+        const fallback = document.getElementById('map-missing-fallback');
+        if (img) img.style.display = 'none';
+        if (fallback) fallback.style.display = 'block';
+    }
 
-        if (placeKey === 'dom') {
-            showRoom();
-            return;
+    function handleMapUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = document.getElementById('sulbiny-map-img');
+        const fallback = document.getElementById('map-missing-fallback');
+        if (img) {
+            img.src = url;
+            img.style.display = 'block';
         }
+        if (fallback) fallback.style.display = 'none';
+        showToast('Wczytano własną mapę Sulbin!');
+    }
 
+    function initMapTooltips() {
+        const tooltip = document.getElementById('map-tooltip');
+        const ttTitle = document.getElementById('tt-title');
+        const ttDesc = document.getElementById('tt-desc');
+        const ttHours = document.getElementById('tt-hours');
+
+        document.querySelectorAll('.hotspot').forEach((spot) => {
+            const key = spot.getAttribute('data-place');
+            const info = PLACE_INFO[key];
+            if (!info) return;
+
+            spot.addEventListener('mouseenter', () => {
+                ttTitle.textContent = info.title;
+                ttDesc.textContent = info.desc;
+                ttHours.textContent = info.hours;
+                tooltip.style.display = 'block';
+            });
+
+            spot.addEventListener('mousemove', (e) => {
+                const offset = 16;
+                tooltip.style.left = `${e.clientX + offset}px`;
+                tooltip.style.top = `${e.clientY + offset}px`;
+            });
+
+            spot.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+    }
+
+    function openPlace(placeKey) {
+        const modal = document.getElementById('place-modal');
         const titleEl = document.getElementById('modal-title');
         const bodyEl = document.getElementById('modal-body');
-        titleEl.textContent = PLACE_INFO[placeKey].title;
+        const info = PLACE_INFO[placeKey];
+        if (!modal || !info) return;
 
-        if (placeKey === 'burgopak') renderBurgopakModal(bodyEl);
-        else if (placeKey === 'pitca') renderPitcaModal(bodyEl);
-        else if (placeKey === 'biedronka') renderBiedronkaModal(bodyEl);
-        else if (placeKey === 'boisko') renderBoiskoModal(bodyEl);
-        else if (placeKey === 'gym') renderGymModal(bodyEl);
-        else if (placeKey === 'kasyno') renderKasynoModal(bodyEl);
-        else if (placeKey === 'burdel') renderBurdelModal(bodyEl);
-
-        document.getElementById('place-modal').classList.add('open');
+        titleEl.textContent = info.title;
+        bodyEl.innerHTML = buildPlaceContent(placeKey);
+        modal.classList.add('open');
+        beep(523, 70);
     }
 
     function closePlaceModal() {
-        if (workTimerInterval) {
-            clearInterval(workTimerInterval);
-            workTimerInterval = null;
-        }
-        workSession = null;
         document.getElementById('place-modal').classList.remove('open');
     }
 
-    /* ---------------------------------------------------------
-       1. BURGOPAK (PRACA + MINIGIERKA PAKOWANIA)
-       --------------------------------------------------------- */
-    function renderBurgopakModal(container) {
-        const dayIdx = getDayIndex();
-        const isWeekday = dayIdx <= 4; // Pon–Pt
-        const isWorkHours = state.hour >= 14 && state.hour < 22;
-
-        if (!state.employed) {
-            container.innerHTML = `
-                <p>Witaj w fabryce <b>BURGOPAK</b>! Pakujemy tu zestawy dla całych Sulbin.</p>
-                <div class="room-info-card">
-                    • Godziny pracy: <b>Poniedziałek–Piątek, 14:00 – 22:00</b><br>
-                    • Premia do wypłaty za każde spakowane zamówienie + bonus za Twoją <b>Siłę (${state.strength}%)</b>!
-                </div>
-                <div style="margin-top:14px; text-align:center;">
-                    <button class="retro-btn retro-btn-gold" onclick="hireAtBurgopak()">📝 Zatrudnij się w Burgopaku!</button>
-                </div>
-            `;
-            return;
-        }
-
-        if (!isWeekday || !isWorkHours) {
-            container.innerHTML = `
-                <div class="room-info-card" style="border-color:#FF5555;">
-                    <b style="color:#FF5555;">⛔ ZAKŁAD ZAMKNIĘTY DLA ZMIANY!</b><br>
-                    Teraz jest: <b>${getDayName()}, ${formatTime()}</b>.<br>
-                    Zmiana odbywa się: <b>Poniedziałek–Piątek, 14:00 – 22:00</b>.
-                </div>
-                ${isWeekday && state.hour < 14 ? `
-                    <div style="margin-top:12px; text-align:center;">
-                        <button class="retro-btn" onclick="waitUntilShift()">⏰ Poczekaj do 14:00 na zmianę</button>
+    function buildPlaceContent(key) {
+        if (key === 'dom') {
+            return `
+                <p>${PLACE_INFO.dom.desc}</p>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-card-title">💵 Opłać czynsz (${getRentAmount()} zł)</div>
+                        <button class="retro-btn retro-btn-green retro-btn-small" onclick="payRent(); openPlace('dom');">Zapłać</button>
                     </div>
-                ` : ''}
-            `;
-            return;
-        }
-
-        if (state.energy < 20) {
-            container.innerHTML = `
-                <div class="room-info-card">
-                    <b style="color:#FF5555;">Jesteś zbyt zmęczony na zmianę!</b> (Potrzeba min. 20% Energii).<br>
-                    Wróć do domu się zdrzemnąć albo kup energetyka w Biedronce.
+                    <div class="item-card">
+                        <div class="item-card-title">😴 Drzemka (+2h)</div>
+                        <button class="retro-btn retro-btn-small" onclick="takeNap(); openPlace('dom');">+30% Energii</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">🌙 Śpij do rana</div>
+                        <button class="retro-btn retro-btn-gold retro-btn-small" onclick="closePlaceModal(); sleepUntilMorning();">Nowy dzień</button>
+                    </div>
                 </div>
             `;
+        }
+
+        if (key === 'biedronka') {
+            return `
+                <p>${PLACE_INFO.biedronka.desc}</p>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-card-title">🥖 Bułka z Biedry (15 zł)</div>
+                        <button class="retro-btn retro-btn-green retro-btn-small" onclick="buyFood(15, 22, 5, 'Bułka z Biedry')">Kup (+22% Najedzenia)</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">🍜 Zupka chińska (25 zł)</div>
+                        <button class="retro-btn retro-btn-green retro-btn-small" onclick="buyFood(25, 38, 10, 'Zupka chińska')">Kup (+38% Najedzenia)</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">⚡ Energetyk 2006 (20 zł)</div>
+                        <button class="retro-btn retro-btn-gold retro-btn-small" onclick="buyEnergyDrink(20, 28, 8)">Kup (+28% Energii)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (key === 'pitca') {
+            return `
+                <p>${PLACE_INFO.pitca.desc}</p>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-card-title">🍕 Kawałek Pit-cy (30 zł)</div>
+                        <button class="retro-btn retro-btn-green retro-btn-small" onclick="buyFood(30, 42, 15, 'Kawałek Pit-cy')">Zamów (+42% Najedzenia)</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">🍕 Duża Pit-ca Ekipy (55 zł)</div>
+                        <button class="retro-btn retro-btn-gold retro-btn-small" onclick="buyFood(55, 70, 25, 'Duża Pit-ca Ekipy')">Zamów (+70% Najedzenia)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (key === 'gym') {
+            return `
+                <p>${PLACE_INFO.gym.desc} Aktualna Siła: <b style="color:var(--gold);">${state.strength}%</b></p>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-card-title">🏋️ Trening na ławce (25 zł, 90 min)</div>
+                        <button class="retro-btn retro-btn-gold retro-btn-small" onclick="trainAtGym(25, 90, 12, 20)">Ćwicz (+12% Siły)</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">🥊 Ostra sesja siłowa (45 zł, 150 min)</div>
+                        <button class="retro-btn retro-btn-red retro-btn-small" onclick="trainAtGym(45, 150, 22, 35)">Ćwicz (+22% Siły)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (key === 'boisko') {
+            return `
+                <p>${PLACE_INFO.boisko.desc}</p>
+                <p>Wyceluj rzut karny (stawka: <b>20 zł</b>, wygrana: <b>+45 zł</b> i <b>+15% Rozrywki</b>):</p>
+                <div class="goal-grid">
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(0)">⬅️ Lewy róg</button>
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(1)">⬆️ Środek</button>
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(2)">➡️ Prawy róg</button>
+                </div>
+                <div id="penalty-result" style="font-weight:bold; color:var(--yellow);"></div>
+            `;
+        }
+
+        if (key === 'kasyno') {
+            return `
+                <p>${PLACE_INFO.kasyno.desc} Koszt spinu: <b>25 zł</b>.</p>
+                <div class="slot-machine">
+                    <div class="slot-reels">
+                        <div class="slot-reel" id="reel-1">🍒</div>
+                        <div class="slot-reel" id="reel-2">🍋</div>
+                        <div class="slot-reel" id="reel-3">7️⃣</div>
+                    </div>
+                    <button class="retro-btn retro-btn-gold" onclick="spinSlots()">🎰 KRĘĆ (25 zł)</button>
+                    <div id="slot-result" style="margin-top:10px; font-weight:bold; color:var(--cyan);"></div>
+                </div>
+            `;
+        }
+
+        if (key === 'burdel') {
+            return `
+                <p>${PLACE_INFO.burdel.desc}</p>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-card-title">🍸 Drink i pogawędka (50 zł, 60 min)</div>
+                        <button class="retro-btn retro-btn-gold retro-btn-small" onclick="visitClub(50, 60, 30)">Wejdź (+30% Rozrywki)</button>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">VIP Loża 2006 (90 zł, 120 min)</div>
+                        <button class="retro-btn retro-btn-red retro-btn-small" onclick="visitClub(90, 120, 50)">Wejdź (+50% Rozrywki)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (key === 'burgopak') {
+            if (!state.currentOrder.length) generateBurgopakOrder();
+            const chipsHtml = state.currentOrder.map((ing, idx) => {
+                const done = idx < state.orderProgress;
+                return `<span class="order-chip ${done ? 'done' : ''}">${done ? '✔ ' : ''}${ing}</span>`;
+            }).join('');
+
+            const buttonsHtml = INGREDIENTS.map((ing) => (
+                `<button class="retro-btn retro-btn-small" onclick="addBurgopakIngredient('${ing}')">${ing}</button>`
+            )).join('');
+
+            return `
+                <p>${PLACE_INFO.burgopak.desc}</p>
+                <p>Aktualny etat: <b style="color:var(--green);">${state.job}</b> | Premia za Siłę: <b>+${Math.floor(state.strength / 5) * 10} zł</b></p>
+                <button class="retro-btn retro-btn-gold retro-btn-small" onclick="takeBurgopakJob()">🏭 Zatrudnij się w Burgopaku</button>
+                <div class="burgopak-order-box">
+                    <div style="color:var(--yellow); font-weight:bold;">ZŁÓŻ ZAMÓWIENIE W KOLEJNOŚCI:</div>
+                    <div class="order-sequence">${chipsHtml}</div>
+                </div>
+                <div class="ingredient-btn-row">${buttonsHtml}</div>
+                <div id="burgopak-msg" style="margin-top:8px; color:var(--cyan); font-weight:bold;"></div>
+            `;
+        }
+
+        return `<p>${info.desc}</p>`;
+    }
+
+    function buyFood(cost, hungerGain, funGain, label) {
+        if (state.money < cost) {
+            showToast(`Za mało gotówki (${cost} zł)!`);
             return;
         }
-
-        container.innerHTML = `
-            <p>Jesteś gotowy na zmianę w <b>Burgopaku</b>! Klikaj składniki w podanej kolejności przez <b>20 sekund</b>, aby spakować jak najwięcej zamówień.</p>
-            <p>Twoja aktualna Siła (<b>${state.strength}%</b>) daje bonus <b>+${Math.floor(state.strength / 2)} zł</b> do podstawy za zmianę!</p>
-            <div style="text-align:center; margin-top:14px;">
-                <button class="retro-btn retro-btn-green" onclick="startBurgopakMinigame()">▶ Rozpocznij zmianę!</button>
-            </div>
-        `;
+        state.money -= cost;
+        state.hunger += hungerGain;
+        state.fun += funGain;
+        beep(660, 80);
+        advanceTime(20);
+        logMsg(`Zjedzono: ${label} (+${hungerGain}% Najedzenia).`);
+        showToast(`${label}: +${hungerGain}% Najedzenia`);
+        openPlace(document.getElementById('modal-title').textContent.includes('Pit-ca') ? 'pitca' : 'biedronka');
     }
 
-    function hireAtBurgopak() {
-        state.employed = true;
-        playSuccessSound();
-        setLog('Zatrudniłeś się w Burgopaku! Zmiana: Pon–Pt, 14:00–22:00.');
-        showToast('🎉 Zatrudniony w Burgopaku!');
-        updateHUD();
-        renderBurgopakModal(document.getElementById('modal-body'));
-    }
-
-    function waitUntilShift() {
-        const minsLeft = (14 * 60) - (state.hour * 60 + state.minute);
-        if (minsLeft > 0) advanceTime(minsLeft);
-        renderBurgopakModal(document.getElementById('modal-body'));
-    }
-
-    function generateBurgerOrder() {
-        const core = ['bun', 'patty', 'cheese', 'sauce'];
-        // Losowa kolejność środkowych składników + zawsze Karton na końcu
-        for (let i = core.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [core[i], core[j]] = [core[j], core[i]];
+    function buyEnergyDrink(cost, energyGain, funGain) {
+        if (state.money < cost) {
+            showToast(`Za mało gotówki (${cost} zł)!`);
+            return;
         }
-        core.push('box');
-        return core;
+        state.money -= cost;
+        state.energy += energyGain;
+        state.fun += funGain;
+        beep(740, 80);
+        advanceTime(15);
+        logMsg(`Wypito energetyk (+${energyGain}% Energii).`);
+        showToast(`Energetyk: +${energyGain}% Energii`);
+        openPlace('biedronka');
     }
 
-    function startBurgopakMinigame() {
-        workSession = {
-            timeLeft: 20,
-            packed: 0,
-            order: generateBurgerOrder(),
-            step: 0
-        };
-        renderBurgopakGameUI();
-        workTimerInterval = setInterval(() => {
-            if (!workSession) return;
-            workSession.timeLeft--;
-            const tEl = document.getElementById('work-timer');
-            if (tEl) tEl.textContent = workSession.timeLeft;
-            if (workSession.timeLeft <= 0) finishBurgopakMinigame();
-        }, 1000);
+    function trainAtGym(cost, mins, strGain, energyCost) {
+        if (state.money < cost) {
+            showToast(`Potrzebujesz ${cost} zł na wejście!`);
+            return;
+        }
+        state.money -= cost;
+        state.strength += strGain;
+        state.energy -= energyCost;
+        beep(500, 90);
+        advanceTime(mins);
+        logMsg(`Trening w GYM (+${strGain}% Siły).`);
+        showToast(`Siła +${strGain}%!`);
+        openPlace('gym');
     }
 
-    function renderBurgopakGameUI() {
-        const body = document.getElementById('modal-body');
-        if (!workSession) return;
-        const chips = workSession.order.map((id, idx) => {
-            const item = BURGER_ITEMS.find(x => x.id === id);
-            return `<span class="order-chip ${idx < workSession.step ? 'done' : ''}">${item.label}</span>`;
-        }).join('');
+    function shootPenalty(chosenZone) {
+        const bet = 20;
+        if (state.money < bet) {
+            showToast(`Potrzebujesz ${bet} zł na zakład!`);
+            return;
+        }
+        state.money -= bet;
+        const keeperZone = Math.floor(Math.random() * 3);
+        advanceTime(30);
+        const resEl = document.getElementById('penalty-result');
 
-        const btns = BURGER_ITEMS.map(item =>
-            `<button class="retro-btn retro-btn-gold" onclick="clickBurgerItem('${item.id}')">${item.label}</button>`
-        ).join('');
-
-        body.innerHTML = `
-            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px;">
-                <span>⏱️ Czas: <b id="work-timer" style="color:var(--yellow);">${workSession.timeLeft}</b>s</span>
-                <span>📦 Spakowane: <b style="color:var(--green);">${workSession.packed}</b></span>
-            </div>
-            <div class="burgopak-order-box">
-                <div style="color:var(--cyan); font-weight:bold;">ZAMÓWIENIE — KLIKAJ PO KOLEI:</div>
-                <div class="order-sequence">${chips}</div>
-            </div>
-            <div class="ingredient-btn-row">${btns}</div>
-        `;
+        if (chosenZone !== keeperZone) {
+            state.money += 45;
+            state.fun += 15;
+            beep(880, 120);
+            updateHUD();
+            if (resEl) resEl.textContent = '⚽ GOOOL! Bramkarz rzucił się w drugą stronę! Wygrywasz 45 zł i +15% Rozrywki!';
+            logMsg('Rzut karny: GOOOL! +45 zł.');
+        } else {
+            beep(220, 140);
+            updateHUD();
+            if (resEl) resEl.textContent = '🧤 Obronił! Bramkarz wyczuł intencje.';
+            logMsg('Rzut karny: obroniony przez bramkarza.');
+        }
     }
 
-    function clickBurgerItem(itemId) {
-        if (!workSession) return;
-        const expected = workSession.order[workSession.step];
-        if (itemId === expected) {
-            playTone(600 + workSession.step * 70, 0.06, 'square', 0.06);
-            workSession.step++;
-            if (workSession.step >= workSession.order.length) {
-                workSession.packed++;
-                workSession.order = generateBurgerOrder();
-                workSession.step = 0;
-                playSuccessSound();
+    function spinSlots() {
+        const cost = 25;
+        if (state.money < cost) {
+            showToast(`Potrzebujesz ${cost} zł na spin!`);
+            return;
+        }
+        state.money -= cost;
+        advanceTime(15);
+
+        const r1 = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+        const r2 = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+        const r3 = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+
+        document.getElementById('reel-1').textContent = r1;
+        document.getElementById('reel-2').textContent = r2;
+        document.getElementById('reel-3').textContent = r3;
+
+        const resEl = document.getElementById('slot-result');
+        if (r1 === r2 && r2 === r3) {
+            const win = r1 === '7️⃣' ? 250 : 120;
+            state.money += win;
+            state.fun += 20;
+            beep(988, 180);
+            if (resEl) resEl.textContent = `🎉 JACKPOT! Trzy ${r1} — wygrywasz ${win} zł!`;
+            logMsg(`Kasyno: JACKPOT! +${win} zł.`);
+        } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+            state.money += 40;
+            beep(700, 100);
+            if (resEl) resEl.textContent = `✨ Para! Wracasz z wygraną 40 zł.`;
+            logMsg('Kasyno: para! +40 zł.');
+        } else {
+            beep(240, 120);
+            if (resEl) resEl.textContent = `💀 Nic tym razem (-25 zł).`;
+            logMsg('Kasyno: przegrana (-25 zł).');
+        }
+        updateHUD();
+    }
+
+    function visitClub(cost, mins, funGain) {
+        if (state.money < cost) {
+            showToast(`Potrzebujesz ${cost} zł!`);
+            return;
+        }
+        state.money -= cost;
+        state.fun += funGain;
+        beep(620, 90);
+        advanceTime(mins);
+        logMsg(`Klub: +${funGain}% Rozrywki.`);
+        showToast(`Rozrywka +${funGain}%`);
+        openPlace('burdel');
+    }
+
+    function takeBurgopakJob() {
+        state.job = 'Składacz Burgopaka';
+        beep(784, 100);
+        updateHUD();
+        showToast('Zatrudniono Cię w Burgopaku!');
+        logMsg('Nowa praca: Składacz Burgopaka.');
+    }
+
+    function generateBurgopakOrder() {
+        const len = 3;
+        const arr = [];
+        for (let i = 0; i < len; i++) {
+            arr.push(INGREDIENTS[Math.floor(Math.random() * INGREDIENTS.length)]);
+        }
+        state.currentOrder = arr;
+        state.orderProgress = 0;
+    }
+
+    function addBurgopakIngredient(ing) {
+        const expected = state.currentOrder[state.orderProgress];
+        const msgEl = document.getElementById('burgopak-msg');
+        if (ing === expected) {
+            state.orderProgress += 1;
+            beep(660, 60);
+            if (state.orderProgress >= state.currentOrder.length) {
+                const basePay = state.job === 'Składacz Burgopaka' ? 55 : 35;
+                const bonus = Math.floor(state.strength / 5) * 10;
+                const earned = basePay + bonus;
+                state.money += earned;
+                advanceTime(45);
+                generateBurgopakOrder();
+                updateHUD();
+                logMsg(`Wydano zamówienie w Burgopaku! Zarobiono ${earned} zł.`);
+                openPlace('burgopak');
+                showToast(`Zamówienie wydane! +${earned} zł`);
+            } else {
+                openPlace('burgopak');
             }
         } else {
-            playFailSound();
-            workSession.step = 0;
-            showToast('❌ Pomyłka! Składaj zamówienie od początku.');
+            beep(200, 140);
+            state.orderProgress = 0;
+            openPlace('burgopak');
+            const freshMsg = document.getElementById('burgopak-msg');
+            if (freshMsg) freshMsg.textContent = '❌ Zły składnik! Zaczynasz zamówienie od nowa.';
+            else if (msgEl) msgEl.textContent = '❌ Zły składnik!';
         }
-        renderBurgopakGameUI();
     }
 
-    function finishBurgopakMinigame() {
-        clearInterval(workTimerInterval);
-        workTimerInterval = null;
-        const packed = workSession.packed;
-        const strengthBonus = Math.floor(state.strength / 2);
-        const basePay = 60 + strengthBonus;
-        const perPack = packed * 25;
-        const totalEarned = basePay + perPack;
-
-        workSession = null;
-        state.workedToday = true;
-        modifyStats({ money: totalEarned, energy: -24, hunger: -20, fun: -6 });
-        advanceTime(180); // 3 godziny zmiany
-
-        playSuccessSound();
-        setLog(`Zmiana w Burgopaku zakończona! Spakowano: ${packed}, wypłata: +${totalEarned} zł.`);
-
-        document.getElementById('modal-body').innerHTML = `
-            <div class="room-info-card" style="text-align:center;">
-                <h2 style="color:var(--green); margin-bottom:8px;">💰 KONIEC ZMIANY!</h2>
-                <div>Spakowane zamówienia: <b>${packed}</b></div>
-                <div>Podstawa + bonus Siły: <b>${basePay} zł</b></div>
-                <div>Premia za paczki: <b>${perPack} zł</b></div>
-                <div style="font-size:20px; color:var(--yellow); margin-top:8px;"><b>ŁĄCZNIE: +${totalEarned} zł</b></div>
-                <div style="font-size:12px; color:#BBBBFF; margin-top:6px;">(-24% Energii, -20% Najedzenia, -6% Rozrywki, +3h)</div>
-            </div>
-            <div style="text-align:center; margin-top:12px;">
-                <button class="retro-btn retro-btn-gold" onclick="closePlaceModal()">Wróć na mapę</button>
-            </div>
-        `;
-        updateHUD();
-    }
-
-    /* ---------------------------------------------------------
-       2. PIT-CA (PIZZERIA)
-       --------------------------------------------------------- */
-    function renderPitcaModal(container) {
-        if (state.hour < 10 || state.hour >= 23) {
-            container.innerHTML = `<div class="room-info-card">Pizzeria Pit-ca jest teraz zamknięta! (Otwarte: 10:00 – 23:00).</div>`;
-            return;
-        }
-        const menu = [
-            { name: 'Margherita', price: 25, hunger: 30, fun: 8, energy: 5, time: 30, desc: 'Klasyk z serem i sosem.' },
-            { name: 'Pepperoni', price: 38, hunger: 45, fun: 14, energy: 8, time: 40, desc: 'Ostra kiełbasa dla prawdziwego sigmy.' },
-            { name: 'Pit-ca Specjal', price: 55, hunger: 75, fun: 25, energy: 15, time: 45, desc: 'Wszystko co było w lodówce!' }
-        ];
-        container.innerHTML = `<p>Zapach gorącej Pit-cy unosi się nad całymi Sulbinami!</p><div class="item-grid">` +
-            menu.map((m, i) => `
-                <div class="item-card">
-                    <div>
-                        <div class="item-card-title">🍕 ${m.name}</div>
-                        <div style="font-size:12px; color:#CCCCCC;">${m.desc}</div>
-                        <div style="font-size:11px; color:var(--green); margin-top:4px;">+${m.hunger}% Jedzenia | +${m.fun}% Rozrywki</div>
-                    </div>
-                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="buyFood('${m.name}', ${m.price}, ${m.hunger}, ${m.energy}, ${m.fun}, ${m.time})">
-                        Kup (${m.price} zł)
-                    </button>
-                </div>
-            `).join('') + `</div>`;
-    }
-
-    /* ---------------------------------------------------------
-       3. BIEDRONKA
-       --------------------------------------------------------- */
-    function renderBiedronkaModal(container) {
-        if (state.hour < 6 || state.hour >= 23) {
-            container.innerHTML = `<div class="room-info-card">Biedronka jest zamknięta! (Otwarte: 06:00 – 23:00).</div>`;
-            return;
-        }
-        const goods = [
-            { name: 'Bułka z serem', price: 8, hunger: 16, energy: 2, fun: 2, time: 15, desc: 'Tanie i zapycha.' },
-            { name: 'Zupka chińska', price: 12, hunger: 25, energy: 4, fun: 4, time: 20, desc: 'Dieta studencka 2006.' },
-            { name: 'Energetyk Monster', price: 15, hunger: 5, energy: 42, fun: 6, time: 10, desc: 'Potężny zastrzyk energii!' },
-            { name: 'Pizza mrożona', price: 20, hunger: 38, energy: 4, fun: 6, time: 30, desc: 'Prawie jak Pit-ca.' }
-        ];
-        container.innerHTML = `<p>Codziennie niskie ceny w Sulbinach!</p><div class="item-grid">` +
-            goods.map(g => `
-                <div class="item-card">
-                    <div>
-                        <div class="item-card-title">🛒 ${g.name}</div>
-                        <div style="font-size:12px; color:#CCCCCC;">${g.desc}</div>
-                        <div style="font-size:11px; color:var(--green); margin-top:4px;">+${g.hunger}% Jedzenia | +${g.energy}% Energii</div>
-                    </div>
-                    <button class="retro-btn retro-btn-green retro-btn-small" onclick="buyFood('${g.name}', ${g.price}, ${g.hunger}, ${g.energy}, ${g.fun}, ${g.time})">
-                        Kup (${g.price} zł)
-                    </button>
-                </div>
-            `).join('') + `</div>`;
-    }
-
-    function buyFood(name, price, hunger, energy, fun, time) {
-        if (state.money < price) {
-            playFailSound();
-            showToast(`Za mało kasy na: ${name} (${price} zł)!`);
-            return;
-        }
-        modifyStats({ money: -price, hunger, energy, fun });
-        advanceTime(time);
-        playSuccessSound();
-        setLog(`Kupiono i zjedzono: ${name} (-${price} zł).`);
-        showToast(`✔ Zjedzono: ${name}!`);
-        updateHUD();
-    }
-
-    /* ---------------------------------------------------------
-       4. BOISKO (MINIGIERKA RZUT KARNY)
-       --------------------------------------------------------- */
-    function renderBoiskoModal(container) {
-        if (state.hour < 8 || state.hour >= 22) {
-            container.innerHTML = `<div class="room-info-card">Na boisku już ciemno! (Otwarte: 08:00 – 22:00).</div>`;
-            return;
-        }
-        container.innerHTML = `
-            <p>Ziomki grają mecz! Pokop gałę dla relaksu albo strzel karnego o <b>30 zł</b> zakładu!</p>
-            <div style="text-align:center; margin-bottom:10px;">
-                <button class="retro-btn" onclick="playCasualMatch()">⚽ Pokop gałę (+1h, +28% Rozrywki, -12% Energii)</button>
-            </div>
-            <div class="room-info-card" style="text-align:center;">
-                <div style="color:var(--yellow); font-weight:bold; margin-bottom:6px;">🎯 RZUT KARNY (Wygrana: +30 zł | Pudło: -10 zł)</div>
-                <div>Wybierz róg bramki:</div>
-                <div class="goal-grid">
-                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(0)">↖️ Lewy</button>
-                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(1)">⬆️ Środek</button>
-                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(2)">↗️ Prawy</button>
-                </div>
-                <div id="penalty-result" style="font-weight:bold; min-height:22px;"></div>
-            </div>
-        `;
-    }
-
-    function playCasualMatch() {
-        if (state.energy < 12) {
-            playFailSound();
-            showToast('Za mało energii na mecz!');
-            return;
-        }
-        modifyStats({ fun: 28, energy: -12, hunger: -10, strength: 3 });
-        advanceTime(60);
-        playSuccessSound();
-        setLog('Fajny mecz na boisku! (+28% Rozrywki, +3% Siły).');
-        showToast('⚽ +28% Rozrywki!');
-    }
-
-    function shootPenalty(choice) {
-        if (state.energy < 8) {
-            showToast('Brak sił na strzał!');
-            return;
-        }
-        const keeper = Math.floor(Math.random() * 3);
-        const resEl = document.getElementById('penalty-result');
-        advanceTime(20);
-        if (choice !== keeper) {
-            modifyStats({ money: 30, fun: 16, energy: -8 });
-            playSuccessSound();
-            resEl.style.color = '#00FF00';
-            resEl.textContent = '🥅 GOOOL! Bramkarz rzucił się w inną stronę! +30 zł!';
-            setLog('Trafiony rzut karny na boisku! +30 zł.');
-        } else {
-            modifyStats({ money: -10, fun: 4, energy: -8 });
-            playFailSound();
-            resEl.style.color = '#FF5555';
-            resEl.textContent = '❌ OBRONA! Bramkarz wyczuł Twój strzał! -10 zł.';
-            setLog('Pudło w karnym na boisku. -10 zł.');
-        }
-        updateHUD();
-    }
-
-    /* ---------------------------------------------------------
-       5. SIŁOWNIA / GYM
-       --------------------------------------------------------- */
-    function renderGymModal(container) {
-        if (state.hour < 6 || state.hour >= 23) {
-            container.innerHTML = `<div class="room-info-card">Siłownia zamknięta! (Otwarte: 06:00 – 23:00).</div>`;
-            return;
-        }
-        container.innerHTML = `
-            <p>Buduj formę! Wyższa <b>Siła</b> zwiększa Twoją podstawową wypłatę w <b>Burgopaku</b>.</p>
-            <div class="item-grid">
-                <div class="item-card">
-                    <div class="item-card-title">🏋️ Lekki trening</div>
-                    <div>+8% Siły | -16% Energii | -12% Jedzenia | +10% Rozrywki | +1h</div>
-                    <button class="retro-btn retro-btn-green retro-btn-small" onclick="doWorkout(15, 8, -16, -12, 10, 60)">Wejście (15 zł)</button>
-                </div>
-                <div class="item-card">
-                    <div class="item-card-title">🔥 Ciężka pompa</div>
-                    <div>+18% Siły | -30% Energii | -22% Jedzenia | +16% Rozrywki | +2h</div>
-                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="doWorkout(30, 18, -30, -22, 16, 120)">Wejście (30 zł)</button>
-                </div>
-            </div>
-        `;
-    }
-
-    function doWorkout(cost, str, ene, hun, fun, mins) {
-        if (state.money < cost) {
-            playFailSound();
-            showToast(`Potrzebujesz ${cost} zł na wejściówkę!`);
-            return;
-        }
-        if (state.energy < Math.abs(ene)) {
-            playFailSound();
-            showToast('Jesteś za bardzo zmęczony na ten trening!');
-            return;
-        }
-        modifyStats({ money: -cost, strength: str, energy: ene, hunger: hun, fun });
-        advanceTime(mins);
-        playSuccessSound();
-        setLog(`Trening na siłowni ukończony! +${str}% Siły.`);
-        showToast(`💪 +${str}% Siły!`);
-        updateHUD();
-    }
-
-    /* ---------------------------------------------------------
-       6. KASYNO (JEDNORĘKI BANDYTA)
-       --------------------------------------------------------- */
-    function renderKasynoModal(container) {
-        container.innerHTML = `
-            <p>Jednoręki bandyta Sulbiny! <b>3x taki sam symbol = JACKPOT (5x–10x)</b>, <b>2x taki sam = 1.5x stawki</b>!</p>
-            <div class="slot-machine">
-                <div class="slot-reels">
-                    <div class="slot-reel" id="reel-0">🍒</div>
-                    <div class="slot-reel" id="reel-1">7️⃣</div>
-                    <div class="slot-reel" id="reel-2">💎</div>
-                </div>
-                <div id="slot-msg" style="color:var(--yellow); font-weight:bold; min-height:22px; margin-bottom:10px;">
-                    Wybierz stawkę i zakręć!
-                </div>
-                <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-                    <button class="retro-btn retro-btn-gold" onclick="spinSlots(20)">Zakręć (20 zł)</button>
-                    <button class="retro-btn retro-btn-gold" onclick="spinSlots(50)">Zakręć (50 zł)</button>
-                    <button class="retro-btn retro-btn-red" onclick="spinSlots(100)">Zakręć (100 zł)</button>
-                </div>
-            </div>
-        `;
-    }
-
-    function spinSlots(bet) {
-        if (state.money < bet) {
-            playFailSound();
-            showToast(`Za mało kasy na zakład ${bet} zł!`);
-            return;
-        }
-        modifyStats({ money: -bet, fun: 8 });
-        const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
-        const r = [0, 1, 2].map(() => symbols[Math.floor(Math.random() * symbols.length)]);
-        r.forEach((sym, i) => {
-            document.getElementById(`reel-${i}`).textContent = sym;
-        });
-
-        const msgEl = document.getElementById('slot-msg');
-        let win = 0;
-        if (r[0] === r[1] && r[1] === r[2]) {
-            win = r[0] === '7️⃣' ? bet * 10 : bet * 5;
-            msgEl.style.color = '#00FF00';
-            msgEl.textContent = `🎉 JACKPOT!!! Wygrałeś +${win} zł!`;
-            playSuccessSound();
-            setLog(`JACKPOT w kasynie! +${win} zł!`);
-        } else if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) {
-            win = Math.round(bet * 1.5);
-            msgEl.style.color = '#00FFFF';
-            msgEl.textContent = `✨ Para! Wygrywasz +${win} zł!`;
-            playTone(620, 0.14);
-            setLog(`Mała wygrana w kasynie: +${win} zł.`);
-        } else {
-            msgEl.style.color = '#FF5555';
-            msgEl.textContent = `💸 Pudło! Straciłeś ${bet} zł.`;
-            playFailSound();
-            setLog(`Przegrana w kasynie: -${bet} zł.`);
-        }
-
-        if (win > 0) modifyStats({ money: win, fun: 12 });
-        advanceTime(15);
-        updateHUD();
-    }
-
-    /* ---------------------------------------------------------
-       7. BURDEL (HUMORYSTYCZNY / PARODYJNY)
-       --------------------------------------------------------- */
-    function renderBurdelModal(container) {
-        const open = state.hour >= 18 || state.hour < 4;
-        if (!open) {
-            container.innerHTML = `<div class="room-info-card">Klub "Pod Czerwonym Dachem" otwiera się wieczorem! (18:00 – 04:00).</div>`;
-            return;
-        }
-        container.innerHTML = `
-            <p>Ekskluzywny lokal rozrywkowy w Sulbinach (wersja parodyjna / PG-13).</p>
-            <div class="item-grid">
-                <div class="item-card">
-                    <div class="item-card-title">🍹 Drinek i pogaduchy przy barze</div>
-                    <div>+35% Rozrywki | -10% Energii | +1h</div>
-                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="useClub(60, 35, -10, 60, 'Miły wieczór przy barze')">Zamów (60 zł)</button>
-                </div>
-                <div class="item-card">
-                    <div class="item-card-title">👑 Pakiet VIP "Król Sulbin"</div>
-                    <div>+75% Rozrywki | -20% Energii | +2h</div>
-                    <button class="retro-btn retro-btn-red retro-btn-small" onclick="useClub(140, 75, -20, 120, 'Pakiet VIP Król Sulbin')">Biorę! (140 zł)</button>
-                </div>
-            </div>
-        `;
-    }
-
-    function useClub(cost, fun, energy, mins, label) {
-        if (state.money < cost) {
-            playFailSound();
-            showToast(`Za mało kasy! Potrzebujesz ${cost} zł.`);
-            return;
-        }
-        modifyStats({ money: -cost, fun, energy });
-        advanceTime(mins);
-        playSuccessSound();
-        setLog(`${label}: +${fun}% Rozrywki (-${cost} zł).`);
-        showToast(`👠 +${fun}% Rozrywki!`);
-        updateHUD();
-    }
-
-    /* =========================================================
-       START I RESTART
-       ========================================================= */
     function restartGame() {
+        state = {
+            day: 1,
+            minutes: 10 * 60,
+            money: 150,
+            rentPaidToday: false,
+            job: 'Bezrobotny',
+            energy: 85,
+            hunger: 80,
+            fun: 75,
+            strength: 10,
+            muted: state.muted,
+            currentOrder: [],
+            orderProgress: 0
+        };
         document.getElementById('gameover-overlay').classList.remove('open');
-        state = createInitialState();
-        updateHUD();
+        closePlaceModal();
         showRoom();
-        setLog('Nowa gra rozpoczęta! Powodzenia w Sulbinach!');
+        updateHUD();
+        logMsg('Nowa gra rozpoczęta! Powodzenia w Sulbinach.');
     }
 
-    window.onload = function () {
-        state = createInitialState();
-        updateHUD();
-    };
+    initMapTooltips();
+    updateHUD();
 </script>
 </body>
 </html>
