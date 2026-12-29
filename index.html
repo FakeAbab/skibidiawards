@@ -730,9 +730,6 @@
             line-height: 1.25;
         }
 
-        /* ==============================================================
-           SYSTEM GŁOSOWANIA: OSOBNY PODGLĄD ŚRODKA I GŁOSOWANIE NA DOLNYM PASKU
-           ============================================================== */
         .nominees-grid-6 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1583,8 +1580,8 @@
                 centeredTwo: true,
                 description: "Dwie autorskie produkcje w bezpośrednim starciu!",
                 nominees: [
-                    { id: 'c7_1', name: '180°', userLabel: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
-                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/fnafpiopios.mp4', exactExtOnly: true }
+                    { id: 'c7_1', name: '180°', userLabel: 'CyberNat2000', userKey: 'cybernat2000', media: 'slimakajki/180stopni.mp4', exactExtOnly: true },
+                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/fnafpiopios.mp4', extraFallbacks: ['slimakajki/fnafpiopios.mov'] }
                 ]
             },
             {
@@ -1654,7 +1651,7 @@
                     { id: 'c12_3', name: 'parkury/ajczoki/rimurki/balasy/piopiosy/sobiechy', userLabel: 'Wszyscy', userKey: 'wszyscy', media: 'slimakajki/mem1.png' },
                     { id: 'c12_4', name: 'Nowy rok nowy ja / Ajczok', userLabel: 'Peli', userKey: 'peli', media: 'slimakajki/mem2.png' },
                     { id: 'c12_5', name: 'Top 4 wszystkiego', userLabel: 'Peli', userKey: 'peli', media: '' },
-                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/ukrzyzowanieajczoka.png', exactExtOnly: true }
+                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/ukrzyzowanieajczoka.mp4', exactExtOnly: true }
                 ]
             },
             {
@@ -1678,7 +1675,7 @@
                 description: "Najważniejszy projekt stworzony przez społeczność.",
                 nominees: [
                     { id: 'c14_1', name: 'Biskit7pl', userLabel: 'Slimakju', userKey: 'slimakju', media: '' },
-                    { id: 'c14_2', name: 'Hetman + Impresja', userLabel: 'xAbab', userKey: 'xabab', media: '' },
+                    { id: 'c14_2', name: 'Hetman + Impresja', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/hetmanimpresja.png', exactExtOnly: true },
                     { id: 'c14_3', name: 'Rozjebanie Sobiechów', userLabel: 'Maxrell', userKey: 'maxrell', media: '' },
                     { id: 'c14_4', name: 'Stasiajki 2025', userLabel: 'Slimakju', userKey: 'slimakju', media: '' },
                     { id: 'c14_5', name: 'Ajczokajki', userLabel: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
@@ -1740,18 +1737,32 @@
         let transitionWatchdog = null;
         let biedronkaTimer = null;
 
-        function openMediaLightbox(encodedSrc, encodedTitle, isVideo) {
+        function openMediaLightbox(encodedSrc, encodedTitle, isVideo, encodedFallbackSrc = '') {
             const modal = document.getElementById('media-lightbox-modal');
             const titleEl = document.getElementById('lightbox-title');
             const bodyEl = document.getElementById('lightbox-body');
             if (!modal || !titleEl || !bodyEl) return;
 
             const src = decodeURIComponent(encodedSrc || '');
+            const fallbackSrc = decodeURIComponent(encodedFallbackSrc || '');
             const title = decodeURIComponent(encodedTitle || 'Podgląd');
             titleEl.textContent = `🔍 PODGLĄD: ${title}`;
 
             if (isVideo) {
-                bodyEl.innerHTML = `<video src="${src}" controls autoplay loop playsinline></video>`;
+                const safeTitleAttr = title.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+                const safeFallbackAttr = fallbackSrc.replace(/"/g, '&quot;');
+                bodyEl.innerHTML = `
+                    <video
+                        src="${src}"
+                        data-fallback-src="${safeFallbackAttr}"
+                        controls
+                        autoplay
+                        loop
+                        playsinline
+                        preload="metadata"
+                        onerror="handleVideoFallback(this, '${safeTitleAttr}', true)"
+                    ></video>
+                `;
             } else {
                 bodyEl.innerHTML = `<img src="${src}" alt="${title.replace(/"/g, '&quot;')}">`;
             }
@@ -1764,8 +1775,14 @@
             const vid = stageEl.querySelector('video');
             if (vid) {
                 const vidSrc = vid.currentSrc || vid.getAttribute('src') || '';
+                const vidFallback = vid.getAttribute('data-fallback-src') || '';
                 if (vidSrc) {
-                    openMediaLightbox(encodeURIComponent(vidSrc), encodeURIComponent(fallbackTitle || 'Wideo'), true);
+                    openMediaLightbox(
+                        encodeURIComponent(vidSrc),
+                        encodeURIComponent(fallbackTitle || 'Wideo'),
+                        true,
+                        encodeURIComponent(vidFallback)
+                    );
                     return;
                 }
             }
@@ -2110,14 +2127,59 @@
             }
         }
 
+        function handleVideoFallback(videoEl, labelText, isLightbox = false) {
+            const fallbackSrc = toLowerFilePath(videoEl.getAttribute('data-fallback-src') || '');
+            const alreadyTriedFallback = videoEl.getAttribute('data-fb-tried') === '1';
+
+            if (fallbackSrc && !alreadyTriedFallback && videoEl.src.indexOf(fallbackSrc) === -1) {
+                videoEl.setAttribute('data-fb-tried', '1');
+                videoEl.src = fallbackSrc;
+                videoEl.load();
+                return;
+            }
+
+            if (isLightbox) {
+                if (videoEl.parentElement) {
+                    videoEl.parentElement.innerHTML = `
+                        <div class="media-stage-placeholder" style="font-size:13px;">
+                            Nie udało się zdekodować wideo (sprawdź kodek H.264/MP4 lub plik w slimakajki/).<br>
+                            <b>${labelText || 'Wideo'}</b>
+                        </div>
+                    `;
+                }
+            } else if (videoEl.parentElement) {
+                videoEl.style.display = 'none';
+                videoEl.parentElement.innerHTML = `
+                    <div class="media-stage-placeholder">
+                        [ Brak podglądu wideo / kodek ]<br>${labelText || ''}
+                    </div>
+                `;
+            }
+        }
+
         function renderMediaElement(mediaSrc, fallbackLabel, exactExtOnly = false, extraFallbacks = []) {
             if (!mediaSrc) {
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
             }
 
             const lowerPath = toLowerFilePath(mediaSrc);
+            const safeLabel = (fallbackLabel || 'Nominacja').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+
             if (lowerPath.endsWith('.mp4') || lowerPath.endsWith('.webm') || lowerPath.endsWith('.mov')) {
-                return `<video src="${lowerPath}" muted loop playsinline></video>`;
+                const videoFallback = Array.isArray(extraFallbacks) && extraFallbacks.length > 0
+                    ? toLowerFilePath(extraFallbacks[0])
+                    : '';
+                return `
+                    <video
+                        src="${lowerPath}"
+                        data-fallback-src="${videoFallback}"
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        onerror="handleVideoFallback(this, '${safeLabel}', false)"
+                    ></video>
+                `;
             }
 
             const dotIdx = lowerPath.lastIndexOf('.');
@@ -2136,7 +2198,6 @@
                 ];
             const uniqueCandidates = [...new Set(candidates)];
             const fallbackAttr = encodeURIComponent(JSON.stringify(uniqueCandidates));
-            const safeLabel = (fallbackLabel || 'Nominacja').replace(/"/g, '&quot;');
 
             return `
                 <img
@@ -2281,7 +2342,7 @@
 
                         <iframe
                             src="my-life-at-sulbiny.html"
-                            style="width: 100%; height: 780px; border: 4px ridge #FFCC00; background-color: #000000; display: block;"
+                            style="width: 100%; height: 780px; border: 4px ridge #FFCC00; background-color: #000000; display: block; margin: 0 auto;"
                             title="My Life at Sulbiny"
                         ></iframe>
                     </div>
