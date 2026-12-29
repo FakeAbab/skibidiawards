@@ -10,13 +10,49 @@
             color: #FFFF00;
             font-family: "Times New Roman", Times, serif;
             margin: 0;
-            padding: 12px;
+            padding: 8px 10px;
             position: relative;
             min-height: 100vh;
             overflow-x: hidden;
             display: flex;
             justify-content: center;
             align-items: flex-start;
+        }
+
+        /* Czarny ekran wejściowy przed załadowaniem strony — łapie pierwszy klik i odblokowuje audio */
+        #soul-gate-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200000;
+            background-color: #000000;
+            color: #FF2222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #soul-gate-label {
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(22px, 4.2vw, 42px);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 18px rgba(255, 0, 0, 0.75);
+            max-width: 900px;
+            line-height: 1.3;
+        }
+
+        #soul-gate-sub {
+            margin-top: 16px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #777777;
+            letter-spacing: 1px;
         }
 
         /* Tło z zapętlonym wideo rybek lub własnym obrazem/wideo użytkownika */
@@ -45,7 +81,7 @@
             display: grid;
             place-items: start center;
             width: 1120px;
-            max-width: 96vw;
+            max-width: 97vw;
             margin: 0 auto;
         }
 
@@ -92,9 +128,9 @@
             width: 100%;
             box-sizing: border-box;
             background-color: rgba(0, 0, 85, 0.98);
-            border: 5px ridge #FFCC00;
-            padding: 18px 24px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            border: 4px ridge #FFCC00;
+            padding: 12px 16px;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.9);
             position: relative;
         }
 
@@ -103,12 +139,12 @@
             background-color: rgba(0, 0, 102, 0.94);
             border: 4px ridge #C0C0C0;
             border-collapse: separate;
-            border-spacing: 6px;
+            border-spacing: 5px;
         }
 
         td, th {
             border: 2px inset #808080;
-            padding: 10px;
+            padding: 8px;
             vertical-align: top;
         }
 
@@ -116,15 +152,16 @@
             background-color: #000000;
             text-align: center;
             border: 3px groove #FFCC00;
+            padding: 8px;
         }
 
         .header-cta-row {
-            margin-top: 10px;
-            margin-bottom: 6px;
+            margin-top: 8px;
+            margin-bottom: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
@@ -133,8 +170,8 @@
             color: #FFFFFF;
             font-family: "Courier New", Courier, monospace;
             font-weight: bold;
-            font-size: 14px;
-            padding: 4px;
+            font-size: 13px;
+            padding: 3px;
             border: 2px outset #FF6666;
         }
 
@@ -149,7 +186,7 @@
         .header-side-arrow {
             display: inline-block;
             font-family: "Arial Black", Impact, sans-serif;
-            font-size: 34px;
+            font-size: 28px;
             line-height: 1;
             font-weight: 900;
             vertical-align: middle;
@@ -158,10 +195,10 @@
         }
 
         .sidebar-cell {
-            width: 225px;
+            width: 215px;
             background-color: rgba(0, 0, 68, 0.96);
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             position: relative;
         }
 
@@ -170,17 +207,18 @@
             color: #000000;
             font-weight: bold;
             text-align: center;
-            padding: 4px;
+            padding: 3px;
             border: 2px outset #FFFFFF;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-transform: uppercase;
+            font-size: 12px;
         }
 
         .sidebar-link {
             display: block;
             color: #00FFFF;
             text-decoration: underline;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             cursor: pointer;
         }
 
@@ -191,7 +229,7 @@
 
         .sidebar-sticky-wrapper {
             position: relative;
-            margin-top: 16px;
+            margin-top: 12px;
             z-index: 30;
         }
 
@@ -199,10 +237,10 @@
             background: linear-gradient(135deg, #FFF78A 0%, #FFE853 100%);
             color: #111111;
             border: 2px solid #D4B82C;
-            padding: 10px 10px 12px 10px;
+            padding: 8px 9px 10px 9px;
             font-family: "Comic Sans MS", "Courier New", cursive, sans-serif;
-            font-size: 12px;
-            line-height: 1.35;
+            font-size: 11.5px;
+            line-height: 1.3;
             box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.75);
             transform: rotate(-1.5deg);
             transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
@@ -257,8 +295,8 @@
             background-color: #C0C0C0;
             color: #000000;
             font-family: "Arial Black", Impact, sans-serif;
-            font-size: 18px;
-            padding: 10px 24px;
+            font-size: 16px;
+            padding: 8px 20px;
             border: 4px outset #FFFFFF;
             cursor: pointer;
             text-transform: uppercase;
@@ -275,8 +313,8 @@
             color: #000000;
             font-family: Arial, sans-serif;
             font-weight: bold;
-            font-size: 13px;
-            padding: 6px 14px;
+            font-size: 12.5px;
+            padding: 5px 12px;
             border: 3px outset #FFFFFF;
             cursor: pointer;
         }
@@ -296,17 +334,17 @@
             border: 4px dashed #FF0000;
             animation: welcomeFlashBorder 1.4s infinite linear;
             background-color: rgba(0, 0, 48, 0.9);
-            padding: 12px 16px;
+            padding: 8px 12px;
             text-align: center;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         .xab-welcome-banner h1 {
             color: #FF3333;
             font-family: Arial, Helvetica, sans-serif;
             font-weight: 900;
-            font-size: 32px;
-            margin: 0 0 6px 0;
+            font-size: 26px;
+            margin: 0 0 4px 0;
             letter-spacing: 1px;
             text-shadow: 2px 2px #000000;
         }
@@ -320,15 +358,15 @@
             color: #FFFFFF;
             font-family: Arial, Helvetica, sans-serif;
             font-weight: bold;
-            font-size: 14px;
-            line-height: 1.45;
+            font-size: 12.5px;
+            line-height: 1.35;
             margin: 0;
         }
 
         .middle-split-grid {
             display: grid;
-            grid-template-columns: 250px minmax(0, 1fr);
-            gap: 14px;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 12px;
             align-items: stretch;
         }
 
@@ -348,9 +386,9 @@
             color: #FF3333;
             font-family: Arial, Helvetica, sans-serif;
             font-weight: 900;
-            font-size: 20px;
-            line-height: 1.2;
-            margin-bottom: 6px;
+            font-size: 18px;
+            line-height: 1.15;
+            margin-bottom: 5px;
             text-align: left;
             text-shadow: 1px 1px #000000;
         }
@@ -358,8 +396,9 @@
         .comic-frame {
             width: 100%;
             flex: 1;
-            min-height: 454px;
-            background-color: #000038;
+            min-height: 360px;
+            max-height: 410px;
+            background-color: #000028;
             border: 3px solid #FF3333;
             box-sizing: border-box;
             display: flex;
@@ -367,11 +406,18 @@
             justify-content: center;
             color: #8888AA;
             font-family: "Courier New", monospace;
-            font-size: 13px;
-            padding: 10px;
+            font-size: 12px;
+            padding: 4px;
+            overflow: hidden;
         }
 
-        /* Scena ziomka + kreski wyrównane ściśle do wysokości głośnika */
+        .comic-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
         .dj-stage-column {
             display: flex;
             flex-direction: column;
@@ -387,7 +433,7 @@
             align-items: flex-end;
             justify-content: flex-start;
             position: relative;
-            min-height: 360px;
+            min-height: 295px;
             background-color: transparent;
             overflow: visible;
         }
@@ -401,7 +447,7 @@
         }
 
         .dj-artwork-wrap img {
-            width: 340px;
+            width: 295px;
             max-width: 100%;
             height: auto;
             display: block;
@@ -413,9 +459,9 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 205px;
-            margin-bottom: 10px;
-            margin-left: -46px;
+            height: 178px;
+            margin-bottom: 8px;
+            margin-left: -40px;
             z-index: 2;
             padding: 2px 0;
             background-color: transparent;
@@ -423,7 +469,7 @@
         }
 
         .h-bar {
-            height: 13px;
+            height: 11px;
             background-color: #FF1111;
             box-shadow: 0 0 8px rgba(255, 0, 0, 0.75);
             width: 25%;
@@ -438,7 +484,7 @@
             align-items: stretch;
             background-color: #000044;
             border: 3px solid #5555AA;
-            height: 44px;
+            height: 38px;
             margin-top: 6px;
             box-shadow: 3px 3px 0px #000000;
         }
@@ -453,19 +499,19 @@
             color: #00FF00;
             font-family: "Courier New", Courier, monospace;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12.5px;
             overflow: hidden;
         }
 
         .player-square-btn {
-            width: 44px;
+            width: 40px;
             background-color: #1A1A66;
             color: #99CCFF;
             border: none;
             border-left: 2px solid #5555AA;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -483,16 +529,16 @@
         }
 
         .scam-ad-box {
-            margin-top: 10px;
+            margin-top: 8px;
             background: linear-gradient(90deg, #660000 0%, #CC0000 50%, #660000 100%);
             border: 3px outset #FF6666;
-            padding: 10px 12px;
+            padding: 8px 10px;
             text-align: center;
             cursor: pointer;
             font-family: "Comic Sans MS", Arial, sans-serif;
             color: #FFFF00;
             font-weight: bold;
-            font-size: 15px;
+            font-size: 13.5px;
             text-shadow: 2px 2px #000000;
             box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
         }
@@ -505,26 +551,25 @@
         .bottom-aquarium-wrap {
             background-color: #000044;
             border: 3px inset #6666CC;
-            padding: 10px;
+            padding: 8px;
             text-align: center;
         }
 
         .aquarium-header-text {
             font-family: Arial, Helvetica, sans-serif;
             font-weight: 900;
-            font-size: 32px;
-            letter-spacing: 2px;
+            font-size: 24px;
+            letter-spacing: 1.5px;
             color: #2B547E;
             text-shadow: -1px -1px 0 #77AADD, 1px -1px 0 #77AADD, -1px 1px 0 #000, 1px 1px 0 #000;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-transform: uppercase;
         }
 
-        /* Akwarium w stylu rysunku w MS Paint */
         .paint-aquarium-canvas {
             position: relative;
             width: 100%;
-            height: 240px;
+            height: 170px;
             background-color: #00A2E8;
             border: 4px solid #000000;
             overflow: hidden;
@@ -549,13 +594,13 @@
         }
 
         @keyframes paintBubbleUp {
-            0%   { bottom: 38px; opacity: 1; }
-            100% { bottom: 222px; opacity: 1; }
+            0%   { bottom: 26px; opacity: 1; }
+            100% { bottom: 152px; opacity: 1; }
         }
 
         .paint-fish-group {
             position: absolute;
-            top: 86px;
+            top: 56px;
             width: 96px;
             height: 76px;
             z-index: 3;
@@ -673,10 +718,10 @@
             background: linear-gradient(180deg, #00FF00 0%, #009900 100%);
             color: #000000;
             font-family: "Comic Sans MS", "Arial Black", Impact, sans-serif;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 900;
-            padding: 18px 20px;
-            border: 6px outset #88FF88;
+            padding: 14px 20px;
+            border: 5px outset #88FF88;
             text-decoration: none;
             text-shadow: 1px 1px 0px #FFFFFF;
             box-shadow: 0 0 20px #00FF00;
@@ -686,22 +731,22 @@
         }
 
         /* ==============================================================
-           SYSTEM GŁOSOWANIA: TRYB KOMPAKTOWY, TRYB MEDIA + AWATAR ORAZ LISTA HONORABLE MENTION
+           SYSTEM GŁOSOWANIA: OSOBNY PODGLĄD ŚRODKA I GŁOSOWANIE NA DOLNYM PASKU
            ============================================================== */
         .nominees-grid-6 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 16px 0;
+            gap: 10px;
+            margin: 10px 0;
         }
 
         .nominees-grid-2 {
             display: flex;
             justify-content: center;
             align-items: stretch;
-            gap: 24px;
-            margin: 20px auto;
-            max-width: 760px;
+            gap: 18px;
+            margin: 14px auto;
+            max-width: 780px;
             flex-wrap: wrap;
         }
 
@@ -725,16 +770,19 @@
         .nominee-box {
             background-color: #000033;
             border: 3px outset #6666CC;
-            padding: 10px;
+            padding: 8px;
             text-align: center;
-            cursor: pointer;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: transform 0.1s ease;
         }
 
-        .nominee-box:hover {
+        .nominee-box.whole-card-vote {
+            cursor: pointer;
+        }
+
+        .nominee-box.whole-card-vote:hover {
             border-color: #00FFFF;
             background-color: #000048;
         }
@@ -747,15 +795,24 @@
 
         .media-stage-box {
             width: 100%;
-            height: 170px;
+            height: 146px;
             background-color: #000018;
             border: 2px inset #555599;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             position: relative;
+        }
+
+        .media-stage-box.preview-clickable {
+            cursor: zoom-in;
+        }
+
+        .media-stage-box.preview-clickable:hover {
+            border-color: #00FFFF;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.35);
         }
 
         .media-stage-box img,
@@ -776,7 +833,7 @@
             background-color: #09092B;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 36px;
+            font-size: 32px;
             color: #00FFFF;
         }
 
@@ -809,18 +866,18 @@
         .media-stage-placeholder {
             color: #6677AA;
             font-family: "Courier New", monospace;
-            font-size: 12px;
-            padding: 8px;
-            line-height: 1.4;
+            font-size: 11.5px;
+            padding: 6px;
+            line-height: 1.35;
         }
 
         .media-stage-quote {
             color: #FFFF00;
             font-family: Arial, Helvetica, sans-serif;
             font-weight: bold;
-            font-size: 16px;
-            line-height: 1.35;
-            padding: 10px;
+            font-size: 14.5px;
+            line-height: 1.3;
+            padding: 8px;
             text-align: center;
             word-break: break-word;
         }
@@ -828,11 +885,17 @@
         .nominee-bottom-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background-color: #000022;
             border: 2px outset #5555AA;
-            padding: 6px 8px;
+            padding: 5px 7px;
             text-align: left;
+            cursor: pointer;
+        }
+
+        .nominee-bottom-bar:hover {
+            border-color: #FFFF00;
+            background-color: #000044;
         }
 
         .nominee-selected .nominee-bottom-bar {
@@ -840,10 +903,9 @@
             border-color: #FFCC00;
         }
 
-        /* Wspólne, stałe skalowanie awatarów dla wszystkich pozycji i listy */
         .user-avatar-slot {
-            width: 46px;
-            height: 46px;
+            width: 40px;
+            height: 40px;
             flex-shrink: 0;
             background-color: #111144;
             border: 2px inset #8888CC;
@@ -853,7 +915,7 @@
             overflow: hidden;
             font-family: "Courier New", monospace;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             color: #00FFFF;
             position: relative;
         }
@@ -866,7 +928,6 @@
             display: block;
         }
 
-        /* Podzielony awatar 50/50 dla duetu (np. Solnik + Nieintereresie) */
         .user-avatar-slot.split-avatar {
             display: flex;
             flex-direction: row;
@@ -880,7 +941,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 10.5px;
             position: relative;
         }
 
@@ -904,9 +965,9 @@
 
         .nominee-bar-title {
             font-weight: bold;
-            font-size: 16px;
+            font-size: 14.5px;
             color: #00FFFF;
-            line-height: 1.25;
+            line-height: 1.2;
             word-break: break-word;
         }
 
@@ -916,14 +977,20 @@
 
         .compact-image-box {
             width: 100%;
-            height: 130px;
+            height: 118px;
             background-color: #000018;
             border: 2px inset #555599;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: zoom-in;
+        }
+
+        .compact-image-box:hover {
+            border-color: #00FFFF;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.35);
         }
 
         .compact-image-box img {
@@ -931,14 +998,24 @@
             height: 100%;
             object-fit: contain;
             background-color: #000000;
+            display: block;
+        }
+
+        .compact-vote-zone {
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .compact-vote-zone:hover .compact-title {
+            color: #FFFF00;
         }
 
         .compact-title {
             font-weight: bold;
-            font-size: 17px;
+            font-size: 15.5px;
             color: #00FFFF;
-            padding: 8px 4px;
-            line-height: 1.3;
+            padding: 4px;
+            line-height: 1.25;
         }
 
         .nominee-selected .compact-title {
@@ -946,11 +1023,11 @@
         }
 
         .hm-dropdown-panel {
-            max-width: 720px;
-            margin: 22px auto;
+            max-width: 740px;
+            margin: 14px auto;
             background-color: #000022;
             border: 3px outset #6666CC;
-            padding: 20px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -964,15 +1041,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             background-color: #000044;
             border: 3px ridge #FFCC00;
-            padding: 12px 16px;
+            padding: 10px 14px;
             margin: 0 auto;
         }
 
         .hm-selected-nick {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
             color: #FFFF00;
             font-family: Arial, Helvetica, sans-serif;
@@ -982,15 +1059,15 @@
         .hm-quick-list {
             width: 100%;
             box-sizing: border-box;
-            margin-top: 14px;
-            max-height: 290px;
+            margin-top: 10px;
+            max-height: 250px;
             overflow-y: auto;
             border: 2px inset #555599;
             background-color: #000018;
-            padding: 10px;
+            padding: 8px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-            gap: 8px;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 6px;
             justify-content: center;
         }
 
@@ -1002,7 +1079,7 @@
             background-color: #000033;
             border: 2px outset #444488;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #00FFFF;
             text-align: left;
         }
@@ -1021,12 +1098,66 @@
         }
 
         .hm-quick-item .user-avatar-slot {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             font-size: 11px;
         }
 
-        /* Modal ładowania i blokady Avast Antivirus */
+        /* Modal powiększonego podglądu materiału z kategorii */
+        #media-lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 150000;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .lightbox-window {
+            background-color: #000033;
+            border: 4px ridge #FFCC00;
+            max-width: 92vw;
+            max-height: 90vh;
+            width: 820px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.95);
+        }
+
+        .lightbox-header {
+            background-color: #000066;
+            color: #FFFF00;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 7px 12px;
+            border-bottom: 2px solid #FFCC00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lightbox-body {
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            max-height: 76vh;
+            background-color: #000014;
+        }
+
+        .lightbox-body img,
+        .lightbox-body video {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+
         .retro-overlay-modal {
             display: none;
             position: fixed;
@@ -1066,9 +1197,26 @@
 </head>
 <body>
 
+    <!-- Czarny ekran wejściowy przed odsłonięciem strony -->
+    <div id="soul-gate-screen" role="button" tabindex="0" onclick="enterSiteWithAudio()">
+        <div id="soul-gate-label">KLIKNIJ, ABY ODDAĆ DUSZĘ DIABŁU</div>
+        <div id="soul-gate-sub">[ WEJŚCIE DO SKIBIDI AKWRM ]</div>
+    </div>
+
+    <!-- Modal powiększonego podglądu materiału -->
+    <div id="media-lightbox-modal" onclick="closeMediaLightbox(event)">
+        <div class="lightbox-window" onclick="event.stopPropagation()">
+            <div class="lightbox-header">
+                <span id="lightbox-title">PODGLĄD</span>
+                <button type="button" class="retro-btn-small" onclick="closeMediaLightbox()">✖ ZAMKNIJ</button>
+            </div>
+            <div id="lightbox-body" class="lightbox-body"></div>
+        </div>
+    </div>
+
     <!-- Tło wideo z rybkami (lub własny obraz/wideo użytkownika) -->
     <div id="bg-video-container">
-        <video id="bg-fish-video" autoplay muted loop playsinline>
+        <video id="bg-fish-video" muted loop playsinline>
             <source src="slimakajki/ryby2.mp4" type="video/mp4">
         </video>
         <img id="bg-custom-image" alt="Tło użytkownika" style="display:none;">
@@ -1189,7 +1337,6 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // Licznik osób online teraz
         const activeConnRef = push(ref(db, 'status/online'));
         set(activeConnRef, true);
         onDisconnect(activeConnRef).remove();
@@ -1203,7 +1350,6 @@
             }
         });
 
-        // Stabilny licznik odwiedzin strony w Firebase Realtime Database
         const visitsRef = ref(db, 'stats/visits');
         const alreadyCounted = sessionStorage.getItem('skibidi_visited');
 
@@ -1228,8 +1374,7 @@
 
     <script>
         /* ============================================================================
-           LISTA OSÓB DO HONORABLE MENTION — wyświetlane nicki bez zmian,
-           ścieżki plików awatarów małymi literami (np. sajdek$3 -> sajdek$3.png)
+           LISTA OSÓB DO HONORABLE MENTION
            ============================================================================ */
         const honorableMentionPeople = [
             "Solnik",
@@ -1308,7 +1453,7 @@
         }
 
         /* ============================================================================
-           SŁOWNIK AWATARÓW UŻYTKOWNIKÓW — wszystkie ścieżki małymi literami
+           SŁOWNIK AWATARÓW UŻYTKOWNIKÓW
            ============================================================================ */
         const userAvatars = {
             'rimuru': 'slimakajki/rimuru tokisaki.png',
@@ -1317,7 +1462,7 @@
             'cybernat2000': 'slimakajki/cybernat2000.png',
             'xabab': 'slimakajki/xabab.png',
             'cydi': 'slimakajki/cydi.png',
-            'pioterparkur': 'slimakajki/pioterparkur.png',
+            'pioterparkur': 'slimakajki/pioterparkur.jpg',
             'ajczok': 'slimakajki/ajczok.png',
             'ajczok_2': 'slimakajki/ajczok_2.png',
             'solnik_nieintereresie': ['slimakajki/solnik.png', 'slimakajki/nieintereresie.png'],
@@ -1325,7 +1470,7 @@
             'peli': 'slimakajki/peli.png',
             'the_szczuren': 'slimakajki/the_szczuren.png',
             'axyd': 'slimakajki/axyd.png',
-            'ruv': 'slimakajki/ruv.png',
+            'ruv': 'slimakajki/ruvzgloszenie.png',
             'darkin': 'slimakajki/darkin.png',
             'dzikus33k': 'slimakajki/dzikus33k.png',
             'maxrell': '',
@@ -1384,7 +1529,7 @@
                     { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', media: '', fullAvatarStage: true },
                     { id: 'c3_2', name: 'Axyd', userKey: 'axyd', media: '', fullAvatarStage: true },
                     { id: 'c3_3', name: 'CyberNat2000', userKey: 'cybernat2000', media: '', fullAvatarStage: true },
-                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: 'slimakajki/ruv.jpg', exactExtOnly: true },
+                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: 'slimakajki/ruvzgloszenie.png', exactExtOnly: true },
                     { id: 'c3_5', name: 'Darkingsh', userKey: 'darkin', media: '', fullAvatarStage: true },
                     { id: 'c3_6', name: 'Dzikus33k', userKey: 'dzikus33k', media: '', fullAvatarStage: true }
                 ]
@@ -1414,7 +1559,7 @@
                     { id: 'c5_3', name: 'Filip', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/filip.png', exactExtOnly: true },
                     { id: 'c5_4', name: 'Lox', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/lox.png', exactExtOnly: true },
                     { id: 'c5_5', name: 'Kakaloxo', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/kakaloxo.png', exactExtOnly: true },
-                    { id: 'c5_6', name: 'LubieOrtografie', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/lubieortografie.jpg', exactExtOnly: true }
+                    { id: 'c5_6', name: 'LubieOrtografie', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/lubieortografie.png', exactExtOnly: true }
                 ]
             },
             {
@@ -1423,12 +1568,12 @@
                 layout: "compact",
                 description: "Game of the Year tylko tegoroczne tytuły.",
                 nominees: [
-                    { id: 'c6_1', name: 'Mewgenics', media: '' },
-                    { id: 'c6_2', name: 'Resident Evil Requiem', media: '' },
-                    { id: 'c6_3', name: 'Deltarune ch5', media: '' },
-                    { id: 'c6_4', name: 'GTA VI', media: '' },
-                    { id: 'c6_5', name: 'Mina The Hollower', media: '' },
-                    { id: 'c6_6', name: 'Meccha Chameleon', media: '' }
+                    { id: 'c6_1', name: 'Mewgenics', media: 'slimakajki/mewgenics.jpg', exactExtOnly: true },
+                    { id: 'c6_2', name: 'Resident Evil Requiem', media: 'slimakajki/resudent evil.jpg', exactExtOnly: true },
+                    { id: 'c6_3', name: 'Deltarune ch5', media: 'slimakajki/deltarune.jpg', exactExtOnly: true },
+                    { id: 'c6_4', name: 'GTA VI', media: 'slimakajki/gta vi.jpg', exactExtOnly: true },
+                    { id: 'c6_5', name: 'Mina The Hollower', media: 'slimakajki/mina.jpg', exactExtOnly: true },
+                    { id: 'c6_6', name: 'Meccha Chameleon', media: 'slimakajki/mechca chameleon.jpg', extraFallbacks: ['slimakajki/meccha chameleon.jpg'] }
                 ]
             },
             {
@@ -1439,7 +1584,7 @@
                 description: "Dwie autorskie produkcje w bezpośrednim starciu!",
                 nominees: [
                     { id: 'c7_1', name: '180°', userLabel: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
-                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: '' }
+                    { id: 'c7_2', name: "Five Nights at Piopio's", userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/fnafpiopios.mp4', exactExtOnly: true }
                 ]
             },
             {
@@ -1449,9 +1594,9 @@
                 description: "Wybierz głównego kandydata w tej zaszczytnej kategorii.",
                 nominees: [
                     { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
-                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: '' },
+                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
                     { id: 'c8_3', name: 'Dzikus33k', userKey: 'dzikus33k', media: '' },
-                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: '' },
+                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/pioterparkur.jpg', extraFallbacks: ['slimakajki/pioterparkur.png'] },
                     { id: 'c8_5', name: 'xAbab', userKey: 'xabab', media: '' },
                     { id: 'c8_6', name: 'Peli', userKey: 'peli', media: '' }
                 ]
@@ -1464,8 +1609,8 @@
                 nominees: [
                     { id: 'c9_1', name: 'Zmiana płci xd', userLabel: 'CyDi', userKey: 'cydi', media: '' },
                     { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', userLabel: 'PioterParkur', userKey: 'pioterparkur', media: '' },
-                    { id: 'c9_3', name: 'Donos na biskita', userLabel: 'Ajczok', userKey: 'ajczok', media: '' },
-                    { id: 'c9_4', name: 'Niezdanie matury', userLabel: 'Rimuru Tokisaki', userKey: 'rimuru', media: '' },
+                    { id: 'c9_3', name: 'Donos na biskita', userLabel: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c9_4', name: 'Niezdanie matury', userLabel: 'Rimuru Tokisaki', userKey: 'rimuru', media: 'slimakajki/niezdaniematury.jpg', exactExtOnly: true },
                     { id: 'c9_5', name: 'Wyprawa do lasu po ratowanie streaka na tt', userLabel: 'Solnik + Nieintereresie', userKey: 'solnik_nieintereresie', media: '' },
                     { id: 'c9_6', name: 'Wypierdalanie się na kolegów gdy zobaczy gotke', userLabel: 'Peli', userKey: 'peli', media: '' }
                 ]
@@ -1504,12 +1649,12 @@
                 layout: "media-bar",
                 description: "Najlepszy mem mijającego roku.",
                 nominees: [
-                    { id: 'c12_1', name: 'Gril u parkura', userLabel: 'xAbab', userKey: 'xabab', media: '' },
-                    { id: 'c12_2', name: 'Sobiechy:', userLabel: 'xAbab', userKey: 'xabab', media: '' },
+                    { id: 'c12_1', name: 'Gril u parkura', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.mp4', exactExtOnly: true },
+                    { id: 'c12_2', name: 'Sobiechy:', userLabel: 'xAbab', userKey: 'xabab', media: 'slimakajki/sobiechy.gif', exactExtOnly: true },
                     { id: 'c12_3', name: 'parkury/ajczoki/rimurki/balasy/piopiosy/sobiechy', userLabel: 'Wszyscy', userKey: 'wszyscy', media: 'slimakajki/mem1.png' },
                     { id: 'c12_4', name: 'Nowy rok nowy ja / Ajczok', userLabel: 'Peli', userKey: 'peli', media: 'slimakajki/mem2.png' },
                     { id: 'c12_5', name: 'Top 4 wszystkiego', userLabel: 'Peli', userKey: 'peli', media: '' },
-                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', userLabel: 'Slimakju', userKey: 'slimakju', media: '' }
+                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/ukrzyzowanieajczoka.png', exactExtOnly: true }
                 ]
             },
             {
@@ -1519,7 +1664,7 @@
                 description: "Najlepszy gracz w całym zestawieniu.",
                 nominees: [
                     { id: 'c13_1', name: 'Unikaki', userKey: 'unikaki', media: '' },
-                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: '' },
+                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/pioterparkur.jpg', extraFallbacks: ['slimakajki/pioterparkur.png'] },
                     { id: 'c13_3', name: 'Nataniel', userKey: 'nataniel', media: '' },
                     { id: 'c13_4', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c13_5', name: 'NibyFritz', userKey: 'nibyfritz', media: '' },
@@ -1536,7 +1681,7 @@
                     { id: 'c14_2', name: 'Hetman + Impresja', userLabel: 'xAbab', userKey: 'xabab', media: '' },
                     { id: 'c14_3', name: 'Rozjebanie Sobiechów', userLabel: 'Maxrell', userKey: 'maxrell', media: '' },
                     { id: 'c14_4', name: 'Stasiajki 2025', userLabel: 'Slimakju', userKey: 'slimakju', media: '' },
-                    { id: 'c14_5', name: 'Ajczokajki', userLabel: 'Ajczok', userKey: 'ajczok', media: '' },
+                    { id: 'c14_5', name: 'Ajczokajki', userLabel: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
                     { id: 'c14_6', name: 'Grill u Balasa', userLabel: 'Balas', userKey: 'balas', media: '' }
                 ]
             },
@@ -1549,7 +1694,7 @@
                     { id: 'c15_1', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c15_2', name: 'Balas', userKey: 'balas', media: '' },
                     { id: 'c15_3', name: 'Peli', userKey: 'peli', media: '' },
-                    { id: 'c15_4', name: 'Ajczok', userKey: 'ajczok', media: '' },
+                    { id: 'c15_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
                     { id: 'c15_5', name: 'Rimuru Tokisaki', userKey: 'rimuru', media: '' },
                     { id: 'c15_6', name: 'xAbab', userKey: 'xabab', media: '' }
                 ]
@@ -1569,49 +1714,12 @@
                     { id: 'c17_1', name: 'Piopio', userKey: 'piopio', media: '' },
                     { id: 'c17_2', name: 'Balas', userKey: 'balas', media: '' },
                     { id: 'c17_3', name: 'Peli', userKey: 'peli', media: '' },
-                    { id: 'c17_4', name: 'Ajczok', userKey: 'ajczok', media: '' },
-                    { id: 'c17_5', name: 'xAbab', userKey: 'xabab', media: '' },
+                    { id: 'c17_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c17_5', name: 'xAbab', userKey: 'xabab', media: 'slimakajki/ababglos.mp4', exactExtOnly: true },
                     { id: 'c17_6', name: 'Slimakju', userKey: 'slimakju', media: '' }
                 ]
             }
         ];
-
-        // Wsparcie dla kandydata z przesłanymi obrazkami niezależnie od tego, czy kategoria 4 w Twojej numeracji to "Najlepsze alter ego" czy "Słowo roku"
-        const uploadedAlterEgoMedia = {
-            'c5_1': 'slimakajki/zamasu.png',
-            'c5_2': 'slimakajki/gejosatoru.png',
-            'c5_3': 'slimakajki/filip.png',
-            'c5_4': 'slimakajki/lox.png',
-            'c5_5': 'slimakajki/kakaloxo.png',
-            'c5_6': 'slimakajki/lubieortografie.jpg'
-        };
-
-        categories.forEach((cat) => {
-            if (cat.id === 4 && Array.isArray(cat.nominees)) {
-                const mapByIdx = [
-                    'slimakajki/zamasu.png',
-                    'slimakajki/gejosatoru.png',
-                    'slimakajki/filip.png',
-                    'slimakajki/lox.png',
-                    'slimakajki/kakaloxo.png',
-                    'slimakajki/lubieortografie.jpg'
-                ];
-                cat.nominees.forEach((nom, i) => {
-                    if (!nom.media && mapByIdx[i]) {
-                        nom.media = mapByIdx[i];
-                        nom.exactExtOnly = true;
-                    }
-                });
-            }
-            if (cat.id === 5 && Array.isArray(cat.nominees)) {
-                cat.nominees.forEach((nom) => {
-                    if (uploadedAlterEgoMedia[nom.id]) {
-                        nom.media = uploadedAlterEgoMedia[nom.id];
-                        nom.exactExtOnly = true;
-                    }
-                });
-            }
-        });
 
         let state = {
             view: 'home',
@@ -1631,6 +1739,59 @@
         let isTransitioning = false;
         let transitionWatchdog = null;
         let biedronkaTimer = null;
+
+        function openMediaLightbox(encodedSrc, encodedTitle, isVideo) {
+            const modal = document.getElementById('media-lightbox-modal');
+            const titleEl = document.getElementById('lightbox-title');
+            const bodyEl = document.getElementById('lightbox-body');
+            if (!modal || !titleEl || !bodyEl) return;
+
+            const src = decodeURIComponent(encodedSrc || '');
+            const title = decodeURIComponent(encodedTitle || 'Podgląd');
+            titleEl.textContent = `🔍 PODGLĄD: ${title}`;
+
+            if (isVideo) {
+                bodyEl.innerHTML = `<video src="${src}" controls autoplay loop playsinline></video>`;
+            } else {
+                bodyEl.innerHTML = `<img src="${src}" alt="${title.replace(/"/g, '&quot;')}">`;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function openStagePreviewFromElement(stageEl, fallbackTitle) {
+            if (!stageEl) return;
+            const vid = stageEl.querySelector('video');
+            if (vid) {
+                const vidSrc = vid.currentSrc || vid.getAttribute('src') || '';
+                if (vidSrc) {
+                    openMediaLightbox(encodeURIComponent(vidSrc), encodeURIComponent(fallbackTitle || 'Wideo'), true);
+                    return;
+                }
+            }
+            const img = stageEl.querySelector('img');
+            if (img && img.src) {
+                openMediaLightbox(encodeURIComponent(img.src), encodeURIComponent(fallbackTitle || img.alt || 'Obraz'), false);
+            }
+        }
+
+        function closeMediaLightbox(event) {
+            if (event && event.target && event.target.id !== 'media-lightbox-modal') return;
+            const modal = document.getElementById('media-lightbox-modal');
+            const bodyEl = document.getElementById('lightbox-body');
+            if (bodyEl) {
+                const vid = bodyEl.querySelector('video');
+                if (vid) vid.pause();
+                bodyEl.innerHTML = '';
+            }
+            if (modal) modal.style.display = 'none';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMediaLightbox();
+            }
+        });
 
         function resetTransitionBoxes() {
             if (transitionWatchdog) {
@@ -1658,8 +1819,7 @@
             if (counterEl) counterEl.textContent = realVisitCount;
         };
 
-        // Północ 6 grudnia 2026 czasu polskiego (CET = UTC+1 -> 2026-12-05T23:00:00Z)
-        const STASIAJKI_TARGET_MS = Date.UTC(2026, 11, 5, 23, 0, 0, 0);
+        const STASIAJKI_TARGET_MS = Date.UTC(2027, 11, 5, 23, 0, 0, 0);
 
         function pad2(n) {
             return String(Math.max(0, n)).padStart(2, '0');
@@ -1699,8 +1859,8 @@
             if (sEl) sEl.textContent = c.seconds;
             if (statusEl) {
                 statusEl.textContent = c.finished
-                    ? '🎉 Nadeszła północ 6 grudnia 2026 czasu polskiego — Stasiajki czas zacząć!'
-                    : 'Docelowy moment: 6 grudnia 2026, 00:00:00 (czas polski / CET)';
+                    ? '🎉 Nadeszła północ 6 grudnia 2027 czasu polskiego — Stasiajki czas zacząć!'
+                    : 'Docelowy moment: 6 grudnia 2027, 00:00:00 (czas polski / CET)';
             }
         }
 
@@ -1779,7 +1939,24 @@
             }
         }
 
-        document.addEventListener('click', ensureFishAudioPlaying, { once: true });
+        function enterSiteWithAudio() {
+            const gate = document.getElementById('soul-gate-screen');
+            if (gate) {
+                gate.style.display = 'none';
+            }
+            state.isPaused = false;
+            state.isMuted = false;
+            ensureFishAudioPlaying();
+            render();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const gate = document.getElementById('soul-gate-screen');
+            if (gate && gate.style.display !== 'none' && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                enterSiteWithAudio();
+            }
+        });
 
         function togglePlayerPause() {
             const activeMedia = getActiveAudioSource();
@@ -1933,27 +2110,29 @@
             }
         }
 
-        function renderMediaElement(mediaSrc, fallbackLabel, exactExtOnly = false) {
+        function renderMediaElement(mediaSrc, fallbackLabel, exactExtOnly = false, extraFallbacks = []) {
             if (!mediaSrc) {
                 return `<div class="media-stage-placeholder">[ Miejsce na materiał ]<br>${fallbackLabel || ''}</div>`;
             }
 
             const lowerPath = toLowerFilePath(mediaSrc);
             if (lowerPath.endsWith('.mp4') || lowerPath.endsWith('.webm') || lowerPath.endsWith('.mov')) {
-                return `<video src="${lowerPath}" controls loop playsinline onclick="event.stopPropagation()"></video>`;
+                return `<video src="${lowerPath}" muted loop playsinline></video>`;
             }
 
             const dotIdx = lowerPath.lastIndexOf('.');
             const basePath = dotIdx > -1 ? lowerPath.slice(0, dotIdx) : lowerPath;
+            const extraLower = Array.isArray(extraFallbacks) ? extraFallbacks.map(toLowerFilePath) : [];
             const candidates = exactExtOnly
-                ? [lowerPath]
+                ? [lowerPath, ...extraLower]
                 : [
                     lowerPath,
                     `${basePath}.png`,
                     `${basePath}.jpg`,
                     `${basePath}.jpeg`,
                     `${basePath}.gif`,
-                    `${basePath}.webp`
+                    `${basePath}.webp`,
+                    ...extraLower
                 ];
             const uniqueCandidates = [...new Set(candidates)];
             const fallbackAttr = encodeURIComponent(JSON.stringify(uniqueCandidates));
@@ -2114,7 +2293,7 @@
                 return `
                     <div class="portal-box" style="text-align: center; padding: 42px 24px;">
                         <div style="background-color: #000033; padding: 6px 12px; border: 2px inset #808080; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; font-family: 'Courier New', monospace; font-size: 13px;">
-                            <span>★ LICZNIK CZASU - STASIAJKI 2026 ★</span>
+                            <span>★ LICZNIK CZASU - STASIAJKI 2027 ★</span>
                             <button class="retro-btn-small" onclick="showHome()">« WRÓĆ NA STRONĘ GŁÓWNĄ</button>
                         </div>
 
@@ -2123,7 +2302,7 @@
                         </h1>
 
                         <p id="stasiajki-status-msg" style="color: #00FFFF; font-family: 'Courier New', monospace; font-size: 14px; margin: 0 0 18px 0;">
-                            ${c.finished ? '🎉 Nadeszła północ 6 grudnia 2026 czasu polskiego — Stasiajki czas zacząć!' : 'Docelowy moment: 6 grudnia 2026, 00:00:00 (czas polski / CET)'}
+                            ${c.finished ? '🎉 Nadeszła północ 6 grudnia 2027 czasu polskiego — Stasiajki czas zacząć!' : 'Docelowy moment: 6 grudnia 2027, 00:00:00 (czas polski / CET)'}
                         </p>
 
                         <div class="stasiajki-grid">
@@ -2303,57 +2482,94 @@
 
                     cat.nominees.forEach((nom) => {
                         const isSelected = selectedId === nom.id;
+                        const safeNomName = (nom.name || '').replace(/"/g, '&quot;').replace(/'/g, "\\'");
 
                         if (cat.layout === 'compact') {
-                            const imgBlock = nom.media
-                                ? `<div class="compact-image-box">${renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly))}</div>`
-                                : '';
+                            const hasMedia = Boolean(nom.media);
 
-                            bodyHtml += `
-                                <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
-                                    ${imgBlock}
-                                    <div class="compact-title">
-                                        ${isSelected ? '★ ' + nom.name + ' ★' : nom.name}
+                            if (!hasMedia) {
+                                bodyHtml += `
+                                    <div class="nominee-box whole-card-vote ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
+                                        <div class="compact-title">
+                                            ${isSelected ? '★ ' + nom.name + ' ★' : nom.name}
+                                        </div>
+                                        <div style="margin-top: 4px; font-size: 11px; font-family: Arial; color: ${isSelected ? '#00FF00' : '#888888'};">
+                                            ${isSelected ? '[ WYBRANO ]' : '[ Kliknij aby wybrać ]'}
+                                        </div>
                                     </div>
-                                    <div style="margin-top: 6px; font-size: 11px; font-family: Arial; color: ${isSelected ? '#00FF00' : '#888888'};">
-                                        ${isSelected ? '[ WYBRANO ]' : '[ Kliknij aby wybrać ]'}
+                                `;
+                            } else {
+                                bodyHtml += `
+                                    <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}">
+                                        <div class="compact-image-box" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}')">
+                                            ${renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)}
+                                        </div>
+                                        <div class="compact-vote-zone" onclick="selectNominee(${cat.id}, '${nom.id}')">
+                                            <div class="compact-title">
+                                                ${isSelected ? '★ ' + nom.name + ' ★' : nom.name}
+                                            </div>
+                                            <div style="margin-top: 4px; font-size: 11px; font-family: Arial; color: ${isSelected ? '#00FF00' : '#888888'};">
+                                                ${isSelected ? '[ WYBRANO ]' : '[ Kliknij tutaj aby zagłosować ]'}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            `;
+                                `;
+                            }
                         } else {
                             const avatarSrc = (nom.userKey && userAvatars[nom.userKey]) ? userAvatars[nom.userKey] : '';
                             const avatarLabel = nom.userLabel || nom.name;
                             const avatarHtml = renderAvatarWithFallback(avatarSrc, avatarLabel);
+
+                            const hasStageMedia = Boolean(nom.media || nom.fullAvatarStage);
 
                             let topStageHtml = '';
                             if (nom.fullAvatarStage) {
                                 topStageHtml = renderFullStageAvatar(avatarSrc, avatarLabel);
                             } else if (cat.id === 12) {
                                 topStageHtml = nom.media
-                                    ? renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly))
+                                    ? renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks)
                                     : `<div class="media-stage-quote">${nom.name}</div>`;
                             } else {
-                                topStageHtml = renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly));
+                                topStageHtml = renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly), nom.extraFallbacks);
                             }
 
                             const barLabel = nom.name;
 
-                            bodyHtml += `
-                                <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
-                                    <div class="media-stage-box">
-                                        ${topStageHtml}
-                                    </div>
+                            if (!hasStageMedia) {
+                                bodyHtml += `
+                                    <div class="nominee-box whole-card-vote ${isSelected ? 'nominee-selected' : ''}" onclick="selectNominee(${cat.id}, '${nom.id}')">
+                                        <div class="media-stage-box">
+                                            ${topStageHtml}
+                                        </div>
 
-                                    <div class="nominee-bottom-bar">
-                                        ${avatarHtml}
-                                        <div class="nominee-bar-text">
-                                            <div class="nominee-bar-title">
-                                                ${isSelected ? '★ ' + barLabel : barLabel}
+                                        <div class="nominee-bottom-bar">
+                                            ${avatarHtml}
+                                            <div class="nominee-bar-text">
+                                                <div class="nominee-bar-title">
+                                                    ${isSelected ? '★ ' + barLabel : barLabel}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            `;
+                                `;
+                            } else {
+                                bodyHtml += `
+                                    <div class="nominee-box ${isSelected ? 'nominee-selected' : ''}">
+                                        <div class="media-stage-box preview-clickable" title="Kliknij, aby powiększyć" onclick="openStagePreviewFromElement(this, '${safeNomName}')">
+                                            ${topStageHtml}
+                                        </div>
+
+                                        <div class="nominee-bottom-bar" title="Kliknij pasek, aby zagłosować" onclick="selectNominee(${cat.id}, '${nom.id}')">
+                                            ${avatarHtml}
+                                            <div class="nominee-bar-text">
+                                                <div class="nominee-bar-title">
+                                                    ${isSelected ? '★ ' + barLabel : barLabel}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }
                         }
                     });
 
@@ -2366,26 +2582,26 @@
 
                 return `
                     <div class="portal-box">
-                        <div style="background-color: #000033; padding: 6px 12px; border: 2px inset #808080; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-family: 'Courier New', monospace; font-size: 13px;">
+                        <div style="background-color: #000033; padding: 5px 10px; border: 2px inset #808080; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-family: 'Courier New', monospace; font-size: 12.5px;">
                             <span>★ SKIBIDI AWARDS 2006 ★ | KATEGORIA: <b>${state.currentCategoryIndex + 1} / ${total}</b></span>
                             <span style="color: #00FF00;">POSTĘP: ${Math.round(((state.currentCategoryIndex + 1) / total) * 100)}%</span>
                             <button class="retro-btn-small" onclick="showHome()">✖ WYJDŹ</button>
                         </div>
 
-                        <div style="text-align: center; margin-bottom: 8px; border-bottom: 2px groove #FFCC00; padding-bottom: 8px;">
-                            <h1 style="color: #FFCC00; margin: 2px 0; font-size: 26px; text-shadow: 2px 2px #000000; text-transform: uppercase;">
+                        <div style="text-align: center; margin-bottom: 6px; border-bottom: 2px groove #FFCC00; padding-bottom: 6px;">
+                            <h1 style="color: #FFCC00; margin: 1px 0; font-size: 23px; text-shadow: 2px 2px #000000; text-transform: uppercase;">
                                 ${cat.name}
                             </h1>
-                            <p style="font-size: 14px; color: #00FFFF; margin: 0;">${cat.description}</p>
+                            <p style="font-size: 13px; color: #00FFFF; margin: 0;">${cat.description}</p>
                         </div>
 
                         ${bodyHtml}
 
-                        <div style="display: flex; justify-content: space-between; margin-top: 12px; border-top: 2px groove #808080; padding-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; border-top: 2px groove #808080; padding-top: 8px;">
                             <button class="retro-btn-small" onclick="prevCategory()">
                                 ${state.currentCategoryIndex === 0 ? '&lt;&lt; REGULAMIN' : '&lt;&lt; POPRZEDNIA KATEGORIA'}
                             </button>
-                            <button class="retro-btn-small" style="background-color: ${hasSelection ? '#FFCC00' : '#888888'}; font-size: 14px;" onclick="nextCategory()">
+                            <button class="retro-btn-small" style="background-color: ${hasSelection ? '#FFCC00' : '#888888'}; font-size: 13.5px;" onclick="nextCategory()">
                                 ${state.currentCategoryIndex === total - 1 ? 'ZOBACZ KARTĘ WYNIKÓW &gt;&gt;' : 'NASTĘPNA KATEGORIA &gt;&gt;'}
                             </button>
                         </div>
@@ -2397,7 +2613,6 @@
 
             if (state.view === 'home') {
                 mainContentHtml = `
-                    <!-- 1. MIGAJĄCA RAMKA POWITALNA "WITAJ W SKIBIDI AKWRM" -->
                     <div class="xab-welcome-banner">
                         <h1>WITAJ W <span>SKIBIDI AKWRM</span></h1>
                         <p>
@@ -2409,12 +2624,11 @@
                         </p>
                     </div>
 
-                    <!-- 2. ŚRODKOWY UKŁAD: KOMIKS PO LEWEJ | ZIOMEK + PASKI + ODTWARZACZ PO PRAWEJ -->
                     <div class="middle-split-grid">
                         <div class="comic-box-wrapper">
                             <div class="comic-title">KOMIKS TYGODNIA</div>
                             <div class="comic-frame">
-                                [ Miejsce na komiks tygodnia ]
+                                <img src="slimakajki/comic.png" alt="Komiks tygodnia" onerror="handleMediaFallback(this, 'Komiks tygodnia')">
                             </div>
                         </div>
 
@@ -2518,12 +2732,11 @@
                             <div class="marquee-bar">
                                 <marquee scrollamount="6">*** UWAGA! RUSZYŁO OFICJALNE GŁOSOWANIE NA SKIBIDI AWARDS 2006! ODDAJ SWÓJ GŁOS JUŻ TERAZ I POKAŻ KTO RZĄDZI W SIECI! ***</marquee>
                             </div>
-                            <br>
-                            <div>
-                                <img src="slimakajki/tekst-skibidiawards.gif" alt="SKIBIDI AWARDS 2006" style="max-width: 100%; height: auto; border: 2px solid #333;">
+                            <div style="margin-top: 6px;">
+                                <img src="slimakajki/TEKST-SKIBIDIAWARDS.gif" alt="SKIBIDI AWARDS 2006" style="max-width: 100%; max-height: 76px; height: auto; border: 2px solid #333;">
                             </div>
-                            <div style="margin-top: 8px;">
-                                <img src="slimakajki/tekst-glosujteraz.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; height: auto; cursor: pointer;" onclick="startVoting()">
+                            <div style="margin-top: 4px;">
+                                <img src="slimakajki/TEKST-GLOSUJTERAZ.gif" alt="GLOSUJ TERAZ" style="max-width: 100%; max-height: 54px; height: auto; cursor: pointer;" onclick="startVoting()">
                             </div>
                             <div class="header-cta-row">
                                 <span class="header-side-arrow">➡➡</span>
@@ -2543,35 +2756,35 @@
                             <a class="sidebar-link" onclick="openSulbinyGame()">» ZAGRAJ - MY LIFE AT SULBINY <span class="blink" style="color: #00FF00; font-weight: bold;">[GRAJ]</span></a>
                             <a class="sidebar-link" onclick="alertParentalControl()">[HIT] 100 ŻARTÓW OD TWOJEJ STAREJ!!!</a>
 
-                            <hr style="border: 1px inset #808080; margin: 12px 0;">
+                            <hr style="border: 1px inset #808080; margin: 8px 0;">
 
                             <div class="sidebar-title">📊 STATYSTYKI</div>
                             <div style="text-align: center; color: #FFFFFF; font-size: 11px;">
                                 Odwiedzin strony:<br>
-                                <div id="visit-counter-display" class="counter-box" style="margin-top: 4px;">${realVisitCount}</div>
-                                <br><br>
+                                <div id="visit-counter-display" class="counter-box" style="margin-top: 3px;">${realVisitCount}</div>
+                                <br>
                                 Online teraz: <b id="online-counter-display" style="color: #00FF00;">Ładowanie...</b>
                             </div>
 
-                            <hr style="border: 1px inset #808080; margin: 12px 0;">
+                            <hr style="border: 1px inset #808080; margin: 8px 0;">
 
-                            <div style="text-align: center; color: #FF5555; font-weight: 900; font-size: 15px; line-height: 1.2; margin-bottom: 6px;">
+                            <div style="text-align: center; color: #FF5555; font-weight: 900; font-size: 13.5px; line-height: 1.2; margin-bottom: 4px;">
                                 TOP 5 UŻYTKOWNIKÓW TYGODNIA
                             </div>
-                            <div style="text-align: center; color: #BBBBFF; font-size: 12px; line-height: 1.45; font-weight: bold;">
+                            <div style="text-align: center; color: #BBBBFF; font-size: 11.5px; line-height: 1.35; font-weight: bold;">
                                 1. Pewpew<br>
                                 2. Balas<br>
                                 3. WarsawBoy67<br>
                                 4. Eychoke 1733<br>
                                 5. XBaba
                             </div>
-                            <div style="text-align: center; color: #7799FF; font-size: 11px; font-weight: bold; margin-top: 8px; line-height: 1.3;">
+                            <div style="text-align: center; color: #7799FF; font-size: 10.5px; font-weight: bold; margin-top: 6px; line-height: 1.25;">
                                 POWODZENIA WSZYSTKIM W DOSTANIU SIĘ W NASTĘPNYM TYGODNIU!!!!
                             </div>
 
                             <div class="sidebar-sticky-wrapper">
                                 <div class="sidebar-sticky-note">
-                                    <div style="font-weight: bold; color: #CC0000; border-bottom: 1px dashed #998800; padding-bottom: 3px; margin-bottom: 4px;">
+                                    <div style="font-weight: bold; color: #CC0000; border-bottom: 1px dashed #998800; padding-bottom: 2px; margin-bottom: 3px;">
                                         📌 OGŁOSZENIE OD AUTORA:
                                     </div>
                                     elo ziomki, nie spamcie na gg z chainami bo banuje z listy. Jak macie jakies kozackie pomysły na layout stronki (video + audio) to zostawiam wam edytor do tego, podsyłajcie swoje pomysły do mnie, a ja z wśród nich wybiorę najlepszy i autor otrzyma nagrode 😎 🤙
@@ -2590,35 +2803,31 @@
                     </tr>
 
                     <tr>
-                        <td colspan="2" style="background-color: #000033; text-align: center;">
+                        <td colspan="2" style="background-color: #000033; text-align: center; padding: 6px;">
                             <div class="bottom-aquarium-wrap">
                                 <div class="aquarium-header-text">
                                     AKWARIUM DLA TYCH CO ZAGŁOSOWALI
                                 </div>
                                 <div class="paint-aquarium-canvas">
-                                    <svg width="100%" height="100%" viewBox="0 0 960 240" preserveAspectRatio="none" style="position:absolute; inset:0; z-index:1; display:block;" xmlns="http://www.w3.org/2000/svg">
-                                        <!-- Piasek na dnie w stylu Painta -->
-                                        <rect x="0" y="198" width="960" height="42" fill="#EFE4B0" stroke="#000000" stroke-width="3"/>
-                                        <circle cx="95" cy="215" r="2" fill="#000000"/>
-                                        <circle cx="240" cy="224" r="2" fill="#000000"/>
-                                        <circle cx="410" cy="212" r="2" fill="#000000"/>
-                                        <circle cx="620" cy="222" r="2" fill="#000000"/>
-                                        <circle cx="815" cy="214" r="2" fill="#000000"/>
+                                    <svg width="100%" height="100%" viewBox="0 0 960 170" preserveAspectRatio="none" style="position:absolute; inset:0; z-index:1; display:block;" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0" y="138" width="960" height="32" fill="#EFE4B0" stroke="#000000" stroke-width="3"/>
+                                        <circle cx="95" cy="151" r="2" fill="#000000"/>
+                                        <circle cx="240" cy="158" r="2" fill="#000000"/>
+                                        <circle cx="410" cy="149" r="2" fill="#000000"/>
+                                        <circle cx="620" cy="156" r="2" fill="#000000"/>
+                                        <circle cx="815" cy="150" r="2" fill="#000000"/>
 
-                                        <!-- Wodorosty w stylu Painta -->
-                                        <polygon points="140,198 152,135 164,198" fill="#22B14C" stroke="#000000" stroke-width="3"/>
-                                        <polygon points="164,198 178,150 190,198" fill="#22B14C" stroke="#000000" stroke-width="3"/>
-                                        <polygon points="730,198 744,128 758,198" fill="#22B14C" stroke="#000000" stroke-width="3"/>
+                                        <polygon points="140,138 152,88 164,138" fill="#22B14C" stroke="#000000" stroke-width="3"/>
+                                        <polygon points="164,138 178,100 190,138" fill="#22B14C" stroke="#000000" stroke-width="3"/>
+                                        <polygon points="730,138 744,82 758,138" fill="#22B14C" stroke="#000000" stroke-width="3"/>
                                     </svg>
 
                                     <div class="paint-fish-group">
                                         <div class="paint-fish-nametag">xAbab</div>
                                         <svg width="96" height="54" viewBox="0 0 96 54" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Rude włosy w stylu Painta -->
                                             <polygon points="44,17 49,5 55,15" fill="#FF3F00" stroke="#000000" stroke-width="3"/>
                                             <polygon points="52,16 58,4 63,16" fill="#FF5A00" stroke="#000000" stroke-width="3"/>
                                             <polygon points="60,17 67,7 70,19" fill="#FF3F00" stroke="#000000" stroke-width="3"/>
-                                            <!-- Ogon i ciało rybki -->
                                             <polygon points="8,16 26,30 8,44" fill="#FF7F27" stroke="#000000" stroke-width="3"/>
                                             <ellipse cx="52" cy="30" rx="26" ry="15" fill="#FF7F27" stroke="#000000" stroke-width="3"/>
                                             <circle cx="66" cy="27" r="3" fill="#000000"/>
@@ -2630,7 +2839,7 @@
                                     <div class="paint-bubble" style="left: 78%; animation-delay: -3.1s;"></div>
                                 </div>
                             </div>
-                            <div style="margin-top: 10px; font-size: 11px; color: #808080; font-family: Arial, sans-serif;">
+                            <div style="margin-top: 6px; font-size: 11px; color: #808080; font-family: Arial, sans-serif;">
                                 Copyright &copy; 2006 SKIBIDI AWARDS TEAM. Wszelkie prawa zastrzeżone. Kopiowanie bez zgody zabronione!
                             </div>
                         </td>
@@ -2811,7 +3020,6 @@
             alert("Aby odpalić 100 Żartów od Twojej Starej, musisz wyłączyć kontrolę rodzicielską!");
         }
 
-        // Start
         render();
         startHorizontalVisualizerLoop();
     </script>
