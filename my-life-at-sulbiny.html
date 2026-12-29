@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~*~ MY LIFE AT SULBINY 2006 ~*~</title>
+    <style>
+        /* =========================================================
+           STYL RETRO / MEMOWY (SKIBIDI AWARDS 2006 VIBES)
+           ========================================================= */
+        :root {
+            --bg-dark: #000033;
+            --bg-panel: #000055;
+            --bg-card: #000028;
+            --gold: #FFCC00;
+            --yellow: #FFFF00;
+            --cyan: #00FFFF;
+            --green: #00FF00;
+            --red: #FF3333;
+            --text: #FFFFFF;
+            --border-light: #8888CC;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(180deg, #000022 0%, #000044 100%);
+            background-size: 20px 20px, 100% 100%;
+            color: var(--text);
+            font-family: "Courier New", Courier, monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: "Arial Black", Impact, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .app-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 68, 0.96);
+            border: 5px ridge var(--gold);
+            box-shadow: 0 0 28px rgba(0, 0, 0, 0.95);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           GÓRNY PASEK HUD (STATYSTYKI + KALENDARZ + DŹWIĘK)
+           ========================================================= */
+        .hud-header {
+            background-color: #000018;
+            border-bottom: 4px groove var(--gold);
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hud-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-brand {
+            font-family: "Arial Black", Impact, sans-serif;
+            font-size: 22px;
+            color: var(--gold);
+            text-shadow: 2px 2px #000000;
+        }
+
+        .hud-clock-box {
+            background-color: #001100;
+            border: 2px inset #808080;
+            padding: 5px 12px;
+            color: var(--green);
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hud-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .hud-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .stat-pill {
+            background-color: #000038;
+            border: 2px outset #5555AA;
+            padding: 6px 8px;
+            font-size: 12px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: var(--cyan);
+        }
+
+        .stat-bar-track {
+            width: 100%;
+            height: 10px;
+            background-color: #000011;
+            border: 1px inset #666699;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .rent-status-unpaid {
+            color: #FF5555;
+            font-weight: bold;
+            animation: blinkText 1s infinite;
+        }
+
+        .rent-status-paid {
+            color: #00FF00;
+            font-weight: bold;
+        }
+
+        @keyframes blinkText {
+            50% { opacity: 0.45; }
+        }
+
+        /* =========================================================
+           PRZYCISKI RETRO
+           ========================================================= */
+        .retro-btn {
+            background-color: #C0C0C0;
+            color: #000000;
+            font-family: "Arial Black", Impact, sans-serif;
+            font-size: 13px;
+            padding: 8px 14px;
+            border: 3px outset #FFFFFF;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.08s ease;
+        }
+
+        .retro-btn:hover {
+            background-color: #DDDDDD;
+        }
+
+        .retro-btn:active {
+            border: 3px inset #808080;
+            transform: translateY(1px);
+        }
+
+        .retro-btn-gold {
+            background: linear-gradient(180deg, #FFEE55 0%, #FFAA00 100%);
+            border-color: #FFF4AA;
+        }
+
+        .retro-btn-green {
+            background: linear-gradient(180deg, #66FF66 0%, #00BB00 100%);
+            border-color: #BBFFBB;
+        }
+
+        .retro-btn-red {
+            background: linear-gradient(180deg, #FF7777 0%, #CC0000 100%);
+            color: #FFFFFF;
+            border-color: #FFAAAA;
+        }
+
+        .retro-btn-small {
+            padding: 4px 10px;
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           GŁÓWNY WIDOK: POKÓJ (START) + MAPA
+           ========================================================= */
+        .main-stage {
+            padding: 14px;
+            min-height: 520px;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* --- WIDOK POKOJU --- */
+        .room-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 820px) {
+            .room-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .room-scene-box {
+            background-color: #000022;
+            border: 4px ridge var(--gold);
+            padding: 10px;
+            position: relative;
+        }
+
+        .room-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 2px solid #000000;
+            background-color: #2B2438;
+        }
+
+        .room-controls-panel {
+            background-color: var(--bg-card);
+            border: 3px outset #6666CC;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .room-info-card {
+            background-color: #000044;
+            border: 2px inset #5555AA;
+            padding: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* --- WIDOK MAPY SULBIN --- */
+        .map-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: #000028;
+            border: 2px outset #6666CC;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .map-frame-outer {
+            position: relative;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            background-color: #000000;
+            border: 4px ridge var(--gold);
+            box-shadow: 0 0 18px rgba(255, 204, 0, 0.25);
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-missing-fallback {
+            display: none;
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #111133;
+            color: var(--yellow);
+            border: 3px dashed var(--gold);
+        }
+
+        /* Interaktywne strefy budynków (hotspoty) */
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-color: rgba(255, 204, 0, 0.0);
+            transition: all 0.16s ease;
+            z-index: 5;
+        }
+
+        .hotspot:hover,
+        .hotspot:focus-visible {
+            border: 3px solid var(--yellow);
+            background-color: rgba(255, 255, 0, 0.16);
+            box-shadow:
+                0 0 16px rgba(255, 255, 0, 0.9),
+                inset 0 0 14px rgba(255, 204, 0, 0.5);
+            transform: scale(1.035) translateY(-2px);
+            z-index: 10;
+            outline: none;
+        }
+
+        .hotspot-badge {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.82);
+            color: var(--yellow);
+            border: 1px solid var(--gold);
+            font-size: 10px;
+            font-weight: bold;
+            padding: 1px 5px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        /* Tooltip na mapie */
+        #map-tooltip {
+            position: fixed;
+            display: none;
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 260px;
+            background-color: rgba(0, 0, 32, 0.96);
+            border: 3px ridge var(--gold);
+            padding: 8px 10px;
+            color: #FFFFFF;
+            font-size: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+        }
+
+        #map-tooltip .tt-title {
+            color: var(--yellow);
+            font-family: "Arial Black", sans-serif;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        #map-tooltip .tt-hours {
+            color: var(--green);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* =========================================================
+           LOG ZDARZEŃ
+           ========================================================= */
+        .log-bar {
+            background-color: #000016;
+            border-top: 3px groove #6666CC;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: var(--cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           MODALE MIEJSC I MINIGIEREK
+           ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.82);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background-color: #000044;
+            border: 5px ridge var(--gold);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.95);
+        }
+
+        .modal-header {
+            background-color: #00001A;
+            border-bottom: 3px groove var(--gold);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header h2 {
+            color: var(--yellow);
+            font-size: 20px;
+        }
+
+        .modal-body {
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .item-card {
+            background-color: #000028;
+            border: 2px outset #6666CC;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-card-title {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* --- BURGOPAK MINIGIERKA --- */
+        .burgopak-order-box {
+            background-color: #111100;
+            border: 3px dashed var(--gold);
+            padding: 10px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .order-sequence {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .order-chip {
+            padding: 4px 8px;
+            border: 2px solid #8888AA;
+            background-color: #000033;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .order-chip.done {
+            background-color: #004400;
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .ingredient-btn-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* --- KASYNO SLOT MACHINE --- */
+        .slot-machine {
+            background-color: #220033;
+            border: 4px ridge var(--gold);
+            padding: 14px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .slot-reels {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .slot-reel {
+            width: 82px;
+            height: 82px;
+            background-color: #FFFFFF;
+            color: #000000;
+            border: 4px inset #999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* --- BOISKO RZUT KARNY --- */
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background-color: #0B4D18;
+            border: 4px solid #FFFFFF;
+            padding: 14px;
+            margin: 10px 0;
+        }
+
+        /* --- TOAST / BANER POWIADOMIEŃ --- */
+        #toast-banner {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background-color: #000022;
+            border: 3px ridge var(--gold);
+            color: var(--yellow);
+            padding: 10px 14px;
+            font-weight: bold;
+            font-size: 13px;
+            z-index: 3000;
+            display: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+            max-width: 340px;
+        }
+
+        /* --- EKRAN EKSMISJI (GAME OVER) --- */
+        .gameover-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(40, 0, 0, 0.95);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gameover-overlay.open {
+            display: flex;
+        }
+
+        .gameover-card {
+            max-width: 520px;
+            background-color: #000018;
+            border: 6px ridge var(--red);
+            padding: 26px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- ==================== GÓRNY PASEK HUD ==================== -->
+    <header class="hud-header">
+        <div class="hud-top-row">
+            <div class="game-brand">★ MY LIFE AT SULBINY ★</div>
+            <div class="hud-clock-box">
+                <span id="hud-day">Dzień 1 (Poniedziałek)</span>
+                <span id="hud-time">10:00</span>
+                <span id="hud-job">Praca: Bezrobotny</span>
+            </div>
+            <div class="hud-actions">
+                <button class="retro-btn retro-btn-small" id="btn-toggle-view" onclick="toggleMainView()">🗺️ Mapa Sulbin</button>
+                <button class="retro-btn retro-btn-small" id="btn-mute" onclick="toggleMute()">🔊 Dźwięk: WŁ</button>
+            </div>
+        </div>
+
+        <div class="hud-stats-grid">
+            <div class="stat-pill">
+                <div class="stat-label"><span>💵 Gotówka</span><span id="stat-money" style="color:#00FF00;">150 zł</span></div>
+                <div style="font-size:11px; color:#BBBBFF;">Wypłata w Burgopaku zależy od Siły!</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-label"><span>🏠 Czynsz</span><span id="stat-rent">100 zł</span></div>
+                <div id="stat-rent-status" class="rent-status-unpaid">NIEOPŁACONY NA DZIŚ!</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-label"><span>⚡ Energia</span><span id="stat-energy-txt">85%</span></div>
+                <div class="stat-bar-track"><div id="stat-energy-bar" class="stat-bar-fill" style="width:85%; background:#FFEE00;"></div></div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-label"><span>🍕 Najedzenie</span><span id="stat-hunger-txt">80%</span></div>
+                <div class="stat-bar-track"><div id="stat-hunger-bar" class="stat-bar-fill" style="width:80%; background:#FF8800;"></div></div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-label"><span>🎮 Rozrywka</span><span id="stat-fun-txt">75%</span></div>
+                <div class="stat-bar-track"><div id="stat-fun-bar" class="stat-bar-fill" style="width:75%; background:#00FFFF;"></div></div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-label"><span>💪 Forma / Siła</span><span id="stat-strength-txt">10%</span></div>
+                <div class="stat-bar-track"><div id="stat-strength-bar" class="stat-bar-fill" style="width:10%; background:#FF44AA;"></div></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== GŁÓWNA SCENA ==================== -->
+    <main class="main-stage">
+        <!-- 1. WIDOK POKOJU (START) -->
+        <section id="view-room" class="view-section active">
+            <div class="room-layout">
+                <div class="room-scene-box">
+                    <h2 style="color:var(--gold); margin-bottom:8px; font-size:18px;">🏠 TWÓJ POKÓJ — SULBINY, UL. GŁÓWNA 6/9</h2>
+                    <!-- Klimatyczna grafika SVG typowego polskiego pokoju -->
+                    <svg class="room-svg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ściana i podłoga -->
+                        <rect x="0" y="0" width="640" height="260" fill="#2A3142"/>
+                        <rect x="0" y="260" width="640" height="120" fill="#5A3E2B"/>
+                        <line x1="0" y1="260" x2="640" y2="260" stroke="#1E140D" stroke-width="4"/>
+                        <!-- Listwa i panele -->
+                        <line x1="0" y1="300" x2="640" y2="300" stroke="#452E1E" stroke-width="2"/>
+                        <line x1="0" y1="340" x2="640" y2="340" stroke="#452E1E" stroke-width="2"/>
+
+                        <!-- Okno z widokiem na Sulbiny -->
+                        <rect x="240" y="34" width="160" height="120" fill="#1C3F60" stroke="#8C6239" stroke-width="8"/>
+                        <circle cx="355" cy="70" r="16" fill="#FFE066"/>
+                        <rect x="240" y="122" width="160" height="32" fill="#274E13"/>
+                        <line x1="320" y1="34" x2="320" y2="154" stroke="#8C6239" stroke-width="5"/>
+                        <line x1="240" y1="94" x2="400" y2="94" stroke="#8C6239" stroke-width="5"/>
+
+                        <!-- Kalendarz na ścianie -->
+                        <rect x="65" y="48" width="90" height="106" fill="#F8F8F8" stroke="#000" stroke-width="2"/>
+                        <rect x="65" y="48" width="90" height="24" fill="#CC0000"/>
+                        <text x="110" y="64" font-size="11" font-family="Arial Black" fill="#FFF" text-anchor="middle">KALENDARZ</text>
+                        <text id="svg-cal-day" x="110" y="110" font-size="34" font-family="Arial Black" fill="#000" text-anchor="middle">1</text>
+                        <text id="svg-cal-rent" x="110" y="138" font-size="10" font-family="Courier New" fill="#CC0000" font-weight="bold" text-anchor="middle">100 zł</text>
+
+                        <!-- Plakat -->
+                        <rect x="470" y="44" width="110" height="120" fill="#000044" stroke="#FFCC00" stroke-width="3"/>
+                        <text x="525" y="74" font-size="13" font-family="Impact" fill="#FFCC00" text-anchor="middle">SULBINY</text>
+                        <text x="525" y="96" font-size="11" font-family="Arial" fill="#00FFFF" text-anchor="middle">SKIBIDI</text>
+                        <text x="525" y="114" font-size="11" font-family="Arial" fill="#00FFFF" text-anchor="middle">AWARDS</text>
+                        <text x="525" y="136" font-size="14" font-family="Courier New" fill="#00FF00" font-weight="bold" text-anchor="middle">2006</text>
+
+                        <!-- Łóżko -->
+                        <rect x="28" y="218" width="220" height="84" fill="#4A321F" stroke="#1E140D" stroke-width="3"/>
+                        <rect x="38" y="206" width="54" height="26" rx="6" fill="#E8E8E8" stroke="#999"/>
+                        <rect x="88" y="212" width="150" height="58" fill="#1F4E79" stroke="#102C45" stroke-width="2"/>
+                        <rect x="24" y="190" width="16" height="118" fill="#3B2616"/>
+
+                        <!-- Biurko i stary komputer CRT -->
+                        <rect x="380" y="210" width="220" height="16" fill="#8C6239" stroke="#2B1B0E" stroke-width="2"/>
+                        <rect x="392" y="226" width="16" height="86" fill="#634224"/>
+                        <rect x="572" y="226" width="16" height="86" fill="#634224"/>
+                        <!-- Monitor CRT -->
+                        <rect x="440" y="142" width="88" height="62" rx="6" fill="#D4CFC4" stroke="#555" stroke-width="3"/>
+                        <rect x="450" y="150" width="68" height="44" fill="#0055AA"/>
+                        <text x="484" y="176" font-size="10" font-family="Courier New" fill="#00FF00" text-anchor="middle">WIN XP</text>
+                        <rect x="470" y="204" width="28" height="6" fill="#AAA"/>
+                        <!-- Puszka energetyka i butelka -->
+                        <rect x="546" y="186" width="14" height="24" fill="#00CC44" stroke="#000"/>
+                        <rect x="566" y="180" width="12" height="30" fill="#663300" stroke="#000"/>
+                        <rect x="569" y="172" width="6" height="8" fill="#663300"/>
+                        <!-- Krzesło -->
+                        <rect x="454" y="246" width="58" height="14" fill="#222" stroke="#000"/>
+                        <rect x="478" y="260" width="10" height="44" fill="#444"/>
+                    </svg>
+                </div>
+
+                <div class="room-controls-panel">
+                    <h3 style="color:var(--yellow);">CO ROBISZ W POKOJU?</h3>
+                    <div class="room-info-card">
+                        <div>📅 <b id="room-day-info">Dzień 1 (Poniedziałek)</b></div>
+                        <div>💸 Dzisiejszy czynsz: <b id="room-rent-amount" style="color:var(--yellow);">100 zł</b></div>
+                        <div>📌 Status: <span id="room-rent-status" class="rent-status-unpaid">NIEOPŁACONY</span></div>
+                        <div style="margin-top:6px; color:#BBBBFF; font-size:12px;">
+                            Pamiętaj! Czynsz rośnie każdego dnia o <b>+50 zł</b>. Jeśli nie zapłacisz do północy (00:00) — eksmisja!
+                        </div>
+                    </div>
+
+                    <button class="retro-btn retro-btn-gold" onclick="showMap()">🗺️ WYJDŹ NA MAPĘ SULBIN</button>
+                    <button class="retro-btn retro-btn-green" id="btn-pay-rent" onclick="payRent()">💵 OPŁAĆ CZYNSZ</button>
+                    <button class="retro-btn" onclick="takeNap()">😴 Drzemka (+2h, +30% Energii)</button>
+                    <button class="retro-btn" onclick="sleepUntilMorning()">🌙 Śpij do rana (tylko po opłacie czynszu)</button>
+                    <button class="retro-btn" onclick="playOnPC()">💻 Pograj na starym PC (+1h, +20% Rozrywki)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WIDOK MAPY SULBIN -->
+        <section id="view-map" class="view-section">
+            <div class="map-toolbar">
+                <div>
+                    <b style="color:var(--yellow);">MAPA SULBIN:</b> Najedź myszką na budynek, aby zobaczyć info, i kliknij aby wejść!
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <label class="retro-btn retro-btn-small" style="cursor:pointer;">
+                        📁 Wgraj własny sulbiny.jpg
+                        <input type="file" id="map-file-input" accept="image/*" style="display:none;" onchange="handleMapUpload(event)">
+                    </label>
+                    <button class="retro-btn retro-btn-small retro-btn-gold" onclick="showRoom()">🏠 Wróć do Pokoju</button>
+                </div>
+            </div>
+
+            <div class="map-frame-outer">
+                <div class="map-container" id="map-container">
+                    <img id="sulbiny-map-img" src="sulbiny.jpg" alt="Mapa Sulbin" onerror="handleMapImageError()">
+
+                    <!-- Fallback jeśli plik sulbiny.jpg nie leży w tym samym folderze -->
+                    <div id="map-missing-fallback" class="map-missing-fallback">
+                        <h2>⚠️ Nie znaleziono pliku <code>sulbiny.jpg</code></h2>
+                        <p>Upewnij się, że plik <b>sulbiny.jpg</b> znajduje się w tym samym folderze co <code>my-life-at-sulbiny.html</code>,<br>albo przeciągnij i upuść obrazek mapy tutaj lub kliknij przycisk <b>"Wgraj własny sulbiny.jpg"</b> powyżej.</p>
+                    </div>
+
+                    <!-- 8 PRECYZYJNIE WYPOZYCJONOWANYCH HOTSPOTÓW -->
+                    <div class="hotspot" style="left:2%; top:15%; width:19%; height:27%;"
+                         data-place="kasyno" onclick="openPlace('kasyno')" tabindex="0">
+                        <span class="hotspot-badge">🎰 KASYNO</span>
+                    </div>
+
+                    <div class="hotspot" style="left:36%; top:27%; width:17%; height:16%;"
+                         data-place="biedronka" onclick="openPlace('biedronka')" tabindex="0">
+                        <span class="hotspot-badge">🐞 BIEDRONKA</span>
+                    </div>
+
+                    <div class="hotspot" style="left:72%; top:18%; width:22%; height:28%;"
+                         data-place="dom" onclick="openPlace('dom')" tabindex="0">
+                        <span class="hotspot-badge">🏠 DOM</span>
+                    </div>
+
+                    <div class="hotspot" style="left:24%; top:44%; width:17%; height:15%;"
+                         data-place="boisko" onclick="openPlace('boisko')" tabindex="0">
+                        <span class="hotspot-badge">⚽ BOISKO</span>
+                    </div>
+
+                    <div class="hotspot" style="left:45%; top:46%; width:16%; height:17%;"
+                         data-place="gym" onclick="openPlace('gym')" tabindex="0">
+                        <span class="hotspot-badge">💪 GYM</span>
+                    </div>
+
+                    <div class="hotspot" style="left:2%; top:75%; width:18%; height:21%;"
+                         data-place="burdel" onclick="openPlace('burdel')" tabindex="0">
+                        <span class="hotspot-badge">👠 BURDEL</span>
+                    </div>
+
+                    <div class="hotspot" style="left:28%; top:79%; width:32%; height:18%;"
+                         data-place="burgopak" onclick="openPlace('burgopak')" tabindex="0">
+                        <span class="hotspot-badge">🏭 BURGOPAK</span>
+                    </div>
+
+                    <div class="hotspot" style="left:72%; top:70%; width:19%; height:25%;"
+                         data-place="pitca" onclick="openPlace('pitca')" tabindex="0">
+                        <span class="hotspot-badge">🍕 PIT-CA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PASEK LOGÓW ==================== -->
+    <footer class="log-bar">
+        <span id="last-log">Witaj w Sulbinach! Wyjdź na mapę, zatrudnij się w Burgopaku i opłać czynsz przed północą.</span>
+        <span style="color:#8888BB;">My Life at Sulbiny &copy; 2006</span>
+    </footer>
+</div>
+
+<!-- Tooltip unoszący się przy kursorze na mapie -->
+<div id="map-tooltip">
+    <div class="tt-title" id="tt-title"></div>
+    <div id="tt-desc"></div>
+    <div class="tt-hours" id="tt-hours"></div>
+</div>
+
+<!-- Modal interakcji dla lokacji -->
+<div id="place-modal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modal-title">Lokacja</h2>
+            <button class="retro-btn retro-btn-small retro-btn-red" onclick="closePlaceModal()">✖ Zamknij</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-banner"></div>
+
+<!-- Ekran eksmisji (Game Over) -->
+<div id="gameover-overlay" class="gameover-overlay">
+    <div class="gameover-card">
+        <h1 style="color:var(--red); font-size:38px; margin-bottom:10px;">🚨 EKSMISJA! 🚨</h1>
+        <p id="gameover-reason" style="font-size:15px; line-height:1.6; margin-bottom:18px;">
+            Wybiła północ, a czynsz nie został zapłacony! Właściciel wymienił zamki i wyrzucił Twój komputer CRT przez okno.
+        </p>
+        <p id="gameover-stats" style="color:var(--yellow); margin-bottom:22px;"></p>
+        <button class="retro-btn retro-btn-gold" onclick="restartGame()">🔄 ZAGRAJ PONOWNIE</button>
+    </div>
+</div>
+
+<script>
+    /* =========================================================
+       DANE I STAN GRY
+       ========================================================= */
+    const DAYS_PL = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
+
+    const PLACE_INFO = {
+        dom: {
+            title: '🏠 Dom (Twój Pokój)',
+            desc: 'Twoja baza wypadowa. Możesz tu spać, grać na kompie i opłacać czynsz.',
+            hours: 'Otwarte: 24/7'
+        },
+        kasyno: {
+            title: '🎰 Kasyno Sulbiny',
+            desc: 'Jednoręki bandyta! Szybki sposób na fortunę… albo bankructwo.',
+            hours: 'Otwarte: 24/7'
+        },
+        biedronka: {
+            title: '🐞 Biedronka',
+            desc: 'Tanie zakupy spożywcze: bułki, zupki chińskie i energetyki.',
+            hours: 'Otwarte: 06:00 – 23:00'
+        },
+        boisko: {
+            title: '⚽ Boisko',
+            desc: 'Kopanie gały i rzuty karne o drobną kasę! Świetne na humor.',
+            hours: 'Otwarte: 08:00 – 22:00'
+        },
+        gym: {
+            title: '💪 Siłownia (GYM)',
+            desc: 'Pakuj formę! Większa Siła daje wyższe premie w pracy w Burgopaku.',
+            hours: 'Otwarte: 06:00 – 23:00'
+        },
+        burdel: {
+            title: '👠 Klub "Pod Czerwonym Dachem"',
+            desc: 'Ekskluzywna rozrywka (18+, parodyjna wersja tekstowa).',
+            hours: 'Otwarte: 18:00 – 04:00 (w dzień zamknięte!)'
+        },
+        burgopak: {
+            title: '🏭 Burgopak (Praca)',
+            desc: 'Zatrudnij się i pakuj zestawy na czas! Główny sposób na zarobek.',
+            hours: 'Zmiana: Pon–Pt, 14:00 – 22:00'
+        },
+        pitca: {
+            title: '🍕 Pit-ca',
+            desc: 'Najlepsza pizza w całych Sulbinach! Syci na długo i poprawia humor.',
+            hours: 'Otwarte: 10:00 – 23:00'
+        }
+    };
+
+    const BURGER_ITEMS = [
+        { id: 'bun', label: '🍞 Bułka' },
+        { id: 'patty', label: '🥩 Kotlet' },
+        { id: 'cheese', label: '🧀 Ser' },
+        { id: 'sauce', label: '🥫 Sos' },
+        { id: 'box', label: '📦 Karton' }
+    ];
+
+    let state = {};
+    let workSession = null;
+    let workTimerInterval = null;
+    let audioCtx = null;
+
+    function createInitialState() {
+        return {
+            day: 1,
+            hour: 10,
+            minute: 0,
+            money: 150,
+            rent: 100,
+            rentPaid: false,
+            energy: 85,
+            hunger: 80,
+            fun: 75,
+            strength: 10,
+            employed: false,
+            workedToday: false,
+            muted: false,
+            gameOver: false,
+            currentView: 'room'
+        };
+    }
+
+    /* =========================================================
+       SYNTETYZOWANE DŹWIĘKI (WEB AUDIO API)
+       ========================================================= */
+    function playTone(freq, duration = 0.12, type = 'square', volume = 0.08) {
+        if (state.muted) return;
+        try {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.value = volume;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+
+    function playSuccessSound() {
+        playTone(523, 0.09, 'square', 0.07);
+        setTimeout(() => playTone(659, 0.09, 'square', 0.07), 85);
+        setTimeout(() => playTone(784, 0.18, 'square', 0.08), 170);
+    }
+
+    function playFailSound() {
+        playTone(220, 0.14, 'sawtooth', 0.08);
+        setTimeout(() => playTone(160, 0.22, 'sawtooth', 0.08), 120);
+    }
+
+    function toggleMute() {
+        state.muted = !state.muted;
+        document.getElementById('btn-mute').textContent = state.muted ? '🔇 Dźwięk: WYŁ' : '🔊 Dźwięk: WŁ';
+    }
+
+    /* =========================================================
+       POMOCNICZE: CZAS, STATYSTYKI, LOGI, TOAST
+       ========================================================= */
+    function clamp(v, min = 0, max = 100) {
+        return Math.max(min, Math.min(max, Math.round(v)));
+    }
+
+    function getDayIndex() {
+        return (state.day - 1) % 7; // 0=Pon ... 6=Nd
+    }
+
+    function getDayName() {
+        return DAYS_PL[getDayIndex()];
+    }
+
+    function formatTime() {
+        return String(state.hour).padStart(2, '0') + ':' + String(state.minute).padStart(2, '0');
+    }
+
+    function setLog(msg) {
+        document.getElementById('last-log').textContent = msg;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function modifyStats({ money = 0, energy = 0, hunger = 0, fun = 0, strength = 0 }) {
+        state.money = Math.max(0, Math.round(state.money + money));
+        state.energy = clamp(state.energy + energy);
+        state.hunger = clamp(state.hunger + hunger);
+        state.fun = clamp(state.fun + fun);
+        state.strength = clamp(state.strength + strength);
+    }
+
+    function advanceTime(minutesToAdd) {
+        if (state.gameOver) return;
+        const total = state.hour * 60 + state.minute + minutesToAdd;
+
+        // Pasywny spadek głodu i energii z upływem czasu
+        const hoursPassed = minutesToAdd / 60;
+        modifyStats({
+            hunger: -Math.round(hoursPassed * 3),
+            energy: -Math.round(hoursPassed * 2)
+        });
+
+        if (total >= 24 * 60) {
+            if (!state.rentPaid) {
+                state.hour = 0;
+                state.minute = 0;
+                updateHUD();
+                triggerGameOver('Wybiła północ (00:00), a Ty nie zapłaciłeś czynszu! Właściciel eksmitował Cię z Sulbin.');
+                return;
+            }
+            const daysAdvanced = Math.floor(total / (24 * 60));
+            const rem = total % (24 * 60);
+            state.day += daysAdvanced;
+            state.hour = Math.floor(rem / 60);
+            state.minute = rem % 60;
+            state.rent += 50 * daysAdvanced;
+            state.rentPaid = false;
+            state.workedToday = false;
+            showToast(`🌅 Nowy dzień! Dzień ${state.day} (${getDayName()}). Nowy czynsz: ${state.rent} zł.`);
+        } else {
+            state.hour = Math.floor(total / 60);
+            state.minute = total % 60;
+        }
+        updateHUD();
+    }
+
+    function triggerGameOver(reason) {
+        state.gameOver = true;
+        closePlaceModal();
+        playFailSound();
+        document.getElementById('gameover-reason').textContent = reason;
+        document.getElementById('gameover-stats').textContent =
+            `Przetrwałeś: ${state.day} dni | Zostało gotówki: ${state.money} zł | Siła: ${state.strength}%`;
+        document.getElementById('gameover-overlay').classList.add('open');
+    }
+
+    function updateHUD() {
+        document.getElementById('hud-day').textContent = `Dzień ${state.day} (${getDayName()})`;
+        document.getElementById('hud-time').textContent = formatTime();
+        document.getElementById('hud-job').textContent = state.employed ? 'Praca: Burgopak' : 'Praca: Bezrobotny';
+
+        document.getElementById('stat-money').textContent = `${state.money} zł`;
+        document.getElementById('stat-rent').textContent = `${state.rent} zł`;
+
+        const rentStatusText = state.rentPaid ? 'OPŁACONY NA DZIŚ ✔' : 'NIEOPŁACONY NA DZIŚ!';
+        const rentClass = state.rentPaid ? 'rent-status-paid' : 'rent-status-unpaid';
+
+        const r1 = document.getElementById('stat-rent-status');
+        r1.textContent = rentStatusText;
+        r1.className = rentClass;
+
+        const r2 = document.getElementById('room-rent-status');
+        if (r2) {
+            r2.textContent = state.rentPaid ? 'OPŁACONY ✔' : 'NIEOPŁACONY';
+            r2.className = rentClass;
+        }
+
+        document.getElementById('room-day-info').textContent = `Dzień ${state.day} (${getDayName()})`;
+        document.getElementById('room-rent-amount').textContent = `${state.rent} zł`;
+
+        const payBtn = document.getElementById('btn-pay-rent');
+        payBtn.disabled = state.rentPaid;
+        payBtn.textContent = state.rentPaid ? '✔ CZYNSZ OPŁACONY' : `💵 OPŁAĆ CZYNSZ (${state.rent} zł)`;
+
+        document.getElementById('svg-cal-day').textContent = state.day;
+        document.getElementById('svg-cal-rent').textContent = state.rentPaid ? 'OPŁAC.' : `${state.rent} zł`;
+
+        // Paski statystyk
+        const bars = [
+            ['energy', state.energy],
+            ['hunger', state.hunger],
+            ['fun', state.fun],
+            ['strength', state.strength]
+        ];
+        bars.forEach(([key, val]) => {
+            document.getElementById(`stat-${key}-txt`).textContent = `${val}%`;
+            document.getElementById(`stat-${key}-bar`).style.width = `${val}%`;
+        });
+    }
+
+    /* =========================================================
+       NAWIGACJA: POKÓJ <-> MAPA
+       ========================================================= */
+    function showRoom() {
+        state.currentView = 'room';
+        document.getElementById('view-room').classList.add('active');
+        document.getElementById('view-map').classList.remove('active');
+        document.getElementById('btn-toggle-view').textContent = '🗺️ Mapa Sulbin';
+        playTone(400, 0.06);
+        updateHUD();
+    }
+
+    function showMap() {
+        state.currentView = 'map';
+        document.getElementById('view-map').classList.add('active');
+        document.getElementById('view-room').classList.remove('active');
+        document.getElementById('btn-toggle-view').textContent = '🏠 Wróć do Pokoju';
+        playTone(480, 0.06);
+    }
+
+    function toggleMainView() {
+        if (state.currentView === 'room') showMap();
+        else showRoom();
+    }
+
+    /* =========================================================
+       OBSŁUGA OBRAZKA MAPY (FALLBACK + DRAG & DROP / INPUT)
+       ========================================================= */
+    function handleMapImageError() {
+        const img = document.getElementById('sulbiny-map-img');
+        const fb = document.getElementById('map-missing-fallback');
+        img.style.display = 'none';
+        fb.style.display = 'block';
+        document.querySelectorAll('.hotspot').forEach(h => h.style.display = 'none');
+    }
+
+    function applyUploadedMapFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        const img = document.getElementById('sulbiny-map-img');
+        const fb = document.getElementById('map-missing-fallback');
+        img.src = url;
+        img.style.display = 'block';
+        fb.style.display = 'none';
+        document.querySelectorAll('.hotspot').forEach(h => h.style.display = 'block');
+        showToast('✅ Załadowano obrazek mapy Sulbin!');
+    }
+
+    function handleMapUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) applyUploadedMapFile(file);
+    }
+
+    // Drag & Drop na kontener mapy
+    const mapContainer = document.getElementById('map-container');
+    mapContainer.addEventListener('dragover', (e) => { e.preventDefault(); });
+    mapContainer.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            applyUploadedMapFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    /* =========================================================
+       TOOLTIP NA MAPIE
+       ========================================================= */
+    const tooltip = document.getElementById('map-tooltip');
+    document.querySelectorAll('.hotspot').forEach((hs) => {
+        hs.addEventListener('mouseenter', () => {
+            const info = PLACE_INFO[hs.dataset.place];
+            if (!info) return;
+            document.getElementById('tt-title').textContent = info.title;
+            document.getElementById('tt-desc').textContent = info.desc;
+            document.getElementById('tt-hours').textContent = info.hours;
+            tooltip.style.display = 'block';
+            playTone(620, 0.03, 'triangle', 0.03);
+        });
+        hs.addEventListener('mousemove', (e) => {
+            const x = Math.min(window.innerWidth - 275, e.clientX + 16);
+            const y = Math.min(window.innerHeight - 110, e.clientY + 16);
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+        });
+        hs.addEventListener('mouseleave', () => {
+            tooltip.style.display = 'none';
+        });
+    });
+
+    /* =========================================================
+       AKCJE W POKOJU
+       ========================================================= */
+    function payRent() {
+        if (state.rentPaid) {
+            showToast('Czynsz na dziś jest już opłacony!');
+            return;
+        }
+        if (state.money < state.rent) {
+            playFailSound();
+            showToast(`Za mało gotówki! Potrzebujesz ${state.rent} zł, masz ${state.money} zł.`);
+            return;
+        }
+        state.money -= state.rent;
+        state.rentPaid = true;
+        playSuccessSound();
+        setLog(`Opłacono czynsz za Dzień ${state.day} (${state.rent} zł). Możesz spać spokojnie!`);
+        showToast('✔ Czynsz opłacony! Eksmisja oddalona.');
+        updateHUD();
+    }
+
+    function takeNap() {
+        modifyStats({ energy: 30, fun: 4 });
+        advanceTime(120);
+        playTone(300, 0.15, 'sine', 0.06);
+        setLog('Zrobiłeś 2-godzinną drzemkę (+30% Energii).');
+        showToast('😴 Drzemka +30% Energii');
+    }
+
+    function sleepUntilMorning() {
+        if (!state.rentPaid) {
+            playFailSound();
+            showToast('Najpierw opłać czynsz, bo w nocy Cię eksmitują!');
+            return;
+        }
+        state.day += 1;
+        state.hour = 9;
+        state.minute = 0;
+        state.rent += 50;
+        state.rentPaid = false;
+        state.workedToday = false;
+        modifyStats({ energy: 100, hunger: -12 });
+        playSuccessSound();
+        setLog(`Wyspałeś się do rana! Dzień ${state.day} (${getDayName()}). Nowy czynsz: ${state.rent} zł.`);
+        showToast(`🌅 Nowy dzień! Czynsz wzrósł do ${state.rent} zł.`);
+        updateHUD();
+    }
+
+    function playOnPC() {
+        if (state.energy < 10) {
+            playFailSound();
+            showToast('Jesteś zbyt zmęczony, żeby grać!');
+            return;
+        }
+        modifyStats({ fun: 20, energy: -8, hunger: -5 });
+        advanceTime(60);
+        playTone(540, 0.1, 'square', 0.05);
+        setLog('Zagrałeś godzinkę na starym kompie CRT (+20% Rozrywki).');
+        showToast('💻 +20% Rozrywki!');
+    }
+
+    /* =========================================================
+       OTWIERANIE LOKACJI I MODALI
+       ========================================================= */
+    function openPlace(placeKey) {
+        tooltip.style.display = 'none';
+        playTone(500, 0.06);
+
+        if (placeKey === 'dom') {
+            showRoom();
+            return;
+        }
+
+        const titleEl = document.getElementById('modal-title');
+        const bodyEl = document.getElementById('modal-body');
+        titleEl.textContent = PLACE_INFO[placeKey].title;
+
+        if (placeKey === 'burgopak') renderBurgopakModal(bodyEl);
+        else if (placeKey === 'pitca') renderPitcaModal(bodyEl);
+        else if (placeKey === 'biedronka') renderBiedronkaModal(bodyEl);
+        else if (placeKey === 'boisko') renderBoiskoModal(bodyEl);
+        else if (placeKey === 'gym') renderGymModal(bodyEl);
+        else if (placeKey === 'kasyno') renderKasynoModal(bodyEl);
+        else if (placeKey === 'burdel') renderBurdelModal(bodyEl);
+
+        document.getElementById('place-modal').classList.add('open');
+    }
+
+    function closePlaceModal() {
+        if (workTimerInterval) {
+            clearInterval(workTimerInterval);
+            workTimerInterval = null;
+        }
+        workSession = null;
+        document.getElementById('place-modal').classList.remove('open');
+    }
+
+    /* ---------------------------------------------------------
+       1. BURGOPAK (PRACA + MINIGIERKA PAKOWANIA)
+       --------------------------------------------------------- */
+    function renderBurgopakModal(container) {
+        const dayIdx = getDayIndex();
+        const isWeekday = dayIdx <= 4; // Pon–Pt
+        const isWorkHours = state.hour >= 14 && state.hour < 22;
+
+        if (!state.employed) {
+            container.innerHTML = `
+                <p>Witaj w fabryce <b>BURGOPAK</b>! Pakujemy tu zestawy dla całych Sulbin.</p>
+                <div class="room-info-card">
+                    • Godziny pracy: <b>Poniedziałek–Piątek, 14:00 – 22:00</b><br>
+                    • Premia do wypłaty za każde spakowane zamówienie + bonus za Twoją <b>Siłę (${state.strength}%)</b>!
+                </div>
+                <div style="margin-top:14px; text-align:center;">
+                    <button class="retro-btn retro-btn-gold" onclick="hireAtBurgopak()">📝 Zatrudnij się w Burgopaku!</button>
+                </div>
+            `;
+            return;
+        }
+
+        if (!isWeekday || !isWorkHours) {
+            container.innerHTML = `
+                <div class="room-info-card" style="border-color:#FF5555;">
+                    <b style="color:#FF5555;">⛔ ZAKŁAD ZAMKNIĘTY DLA ZMIANY!</b><br>
+                    Teraz jest: <b>${getDayName()}, ${formatTime()}</b>.<br>
+                    Zmiana odbywa się: <b>Poniedziałek–Piątek, 14:00 – 22:00</b>.
+                </div>
+                ${isWeekday && state.hour < 14 ? `
+                    <div style="margin-top:12px; text-align:center;">
+                        <button class="retro-btn" onclick="waitUntilShift()">⏰ Poczekaj do 14:00 na zmianę</button>
+                    </div>
+                ` : ''}
+            `;
+            return;
+        }
+
+        if (state.energy < 20) {
+            container.innerHTML = `
+                <div class="room-info-card">
+                    <b style="color:#FF5555;">Jesteś zbyt zmęczony na zmianę!</b> (Potrzeba min. 20% Energii).<br>
+                    Wróć do domu się zdrzemnąć albo kup energetyka w Biedronce.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <p>Jesteś gotowy na zmianę w <b>Burgopaku</b>! Klikaj składniki w podanej kolejności przez <b>20 sekund</b>, aby spakować jak najwięcej zamówień.</p>
+            <p>Twoja aktualna Siła (<b>${state.strength}%</b>) daje bonus <b>+${Math.floor(state.strength / 2)} zł</b> do podstawy za zmianę!</p>
+            <div style="text-align:center; margin-top:14px;">
+                <button class="retro-btn retro-btn-green" onclick="startBurgopakMinigame()">▶ Rozpocznij zmianę!</button>
+            </div>
+        `;
+    }
+
+    function hireAtBurgopak() {
+        state.employed = true;
+        playSuccessSound();
+        setLog('Zatrudniłeś się w Burgopaku! Zmiana: Pon–Pt, 14:00–22:00.');
+        showToast('🎉 Zatrudniony w Burgopaku!');
+        updateHUD();
+        renderBurgopakModal(document.getElementById('modal-body'));
+    }
+
+    function waitUntilShift() {
+        const minsLeft = (14 * 60) - (state.hour * 60 + state.minute);
+        if (minsLeft > 0) advanceTime(minsLeft);
+        renderBurgopakModal(document.getElementById('modal-body'));
+    }
+
+    function generateBurgerOrder() {
+        const core = ['bun', 'patty', 'cheese', 'sauce'];
+        // Losowa kolejność środkowych składników + zawsze Karton na końcu
+        for (let i = core.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [core[i], core[j]] = [core[j], core[i]];
+        }
+        core.push('box');
+        return core;
+    }
+
+    function startBurgopakMinigame() {
+        workSession = {
+            timeLeft: 20,
+            packed: 0,
+            order: generateBurgerOrder(),
+            step: 0
+        };
+        renderBurgopakGameUI();
+        workTimerInterval = setInterval(() => {
+            if (!workSession) return;
+            workSession.timeLeft--;
+            const tEl = document.getElementById('work-timer');
+            if (tEl) tEl.textContent = workSession.timeLeft;
+            if (workSession.timeLeft <= 0) finishBurgopakMinigame();
+        }, 1000);
+    }
+
+    function renderBurgopakGameUI() {
+        const body = document.getElementById('modal-body');
+        if (!workSession) return;
+        const chips = workSession.order.map((id, idx) => {
+            const item = BURGER_ITEMS.find(x => x.id === id);
+            return `<span class="order-chip ${idx < workSession.step ? 'done' : ''}">${item.label}</span>`;
+        }).join('');
+
+        const btns = BURGER_ITEMS.map(item =>
+            `<button class="retro-btn retro-btn-gold" onclick="clickBurgerItem('${item.id}')">${item.label}</button>`
+        ).join('');
+
+        body.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px;">
+                <span>⏱️ Czas: <b id="work-timer" style="color:var(--yellow);">${workSession.timeLeft}</b>s</span>
+                <span>📦 Spakowane: <b style="color:var(--green);">${workSession.packed}</b></span>
+            </div>
+            <div class="burgopak-order-box">
+                <div style="color:var(--cyan); font-weight:bold;">ZAMÓWIENIE — KLIKAJ PO KOLEI:</div>
+                <div class="order-sequence">${chips}</div>
+            </div>
+            <div class="ingredient-btn-row">${btns}</div>
+        `;
+    }
+
+    function clickBurgerItem(itemId) {
+        if (!workSession) return;
+        const expected = workSession.order[workSession.step];
+        if (itemId === expected) {
+            playTone(600 + workSession.step * 70, 0.06, 'square', 0.06);
+            workSession.step++;
+            if (workSession.step >= workSession.order.length) {
+                workSession.packed++;
+                workSession.order = generateBurgerOrder();
+                workSession.step = 0;
+                playSuccessSound();
+            }
+        } else {
+            playFailSound();
+            workSession.step = 0;
+            showToast('❌ Pomyłka! Składaj zamówienie od początku.');
+        }
+        renderBurgopakGameUI();
+    }
+
+    function finishBurgopakMinigame() {
+        clearInterval(workTimerInterval);
+        workTimerInterval = null;
+        const packed = workSession.packed;
+        const strengthBonus = Math.floor(state.strength / 2);
+        const basePay = 60 + strengthBonus;
+        const perPack = packed * 25;
+        const totalEarned = basePay + perPack;
+
+        workSession = null;
+        state.workedToday = true;
+        modifyStats({ money: totalEarned, energy: -24, hunger: -20, fun: -6 });
+        advanceTime(180); // 3 godziny zmiany
+
+        playSuccessSound();
+        setLog(`Zmiana w Burgopaku zakończona! Spakowano: ${packed}, wypłata: +${totalEarned} zł.`);
+
+        document.getElementById('modal-body').innerHTML = `
+            <div class="room-info-card" style="text-align:center;">
+                <h2 style="color:var(--green); margin-bottom:8px;">💰 KONIEC ZMIANY!</h2>
+                <div>Spakowane zamówienia: <b>${packed}</b></div>
+                <div>Podstawa + bonus Siły: <b>${basePay} zł</b></div>
+                <div>Premia za paczki: <b>${perPack} zł</b></div>
+                <div style="font-size:20px; color:var(--yellow); margin-top:8px;"><b>ŁĄCZNIE: +${totalEarned} zł</b></div>
+                <div style="font-size:12px; color:#BBBBFF; margin-top:6px;">(-24% Energii, -20% Najedzenia, -6% Rozrywki, +3h)</div>
+            </div>
+            <div style="text-align:center; margin-top:12px;">
+                <button class="retro-btn retro-btn-gold" onclick="closePlaceModal()">Wróć na mapę</button>
+            </div>
+        `;
+        updateHUD();
+    }
+
+    /* ---------------------------------------------------------
+       2. PIT-CA (PIZZERIA)
+       --------------------------------------------------------- */
+    function renderPitcaModal(container) {
+        if (state.hour < 10 || state.hour >= 23) {
+            container.innerHTML = `<div class="room-info-card">Pizzeria Pit-ca jest teraz zamknięta! (Otwarte: 10:00 – 23:00).</div>`;
+            return;
+        }
+        const menu = [
+            { name: 'Margherita', price: 25, hunger: 30, fun: 8, energy: 5, time: 30, desc: 'Klasyk z serem i sosem.' },
+            { name: 'Pepperoni', price: 38, hunger: 45, fun: 14, energy: 8, time: 40, desc: 'Ostra kiełbasa dla prawdziwego sigmy.' },
+            { name: 'Pit-ca Specjal', price: 55, hunger: 75, fun: 25, energy: 15, time: 45, desc: 'Wszystko co było w lodówce!' }
+        ];
+        container.innerHTML = `<p>Zapach gorącej Pit-cy unosi się nad całymi Sulbinami!</p><div class="item-grid">` +
+            menu.map((m, i) => `
+                <div class="item-card">
+                    <div>
+                        <div class="item-card-title">🍕 ${m.name}</div>
+                        <div style="font-size:12px; color:#CCCCCC;">${m.desc}</div>
+                        <div style="font-size:11px; color:var(--green); margin-top:4px;">+${m.hunger}% Jedzenia | +${m.fun}% Rozrywki</div>
+                    </div>
+                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="buyFood('${m.name}', ${m.price}, ${m.hunger}, ${m.energy}, ${m.fun}, ${m.time})">
+                        Kup (${m.price} zł)
+                    </button>
+                </div>
+            `).join('') + `</div>`;
+    }
+
+    /* ---------------------------------------------------------
+       3. BIEDRONKA
+       --------------------------------------------------------- */
+    function renderBiedronkaModal(container) {
+        if (state.hour < 6 || state.hour >= 23) {
+            container.innerHTML = `<div class="room-info-card">Biedronka jest zamknięta! (Otwarte: 06:00 – 23:00).</div>`;
+            return;
+        }
+        const goods = [
+            { name: 'Bułka z serem', price: 8, hunger: 16, energy: 2, fun: 2, time: 15, desc: 'Tanie i zapycha.' },
+            { name: 'Zupka chińska', price: 12, hunger: 25, energy: 4, fun: 4, time: 20, desc: 'Dieta studencka 2006.' },
+            { name: 'Energetyk Monster', price: 15, hunger: 5, energy: 42, fun: 6, time: 10, desc: 'Potężny zastrzyk energii!' },
+            { name: 'Pizza mrożona', price: 20, hunger: 38, energy: 4, fun: 6, time: 30, desc: 'Prawie jak Pit-ca.' }
+        ];
+        container.innerHTML = `<p>Codziennie niskie ceny w Sulbinach!</p><div class="item-grid">` +
+            goods.map(g => `
+                <div class="item-card">
+                    <div>
+                        <div class="item-card-title">🛒 ${g.name}</div>
+                        <div style="font-size:12px; color:#CCCCCC;">${g.desc}</div>
+                        <div style="font-size:11px; color:var(--green); margin-top:4px;">+${g.hunger}% Jedzenia | +${g.energy}% Energii</div>
+                    </div>
+                    <button class="retro-btn retro-btn-green retro-btn-small" onclick="buyFood('${g.name}', ${g.price}, ${g.hunger}, ${g.energy}, ${g.fun}, ${g.time})">
+                        Kup (${g.price} zł)
+                    </button>
+                </div>
+            `).join('') + `</div>`;
+    }
+
+    function buyFood(name, price, hunger, energy, fun, time) {
+        if (state.money < price) {
+            playFailSound();
+            showToast(`Za mało kasy na: ${name} (${price} zł)!`);
+            return;
+        }
+        modifyStats({ money: -price, hunger, energy, fun });
+        advanceTime(time);
+        playSuccessSound();
+        setLog(`Kupiono i zjedzono: ${name} (-${price} zł).`);
+        showToast(`✔ Zjedzono: ${name}!`);
+        updateHUD();
+    }
+
+    /* ---------------------------------------------------------
+       4. BOISKO (MINIGIERKA RZUT KARNY)
+       --------------------------------------------------------- */
+    function renderBoiskoModal(container) {
+        if (state.hour < 8 || state.hour >= 22) {
+            container.innerHTML = `<div class="room-info-card">Na boisku już ciemno! (Otwarte: 08:00 – 22:00).</div>`;
+            return;
+        }
+        container.innerHTML = `
+            <p>Ziomki grają mecz! Pokop gałę dla relaksu albo strzel karnego o <b>30 zł</b> zakładu!</p>
+            <div style="text-align:center; margin-bottom:10px;">
+                <button class="retro-btn" onclick="playCasualMatch()">⚽ Pokop gałę (+1h, +28% Rozrywki, -12% Energii)</button>
+            </div>
+            <div class="room-info-card" style="text-align:center;">
+                <div style="color:var(--yellow); font-weight:bold; margin-bottom:6px;">🎯 RZUT KARNY (Wygrana: +30 zł | Pudło: -10 zł)</div>
+                <div>Wybierz róg bramki:</div>
+                <div class="goal-grid">
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(0)">↖️ Lewy</button>
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(1)">⬆️ Środek</button>
+                    <button class="retro-btn retro-btn-gold" onclick="shootPenalty(2)">↗️ Prawy</button>
+                </div>
+                <div id="penalty-result" style="font-weight:bold; min-height:22px;"></div>
+            </div>
+        `;
+    }
+
+    function playCasualMatch() {
+        if (state.energy < 12) {
+            playFailSound();
+            showToast('Za mało energii na mecz!');
+            return;
+        }
+        modifyStats({ fun: 28, energy: -12, hunger: -10, strength: 3 });
+        advanceTime(60);
+        playSuccessSound();
+        setLog('Fajny mecz na boisku! (+28% Rozrywki, +3% Siły).');
+        showToast('⚽ +28% Rozrywki!');
+    }
+
+    function shootPenalty(choice) {
+        if (state.energy < 8) {
+            showToast('Brak sił na strzał!');
+            return;
+        }
+        const keeper = Math.floor(Math.random() * 3);
+        const resEl = document.getElementById('penalty-result');
+        advanceTime(20);
+        if (choice !== keeper) {
+            modifyStats({ money: 30, fun: 16, energy: -8 });
+            playSuccessSound();
+            resEl.style.color = '#00FF00';
+            resEl.textContent = '🥅 GOOOL! Bramkarz rzucił się w inną stronę! +30 zł!';
+            setLog('Trafiony rzut karny na boisku! +30 zł.');
+        } else {
+            modifyStats({ money: -10, fun: 4, energy: -8 });
+            playFailSound();
+            resEl.style.color = '#FF5555';
+            resEl.textContent = '❌ OBRONA! Bramkarz wyczuł Twój strzał! -10 zł.';
+            setLog('Pudło w karnym na boisku. -10 zł.');
+        }
+        updateHUD();
+    }
+
+    /* ---------------------------------------------------------
+       5. SIŁOWNIA / GYM
+       --------------------------------------------------------- */
+    function renderGymModal(container) {
+        if (state.hour < 6 || state.hour >= 23) {
+            container.innerHTML = `<div class="room-info-card">Siłownia zamknięta! (Otwarte: 06:00 – 23:00).</div>`;
+            return;
+        }
+        container.innerHTML = `
+            <p>Buduj formę! Wyższa <b>Siła</b> zwiększa Twoją podstawową wypłatę w <b>Burgopaku</b>.</p>
+            <div class="item-grid">
+                <div class="item-card">
+                    <div class="item-card-title">🏋️ Lekki trening</div>
+                    <div>+8% Siły | -16% Energii | -12% Jedzenia | +10% Rozrywki | +1h</div>
+                    <button class="retro-btn retro-btn-green retro-btn-small" onclick="doWorkout(15, 8, -16, -12, 10, 60)">Wejście (15 zł)</button>
+                </div>
+                <div class="item-card">
+                    <div class="item-card-title">🔥 Ciężka pompa</div>
+                    <div>+18% Siły | -30% Energii | -22% Jedzenia | +16% Rozrywki | +2h</div>
+                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="doWorkout(30, 18, -30, -22, 16, 120)">Wejście (30 zł)</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function doWorkout(cost, str, ene, hun, fun, mins) {
+        if (state.money < cost) {
+            playFailSound();
+            showToast(`Potrzebujesz ${cost} zł na wejściówkę!`);
+            return;
+        }
+        if (state.energy < Math.abs(ene)) {
+            playFailSound();
+            showToast('Jesteś za bardzo zmęczony na ten trening!');
+            return;
+        }
+        modifyStats({ money: -cost, strength: str, energy: ene, hunger: hun, fun });
+        advanceTime(mins);
+        playSuccessSound();
+        setLog(`Trening na siłowni ukończony! +${str}% Siły.`);
+        showToast(`💪 +${str}% Siły!`);
+        updateHUD();
+    }
+
+    /* ---------------------------------------------------------
+       6. KASYNO (JEDNORĘKI BANDYTA)
+       --------------------------------------------------------- */
+    function renderKasynoModal(container) {
+        container.innerHTML = `
+            <p>Jednoręki bandyta Sulbiny! <b>3x taki sam symbol = JACKPOT (5x–10x)</b>, <b>2x taki sam = 1.5x stawki</b>!</p>
+            <div class="slot-machine">
+                <div class="slot-reels">
+                    <div class="slot-reel" id="reel-0">🍒</div>
+                    <div class="slot-reel" id="reel-1">7️⃣</div>
+                    <div class="slot-reel" id="reel-2">💎</div>
+                </div>
+                <div id="slot-msg" style="color:var(--yellow); font-weight:bold; min-height:22px; margin-bottom:10px;">
+                    Wybierz stawkę i zakręć!
+                </div>
+                <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                    <button class="retro-btn retro-btn-gold" onclick="spinSlots(20)">Zakręć (20 zł)</button>
+                    <button class="retro-btn retro-btn-gold" onclick="spinSlots(50)">Zakręć (50 zł)</button>
+                    <button class="retro-btn retro-btn-red" onclick="spinSlots(100)">Zakręć (100 zł)</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function spinSlots(bet) {
+        if (state.money < bet) {
+            playFailSound();
+            showToast(`Za mało kasy na zakład ${bet} zł!`);
+            return;
+        }
+        modifyStats({ money: -bet, fun: 8 });
+        const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
+        const r = [0, 1, 2].map(() => symbols[Math.floor(Math.random() * symbols.length)]);
+        r.forEach((sym, i) => {
+            document.getElementById(`reel-${i}`).textContent = sym;
+        });
+
+        const msgEl = document.getElementById('slot-msg');
+        let win = 0;
+        if (r[0] === r[1] && r[1] === r[2]) {
+            win = r[0] === '7️⃣' ? bet * 10 : bet * 5;
+            msgEl.style.color = '#00FF00';
+            msgEl.textContent = `🎉 JACKPOT!!! Wygrałeś +${win} zł!`;
+            playSuccessSound();
+            setLog(`JACKPOT w kasynie! +${win} zł!`);
+        } else if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) {
+            win = Math.round(bet * 1.5);
+            msgEl.style.color = '#00FFFF';
+            msgEl.textContent = `✨ Para! Wygrywasz +${win} zł!`;
+            playTone(620, 0.14);
+            setLog(`Mała wygrana w kasynie: +${win} zł.`);
+        } else {
+            msgEl.style.color = '#FF5555';
+            msgEl.textContent = `💸 Pudło! Straciłeś ${bet} zł.`;
+            playFailSound();
+            setLog(`Przegrana w kasynie: -${bet} zł.`);
+        }
+
+        if (win > 0) modifyStats({ money: win, fun: 12 });
+        advanceTime(15);
+        updateHUD();
+    }
+
+    /* ---------------------------------------------------------
+       7. BURDEL (HUMORYSTYCZNY / PARODYJNY)
+       --------------------------------------------------------- */
+    function renderBurdelModal(container) {
+        const open = state.hour >= 18 || state.hour < 4;
+        if (!open) {
+            container.innerHTML = `<div class="room-info-card">Klub "Pod Czerwonym Dachem" otwiera się wieczorem! (18:00 – 04:00).</div>`;
+            return;
+        }
+        container.innerHTML = `
+            <p>Ekskluzywny lokal rozrywkowy w Sulbinach (wersja parodyjna / PG-13).</p>
+            <div class="item-grid">
+                <div class="item-card">
+                    <div class="item-card-title">🍹 Drinek i pogaduchy przy barze</div>
+                    <div>+35% Rozrywki | -10% Energii | +1h</div>
+                    <button class="retro-btn retro-btn-gold retro-btn-small" onclick="useClub(60, 35, -10, 60, 'Miły wieczór przy barze')">Zamów (60 zł)</button>
+                </div>
+                <div class="item-card">
+                    <div class="item-card-title">👑 Pakiet VIP "Król Sulbin"</div>
+                    <div>+75% Rozrywki | -20% Energii | +2h</div>
+                    <button class="retro-btn retro-btn-red retro-btn-small" onclick="useClub(140, 75, -20, 120, 'Pakiet VIP Król Sulbin')">Biorę! (140 zł)</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function useClub(cost, fun, energy, mins, label) {
+        if (state.money < cost) {
+            playFailSound();
+            showToast(`Za mało kasy! Potrzebujesz ${cost} zł.`);
+            return;
+        }
+        modifyStats({ money: -cost, fun, energy });
+        advanceTime(mins);
+        playSuccessSound();
+        setLog(`${label}: +${fun}% Rozrywki (-${cost} zł).`);
+        showToast(`👠 +${fun}% Rozrywki!`);
+        updateHUD();
+    }
+
+    /* =========================================================
+       START I RESTART
+       ========================================================= */
+    function restartGame() {
+        document.getElementById('gameover-overlay').classList.remove('open');
+        state = createInitialState();
+        updateHUD();
+        showRoom();
+        setLog('Nowa gra rozpoczęta! Powodzenia w Sulbinach!');
+    }
+
+    window.onload = function () {
+        state = createInitialState();
+        updateHUD();
+    };
+</script>
+</body>
+</html>
