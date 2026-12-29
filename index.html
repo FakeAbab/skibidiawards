@@ -767,6 +767,45 @@
             display: block;
         }
 
+        .media-stage-full-avatar {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #09092B;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            font-size: 36px;
+            color: #00FFFF;
+        }
+
+        .media-stage-full-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .media-stage-full-avatar.split-full {
+            flex-direction: row;
+        }
+
+        .media-stage-full-avatar.split-full .split-half {
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-stage-full-avatar.split-full .split-half:first-child {
+            border-right: 1px solid #6666AA;
+            box-sizing: border-box;
+        }
+
         .media-stage-placeholder {
             color: #6677AA;
             font-family: "Courier New", monospace;
@@ -1342,12 +1381,12 @@
                 layout: "media-bar",
                 description: "Wpada rzadko, ale jak już wbije, to zostawia ślad.",
                 nominees: [
-                    { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', media: '' },
-                    { id: 'c3_2', name: 'Axyd', userKey: 'axyd', media: '' },
-                    { id: 'c3_3', name: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
-                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: '' },
-                    { id: 'c3_5', name: 'Darkingsh', userKey: 'darkin', media: '' },
-                    { id: 'c3_6', name: 'Dzikus33k', userKey: 'dzikus33k', media: '' }
+                    { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', media: '', fullAvatarStage: true },
+                    { id: 'c3_2', name: 'Axyd', userKey: 'axyd', media: '', fullAvatarStage: true },
+                    { id: 'c3_3', name: 'CyberNat2000', userKey: 'cybernat2000', media: '', fullAvatarStage: true },
+                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: 'slimakajki/ruv.jpg', exactExtOnly: true },
+                    { id: 'c3_5', name: 'Darkingsh', userKey: 'darkin', media: '', fullAvatarStage: true },
+                    { id: 'c3_6', name: 'Dzikus33k', userKey: 'dzikus33k', media: '', fullAvatarStage: true }
                 ]
             },
             {
@@ -1370,12 +1409,12 @@
                 layout: "media-bar",
                 description: "Które wcielenie zasługuje na statuetkę?",
                 nominees: [
-                    { id: 'c5_1', name: 'Zamasu', userLabel: 'Rimuru', userKey: 'rimuru', media: '' },
-                    { id: 'c5_2', name: 'Gejo satoru', userLabel: 'Rimuru', userKey: 'rimuru', media: '' },
-                    { id: 'c5_3', name: 'Filip', userLabel: 'Rimuru', userKey: 'rimuru', media: '' },
-                    { id: 'c5_4', name: 'Lox', userLabel: 'Rimuru', userKey: 'rimuru', media: '' },
-                    { id: 'c5_5', name: 'Kakaloxo', userLabel: 'Rimuru', userKey: 'rimuru', media: '' },
-                    { id: 'c5_6', name: 'LubieOrtografie', userLabel: 'Slimakju', userKey: 'slimakju', media: '' }
+                    { id: 'c5_1', name: 'Zamasu', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/zamasu.png', exactExtOnly: true },
+                    { id: 'c5_2', name: 'Gejo satoru', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/gejosatoru.png', exactExtOnly: true },
+                    { id: 'c5_3', name: 'Filip', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/filip.png', exactExtOnly: true },
+                    { id: 'c5_4', name: 'Lox', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/lox.png', exactExtOnly: true },
+                    { id: 'c5_5', name: 'Kakaloxo', userLabel: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/kakaloxo.png', exactExtOnly: true },
+                    { id: 'c5_6', name: 'LubieOrtografie', userLabel: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/lubieortografie.jpg', exactExtOnly: true }
                 ]
             },
             {
@@ -1536,6 +1575,43 @@
                 ]
             }
         ];
+
+        // Wsparcie dla kandydata z przesłanymi obrazkami niezależnie od tego, czy kategoria 4 w Twojej numeracji to "Najlepsze alter ego" czy "Słowo roku"
+        const uploadedAlterEgoMedia = {
+            'c5_1': 'slimakajki/zamasu.png',
+            'c5_2': 'slimakajki/gejosatoru.png',
+            'c5_3': 'slimakajki/filip.png',
+            'c5_4': 'slimakajki/lox.png',
+            'c5_5': 'slimakajki/kakaloxo.png',
+            'c5_6': 'slimakajki/lubieortografie.jpg'
+        };
+
+        categories.forEach((cat) => {
+            if (cat.id === 4 && Array.isArray(cat.nominees)) {
+                const mapByIdx = [
+                    'slimakajki/zamasu.png',
+                    'slimakajki/gejosatoru.png',
+                    'slimakajki/filip.png',
+                    'slimakajki/lox.png',
+                    'slimakajki/kakaloxo.png',
+                    'slimakajki/lubieortografie.jpg'
+                ];
+                cat.nominees.forEach((nom, i) => {
+                    if (!nom.media && mapByIdx[i]) {
+                        nom.media = mapByIdx[i];
+                        nom.exactExtOnly = true;
+                    }
+                });
+            }
+            if (cat.id === 5 && Array.isArray(cat.nominees)) {
+                cat.nominees.forEach((nom) => {
+                    if (uploadedAlterEgoMedia[nom.id]) {
+                        nom.media = uploadedAlterEgoMedia[nom.id];
+                        nom.exactExtOnly = true;
+                    }
+                });
+            }
+        });
 
         let state = {
             view: 'home',
@@ -1915,6 +1991,40 @@
             }
         }
 
+        function renderFullStageAvatar(avatarSrc, label) {
+            const safeLabel = (label || 'Avatar').replace(/"/g, '&quot;');
+
+            if (Array.isArray(avatarSrc) && avatarSrc.length >= 2) {
+                const leftPath = toLowerFilePath(avatarSrc[0]);
+                const rightPath = toLowerFilePath(avatarSrc[1]);
+                const parts = safeLabel.split('+').map(s => s.trim());
+                const initLeft = (parts[0] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+                const initRight = (parts[1] || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+
+                return `
+                    <div class="media-stage-full-avatar split-full" title="${safeLabel}">
+                        <div class="split-half">
+                            <img src="${leftPath}" alt="${parts[0] || 'Lewy'}" onerror="handleAvatarError(this, '${initLeft}')">
+                        </div>
+                        <div class="split-half">
+                            <img src="${rightPath}" alt="${parts[1] || 'Prawy'}" onerror="handleAvatarError(this, '${initRight}')">
+                        </div>
+                    </div>
+                `;
+            }
+
+            const initials = (label || '?').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').substring(0, 2).toUpperCase() || '?';
+            if (!avatarSrc) {
+                return `<div class="media-stage-full-avatar" title="${safeLabel}"><span>${initials}</span></div>`;
+            }
+            const lowerAvatarSrc = toLowerFilePath(avatarSrc);
+            return `
+                <div class="media-stage-full-avatar" title="${safeLabel}">
+                    <img src="${lowerAvatarSrc}" alt="${safeLabel}" onerror="handleAvatarError(this, '${initials}')">
+                </div>
+            `;
+        }
+
         function handleAvatarError(imgEl, initials) {
             const currentSrc = toLowerFilePath(imgEl.getAttribute('src') || '');
             const attempt = parseInt(imgEl.getAttribute('data-av-attempt') || '0', 10);
@@ -2216,7 +2326,9 @@
                             const avatarHtml = renderAvatarWithFallback(avatarSrc, avatarLabel);
 
                             let topStageHtml = '';
-                            if (cat.id === 12) {
+                            if (nom.fullAvatarStage) {
+                                topStageHtml = renderFullStageAvatar(avatarSrc, avatarLabel);
+                            } else if (cat.id === 12) {
                                 topStageHtml = nom.media
                                     ? renderMediaElement(nom.media, nom.name, Boolean(nom.exactExtOnly))
                                     : `<div class="media-stage-quote">${nom.name}</div>`;
