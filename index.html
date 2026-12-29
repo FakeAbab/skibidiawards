@@ -1554,7 +1554,6 @@
             "kars00wnik",
             "SCpl",
             "CyDi",
-            "Maxrell",
             "Tata parkura",
             "Dziadek piopio"
         ];
@@ -1668,7 +1667,6 @@
                 nominees: [
                     { id: 'c4_1', name: 'Ajm siołi', media: '' },
                     { id: 'c4_2', name: 'Łot', media: '' },
-                    // Tutaj zmieniasz słowo w kategorii "Słowo roku" (działa wszędzie: w wyborze, podsumowaniu i kopii na GG):
                     { id: 'c4_3', name: 'Nigger', media: '' },
                     { id: 'c4_4', name: 'Pit-ca', media: '' },
                     { id: 'c4_5', name: 'Kortyzol', media: '' },
@@ -1721,7 +1719,7 @@
                 description: "Najzaszczytniejszy tytuł",
                 nominees: [
                     { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', media: '' },
-                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', media: '', fullAvatarStage: true },
                     { id: 'c8_3', name: 'Dzikus33k', userKey: 'dzikus33k', media: '' },
                     { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
                     { id: 'c8_5', name: 'xAbab', userKey: 'xabab', media: '' },
@@ -3173,6 +3171,7 @@
                             <a class="sidebar-link" onclick="openStasiajkiCountdown()">» ILE DO STASIAJEK?</a>
                             <a class="sidebar-link" onclick="openBiedronka3()">» CZY BIEDRONKA 3 JUŻ WYSZŁA</a>
                             <a class="sidebar-link" onclick="openSulbinyGame()">» ZAGRAJ - MY LIFE AT SULBINY <span class="blink" style="color: #00FF00; font-weight: bold;">[GRAJ]</span></a>
+                            <a class="sidebar-link" onclick="downloadAjczokTwerk()">» AJCZOKTWERK.mp4 - FREE DOWNLOAD</a>
                             <a class="sidebar-link" onclick="alertParentalControl()">[HIT] 100 ŻARTÓW OD TWOJEJ STAREJ!!!</a>
 
                             <hr style="border: 1px inset #808080; margin: 8px 0;">
@@ -3352,6 +3351,36 @@
                     render();
                 }
             }, 2600);
+        }
+
+        function downloadAjczokTwerk() {
+            const fileUrl = 'slimakajki/AJCZOKTWERK.mp4';
+            const fileName = 'AJCZOKTWERK.mp4';
+
+            fetch(fileUrl)
+                .then((res) => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.blob();
+                })
+                .then((blob) => {
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                })
+                .catch(() => {
+                    const link = document.createElement('a');
+                    link.href = fileUrl;
+                    link.download = fileName;
+                    link.target = '_blank';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
         }
 
         function showHome() {
