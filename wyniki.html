@@ -430,6 +430,46 @@
             text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
         }
 
+        /* Nakładka na wideo z podziękowaniami na środku */
+        .thanks-video-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(3, 5, 10, 0.88);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .thanks-video-modal.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .thanks-video-box {
+            position: relative;
+            width: min(960px, 92vw);
+            max-height: 82vh;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            background: #05070c;
+            box-shadow: 0 0 70px rgba(230, 190, 106, 0.25), 0 30px 90px rgba(0, 0, 0, 0.92);
+        }
+
+        .thanks-video-box video {
+            width: 100%;
+            height: 100%;
+            max-height: 82vh;
+            display: block;
+            object-fit: contain;
+            background: #000000;
+        }
+
         @media (max-width: 900px) {
             .stage-shell {
                 padding: 18px;
@@ -447,8 +487,16 @@
     <canvas id="particles-canvas"></canvas>
     <div class="gala-vignette"></div>
 
-    <!-- Muzyka napięcia grająca w tle przez cały czas -->
-    <audio id="tension-music" src="slimakajki/napiecie.mp3" loop autoplay preload="auto"></audio>
+    <!-- Podkład napięcia (w kategoriach 1-16 napiecie.mp3, w kategorii 17 napiecie2.mp4) -->
+    <audio id="tension-audio" src="slimakajki/napiecie.mp3" loop autoplay preload="auto"></audio>
+    <video id="tension-video" src="slimakajki/napiecie2.mp4" loop muted playsinline preload="auto" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;"></video>
+
+    <!-- Nakładka filmiku z podziękowaniami zwycięzcy -->
+    <div id="thanks-video-modal" class="thanks-video-modal" aria-hidden="true">
+        <div class="thanks-video-box" onclick="event.stopPropagation()">
+            <video id="thanks-video-player" playsinline preload="auto"></video>
+        </div>
+    </div>
 
     <div id="stage" class="stage-shell" onclick="handleStep()">
         <header class="category-header">
@@ -482,11 +530,14 @@
 
     <script>
         /* ============================================================================
-           SYSTEM AUDIO:
-           - napiecie.mp3: gra przez cały czas w pętli
+           SYSTEM AUDIO I PODZIĘKOWAŃ:
+           - kategorie 1..16: podkład napięcia z slimakajki/napiecie.mp3
+           - kategoria 17 (SERCE SKIBIDI): podkład napięcia z slimakajki/napiecie2.mp4
            - odpadniecie.wav: gra przy każdym odpadnięciu i płynnie ścisza się pod koniec
            - muzyka zwycięzcy: osobny plik dla kategorii (w 1. muzyka1.wav), startuje
              przy wyjściu zwycięzcy na środek i płynnie ścisza się na końcu
+           - podziękowania po wyjściu zwycięzcy na środek (spacja):
+             slimaqpodziekowania.mp4, axydpodziekowania.mp4, fuzziakpodziekowania.mp4
            ============================================================================ */
         const winnerMusicByCategory = {
             1: 'slimakajki/muzyka1.wav',
@@ -508,6 +559,13 @@
             17: 'slimakajki/muzyka17.wav'
         };
 
+        const thanksVideoByWinner = {
+            slimaq: 'slimakajki/slimaqpodziekowania.mp4',
+            slimakju: 'slimakajki/slimaqpodziekowania.mp4',
+            axyd: 'slimakajki/axydpodziekowania.mp4',
+            fuzziak: 'slimakajki/fuzziakpodziekowania.mp4'
+        };
+
         const TENSION_NORMAL_VOLUME = 0.42;
         const TENSION_DUCKED_VOLUME = 0.1;
         const WINNER_MAX_VOLUME = 0.9;
@@ -517,32 +575,76 @@
         let winnerAudio = null;
         let winnerFadeFrame = null;
         let tensionFadeFrame = null;
+        let isThanksVideoOpen = false;
+        let thanksFadeFrame = null;
 
-        function ensureTensionPlaying() {
-            const tensionEl = document.getElementById('tension-music');
-            if (!tensionEl) return;
-            if (tensionEl.paused) {
-                tensionEl.volume = TENSION_NORMAL_VOLUME;
-                const p = tensionEl.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(() => {});
+        function getActiveTensionMedia() {
+            const cat = categories[currentCatIndex];
+            if (cat && cat.id === 17) {
+                const vid = document.getElementById('tension-video');
+                if (vid) vid.muted = false;
+                return vid;
+            }
+            const aud = document.getElementById('tension-audio');
+            return aud;
+        }
+
+        function syncTensionMediaForCategory() {
+            const cat = categories[currentCatIndex];
+            const aud = document.getElementById('tension-audio');
+            const vid = document.getElementById('tension-video');
+
+            if (cat && cat.id === 17) {
+                if (aud) {
+                    aud.pause();
+                }
+                if (vid) {
+                    vid.muted = false;
+                    vid.volume = TENSION_NORMAL_VOLUME;
+                    if (vid.paused) {
+                        const p = vid.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    }
+                }
+            } else {
+                if (vid) {
+                    vid.pause();
+                    vid.muted = true;
+                }
+                if (aud) {
+                    aud.volume = TENSION_NORMAL_VOLUME;
+                    if (aud.paused) {
+                        const p = aud.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    }
                 }
             }
         }
 
+        function ensureTensionPlaying() {
+            syncTensionMediaForCategory();
+            const media = getActiveTensionMedia();
+            if (!media) return;
+            if (media.paused) {
+                media.volume = TENSION_NORMAL_VOLUME;
+                const p = media.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+        }
+
         function setTensionVolumeSmooth(targetVol, durationMs = 700) {
-            const tensionEl = document.getElementById('tension-music');
-            if (!tensionEl) return;
+            const media = getActiveTensionMedia();
+            if (!media) return;
             if (tensionFadeFrame) {
                 cancelAnimationFrame(tensionFadeFrame);
                 tensionFadeFrame = null;
             }
-            const startVol = tensionEl.volume;
+            const startVol = media.volume;
             const startTime = performance.now();
 
             function tick(now) {
                 const t = Math.min(1, (now - startTime) / durationMs);
-                tensionEl.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * t));
+                media.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * t));
                 if (t < 1) {
                     tensionFadeFrame = requestAnimationFrame(tick);
                 } else {
@@ -602,7 +704,6 @@
                     p.catch(() => {});
                 }
 
-                // Bezpieczne wyciszenie pod koniec okna animacji 1.5s, jeśli plik jest dłuższy
                 setTimeout(() => {
                     startFade();
                 }, Math.max(200, 1500 - ELIM_FADE_OUT_SECONDS * 1000));
@@ -622,7 +723,9 @@
             if (immediate || audioRef.paused) {
                 audioRef.pause();
                 audioRef.currentTime = 0;
-                setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 600);
+                if (!isThanksVideoOpen) {
+                    setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 600);
+                }
                 return;
             }
 
@@ -638,7 +741,9 @@
                 } else {
                     audioRef.pause();
                     audioRef.currentTime = 0;
-                    setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 600);
+                    if (!isThanksVideoOpen) {
+                        setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 600);
+                    }
                 }
             }
 
@@ -681,7 +786,9 @@
                         audio.pause();
                         audio.volume = 0;
                         winnerFadeFrame = null;
-                        setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 900);
+                        if (!isThanksVideoOpen) {
+                            setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 900);
+                        }
                     }
                 }
 
@@ -706,26 +813,92 @@
                 if (winnerAudio === audio) {
                     winnerAudio = null;
                 }
-                setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 800);
+                if (!isThanksVideoOpen) {
+                    setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 800);
+                }
             });
 
             const p = audio.play();
             if (p && typeof p.catch === 'function') {
                 p.catch(() => {
-                    setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 500);
+                    if (!isThanksVideoOpen) {
+                        setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 500);
+                    }
                 });
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const tensionEl = document.getElementById('tension-music');
-            if (tensionEl) {
-                tensionEl.volume = TENSION_NORMAL_VOLUME;
-                const p = tensionEl.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(() => {});
+        function resolveThanksVideoForWinner(winnerNom) {
+            if (!winnerNom) return null;
+            const keys = [winnerNom.userKey, winnerNom.name]
+                .filter(Boolean)
+                .map(v => String(v).trim().toLowerCase());
+
+            for (const key of keys) {
+                if (thanksVideoByWinner[key]) {
+                    return thanksVideoByWinner[key];
                 }
             }
+            return null;
+        }
+
+        function closeThanksVideo() {
+            const modalEl = document.getElementById('thanks-video-modal');
+            const playerEl = document.getElementById('thanks-video-player');
+            if (thanksFadeFrame) {
+                cancelAnimationFrame(thanksFadeFrame);
+                thanksFadeFrame = null;
+            }
+            isThanksVideoOpen = false;
+            if (playerEl) {
+                playerEl.pause();
+                playerEl.removeAttribute('src');
+                playerEl.load();
+            }
+            if (modalEl) {
+                modalEl.classList.remove('visible');
+                modalEl.setAttribute('aria-hidden', 'true');
+                setTimeout(() => {
+                    if (!isThanksVideoOpen) {
+                        modalEl.style.display = 'none';
+                    }
+                }, 350);
+            }
+            setTensionVolumeSmooth(TENSION_NORMAL_VOLUME, 700);
+        }
+
+        function openThanksVideo(videoSrc) {
+            const modalEl = document.getElementById('thanks-video-modal');
+            const playerEl = document.getElementById('thanks-video-player');
+            if (!modalEl || !playerEl || !videoSrc) return;
+
+            stopWinnerMusic(true);
+            setTensionVolumeSmooth(0, 450);
+
+            isThanksVideoOpen = true;
+            playerEl.src = videoSrc;
+            playerEl.volume = 0.95;
+            playerEl.currentTime = 0;
+
+            modalEl.style.display = 'flex';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    modalEl.classList.add('visible');
+                });
+            });
+
+            playerEl.onended = () => {
+                closeThanksVideo();
+            };
+
+            const p = playerEl.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {});
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            syncTensionMediaForCategory();
         });
 
         /* ============================================================================
@@ -862,7 +1035,7 @@
         };
 
         /* ============================================================================
-           KATEGORIE I WYNIKI GŁOSOWANIA (bez osobnych filmików/materiałów nadesłanych)
+           KATEGORIE I WYNIKI GŁOSOWANIA
            ============================================================================ */
         const categories = [
             {
@@ -1095,7 +1268,7 @@
                     { id: 'c17_3', name: 'Peli', votes: 0, userKey: 'peli', useAvatar: true },
                     { id: 'c17_4', name: 'Ajczok', votes: 1, userKey: 'ajczok', useAvatar: true },
                     { id: 'c17_5', name: 'xAbab', votes: 7, userKey: 'xabab', useAvatar: true },
-                    { id: 'c17_6', name: 'Slimaq', votes: 1, userKey: 'slimakju', useAvatar: true }
+                    { id: 'c17_6', name: 'Slimaq', votes: 1, userKey: 'slimaq', useAvatar: true }
                 ]
             }
         ];
@@ -1110,7 +1283,6 @@
             const winners = cat.nominees.filter(n => n.votes === maxVotes);
             const winnerNom = winners[0];
 
-            // Pozostałe osoby grupujemy według liczby głosów rosnąco (remisy w jednej turze)
             const others = cat.nominees.filter(n => n.id !== winnerNom.id);
             const byVotes = new Map();
 
@@ -1135,7 +1307,7 @@
         });
 
         let currentCatIndex = 0;
-        let roundIndex = 0; // ile rund z `eliminationRounds` już odpadło
+        let roundIndex = 0;
         let winnerRevealed = false;
         let isBusy = false;
         let pendingTimer = null;
@@ -1145,13 +1317,6 @@
                 clearTimeout(pendingTimer);
                 pendingTimer = null;
             }
-        }
-
-        function getMonogram(label) {
-            const cleaned = String(label || '').trim();
-            if (/^wszyscy$/i.test(cleaned)) return 'ALL';
-            const letters = cleaned.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').slice(0, 2).toUpperCase();
-            return letters || '★';
         }
 
         function resolveNomineeVisual(nom) {
@@ -1288,6 +1453,8 @@
                     </article>
                 `;
             }).join('');
+
+            syncTensionMediaForCategory();
         }
 
         function showWinnerShowcase() {
@@ -1363,9 +1530,30 @@
             }, 1450);
         }
 
+        function triggerThanksVideoIfAvailable() {
+            const cat = categories[currentCatIndex];
+            const plan = categoryPlans[cat.id];
+            const winnerNom = cat.nominees.find(n => n.id === plan.winnerId) || cat.nominees[0];
+            const videoSrc = resolveThanksVideoForWinner(winnerNom);
+            if (videoSrc) {
+                openThanksVideo(videoSrc);
+            }
+        }
+
         function handleStep() {
             ensureTensionPlaying();
-            if (isBusy || winnerRevealed) return;
+
+            if (isThanksVideoOpen) {
+                closeThanksVideo();
+                return;
+            }
+
+            if (winnerRevealed) {
+                triggerThanksVideoIfAvailable();
+                return;
+            }
+
+            if (isBusy) return;
 
             const cat = categories[currentCatIndex];
             const plan = categoryPlans[cat.id];
@@ -1409,7 +1597,9 @@
 
         function goToCategory(newIndex) {
             if (newIndex < 0 || newIndex >= categories.length) return;
-            ensureTensionPlaying();
+            if (isThanksVideoOpen) {
+                closeThanksVideo();
+            }
             stopWinnerMusic(false);
             clearPendingTimer();
             isBusy = false;
@@ -1417,6 +1607,7 @@
             winnerRevealed = false;
             currentCatIndex = newIndex;
             mountCategoryBoard();
+            ensureTensionPlaying();
         }
 
         document.addEventListener('keydown', (e) => {
