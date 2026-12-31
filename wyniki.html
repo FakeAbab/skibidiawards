@@ -448,7 +448,7 @@
     <audio id="tension-music" src="slimakajki/napiecie.mp3" loop autoplay preload="auto"></audio>
 
     <!-- Dźwięk odpadnięcia nominacji -->
-    <audio id="elim-sound" src="slimakajki/odpadnecie.wav" preload="auto"></audio>
+    <audio id="elim-sound" src="slimakajki/odpadniecie.wav" preload="auto"></audio>
 
     <div id="stage" class="stage-shell" onclick="handleStep()">
         <header class="category-header">
@@ -484,7 +484,7 @@
         /* ============================================================================
            SYSTEM AUDIO:
            - napiecie.mp3: gra przez cały czas w pętli (przyciszana podczas muzyki zwycięzcy)
-           - odpadnecie.wav: gra przy każdym odpadnięciu
+           - odpadniecie.wav: gra przy każdym odpadnięciu
            - muzyka zwycięzcy: osobny plik dla każdej kategorii (w 1. kategorii muzyka1.wav),
              startuje gdy zaczyna się animacja wyjścia zwycięzcy na środek i płynnie
              wycisza się na końcu
@@ -630,7 +630,6 @@
                 function stepFade(now) {
                     if (winnerAudio !== audio) return;
                     const progress = Math.min(1, (now - fadeStart) / fadeDuration);
-                    // Krzywa kwadratowa daje bardzo naturalne, łagodne wyciszenie
                     const eased = 1 - Math.pow(progress, 2);
                     audio.volume = Math.max(0, startVol * eased);
 
@@ -1275,7 +1274,6 @@
             const res = categoryResults[cat.id];
             const winnerId = res.winnerId;
 
-            // Startuje muzyka zwycięzcy od początku animacji wyjścia na środek
             startCategoryWinnerMusic(cat.id);
 
             const gridEl = document.getElementById('nominees-grid');
