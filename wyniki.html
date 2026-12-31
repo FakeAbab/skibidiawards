@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKIBIDI AWARDS — WYNIKI NA ŻYWO</title>
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --bg-elevated: #111520;
+            --card-bg: #141926;
+            --gold: #e6be6a;
+            --gold-bright: #f7dc94;
+            --gold-dim: rgba(230, 190, 106, 0.28);
+            --text-main: #f3f5f8;
+            --text-muted: #9aa3b2;
+            --eliminated-bg: #0c0f17;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Minimalistyczne tło gali */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 50% 12%, rgba(230, 190, 106, 0.13) 0%, rgba(230, 190, 106, 0.03) 34%, transparent 62%),
+                radial-gradient(circle at 18% 85%, rgba(92, 118, 178, 0.09) 0%, transparent 48%),
+                radial-gradient(circle at 82% 80%, rgba(230, 190, 106, 0.07) 0%, transparent 50%),
+                linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 88%);
+        }
+
+        .stage-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 32px 18px;
+            max-width: 1440px;
+            margin: 0 auto;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .stage-shell.no-click-advance {
+            cursor: default;
+        }
+
+        /* Nagłówek kategorii */
+        .category-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .gala-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .gala-eyebrow::before,
+        .gala-eyebrow::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+
+        .gala-eyebrow::after {
+            background: linear-gradient(270deg, transparent, var(--gold));
+        }
+
+        .category-title {
+            margin: 0;
+            font-size: clamp(28px, 4.2vw, 50px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.08;
+            color: #ffffff;
+            text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+        }
+
+        .category-subtitle {
+            margin: 8px auto 0;
+            max-width: 720px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Główny obszar kart */
+        .arena {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .nominees-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1140px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .nominees-grid.two-items {
+            grid-template-columns: repeat(2, minmax(240px, 360px));
+            justify-content: center;
+        }
+
+        .nominees-grid.fade-out {
+            opacity: 0;
+            transform: scale(0.97);
+            pointer-events: none;
+        }
+
+        /* Pojedyncza karta nominacji */
+        .nominee-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            transition:
+                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.42s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nominee-card.contender {
+            border-color: rgba(230, 190, 106, 0.22);
+        }
+
+        .nominee-card.eliminated {
+            opacity: 0.14;
+            transform: scale(0.94);
+            filter: grayscale(100%) blur(0.6px);
+            background: var(--eliminated-bg);
+            border-color: rgba(255, 255, 255, 0.03);
+            box-shadow: none;
+        }
+
+        .nominee-card.eliminated::after {
+            content: "ODPADA";
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: rgba(15, 18, 26, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #9aa3b2;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        /* Kontenery mediów o przemyślanych proporcjach (bez czarnych pasów) */
+        .media-box {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #0d1017;
+        }
+
+        /* Kategorie z plakatami / grami / filmami -> pionowy kadr */
+        .ratio-poster .media-box {
+            aspect-ratio: 3 / 4;
+            max-height: 290px;
+        }
+
+        /* Kategorie osobowe / awatary / hasła -> kwadratowy kadr 1:1 */
+        .ratio-square .media-box {
+            aspect-ratio: 1 / 1;
+            max-height: 250px;
+        }
+
+        .media-box img,
+        .media-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .media-box.avatar-img img {
+            object-position: center;
+        }
+
+        .split-media {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .split-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .split-media img:first-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .placeholder-tile {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            background: linear-gradient(145deg, #171d2c 0%, #10141f 100%);
+        }
+
+        .placeholder-monogram {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .placeholder-caption {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .card-footer-info {
+            padding: 12px 14px;
+            background: linear-gradient(180deg, rgba(20, 25, 38, 0.96) 0%, rgba(13, 17, 26, 0.99) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .votes-pill {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(230, 190, 106, 0.1);
+            border: 1px solid rgba(230, 190, 106, 0.25);
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Widok zwycięzcy po przejściu */
+        .winner-showcase {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(18px) scale(0.96);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .winner-showcase.visible {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .winner-frame-outer {
+            position: relative;
+            padding: 10px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, #8d6b28 100%);
+            box-shadow:
+                0 0 60px rgba(230, 190, 106, 0.22),
+                0 28px 70px rgba(0, 0, 0, 0.78);
+        }
+
+        /* Złote wstążki na rogach ramki */
+        .ribbon {
+            position: absolute;
+            z-index: 6;
+            pointer-events: none;
+            background: linear-gradient(90deg, #b88b35 0%, var(--gold-bright) 50%, #a97d2b 100%);
+            color: #181205;
+            font-weight: 900;
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .ribbon-top {
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .ribbon-left,
+        .ribbon-right {
+            top: 24px;
+            padding: 5px 14px;
+            font-size: 10px;
+            letter-spacing: 1.6px;
+        }
+
+        .ribbon-left {
+            left: -8px;
+            border-radius: 4px 12px 12px 4px;
+            transform: rotate(-6deg);
+        }
+
+        .ribbon-right {
+            right: -8px;
+            border-radius: 12px 4px 4px 12px;
+            transform: rotate(6deg);
+        }
+
+        .winner-frame-inner {
+            position: relative;
+            width: 340px;
+            max-width: 82vw;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0d1018;
+        }
+
+        .winner-frame-inner.poster-winner {
+            aspect-ratio: 3 / 4;
+            max-height: 56vh;
+            width: auto;
+            min-width: 280px;
+        }
+
+        .winner-frame-inner.square-winner {
+            aspect-ratio: 1 / 1;
+            max-height: 54vh;
+        }
+
+        .winner-media-wrap {
+            width: 100%;
+            height: 100%;
+        }
+
+        .winner-media-wrap img,
+        .winner-media-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .winner-media-wrap.avatar-img img {
+            object-position: center;
+        }
+
+        /* Przyciemniony dół ramki z nazwą zwycięzcy */
+        .winner-scrim-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 20px 18px;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 8, 13, 0) 0%,
+                rgba(6, 8, 13, 0.72) 38%,
+                rgba(5, 7, 11, 0.95) 100%
+            );
+            text-align: center;
+        }
+
+        .winner-badge-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .winner-name-display {
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+        }
+
+        .winner-votes-caption {
+            margin-top: 5px;
+            font-size: 12px;
+            color: var(--gold-bright);
+            opacity: 0.9;
+        }
+
+        /* Dolny pasek sterowania dla prowadzącego stream */
+        .stream-bar {
+            margin-top: 18px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(17, 21, 32, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .stream-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .key-chip {
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stream-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn,
+        .ctrl-select {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ctrl-btn:hover,
+        .ctrl-select:hover {
+            background: rgba(230, 190, 106, 0.16);
+            border-color: var(--gold);
+        }
+
+        .ctrl-select option {
+            background: #111520;
+            color: #f3f5f8;
+        }
+
+        @media (max-width: 900px) {
+            .stage-shell {
+                padding: 16px;
+            }
+
+            .nominees-grid {
+                grid-template-columns: repeat(2, minmax(150px, 1fr));
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="stage" class="stage-shell" onclick="handleStageClick(event)">
+        <header class="category-header">
+            <div class="gala-eyebrow">
+                <span>SKIBIDI AWARDS</span>
+                <span id="cat-counter">1 / 17</span>
+            </div>
+            <h1 id="cat-title" class="category-title">Ładowanie...</h1>
+            <p id="cat-subtitle" class="category-subtitle"></p>
+        </header>
+
+        <main class="arena">
+            <div id="nominees-grid" class="nominees-grid"></div>
+
+            <section id="winner-showcase" class="winner-showcase" aria-live="polite">
+                <div class="winner-frame-outer">
+                    <div class="ribbon ribbon-top">ZWYCIĘZCA</div>
+                    <div class="ribbon ribbon-left">★</div>
+                    <div class="ribbon ribbon-right">★</div>
+
+                    <div id="winner-frame-inner" class="winner-frame-inner square-winner">
+                        <div id="winner-media-wrap" class="winner-media-wrap"></div>
+                        <div class="winner-scrim-bottom">
+                            <div class="winner-badge-label">LAUREAT KATEGORII</div>
+                            <div id="winner-name-display" class="winner-name-display"></div>
+                            <div id="winner-votes-caption" class="winner-votes-caption"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="stream-bar" onclick="event.stopPropagation()">
+            <div class="stream-hint">
+                <span id="step-status">Kliknij dowolnie, aby wyeliminować opcję z najmniejszą liczbą głosów</span>
+                <span class="key-chip">Klik / Spacja / →</span>
+            </div>
+
+            <div class="stream-controls">
+                <select id="category-select" class="ctrl-select" onchange="jumpToCategory(this.value)"></select>
+                <button type="button" class="ctrl-btn" onclick="prevCategory()">◀ Poprzednia</button>
+                <button type="button" class="ctrl-btn" onclick="resetCurrentCategory()">↺ Reset karty</button>
+                <button type="button" class="ctrl-btn" onclick="nextCategory()">Następna ▶</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* ============================================================================
+           LISTA OSÓB DO HONORABLE MENTION
+           ============================================================================ */
+        const honorableMentionPeople = [
+            "Solnik", "Adi", "The_Szczuren", "Slimakju", "PioterParkur", "GIGNAC",
+            "tytusek", "SzalanSzop", "_xis_", "Peli", "Japkensik", "Ajczok",
+            "Radzimir", "Krikat", "Kakashi", "mrozx", "fuzziak", "malgi913",
+            "Rimuru Tokisaki", "CyberNat2000", "nvnxa", "Kosak", "Axyd", "NibyFritz",
+            "Darkingsh", "urzytkownik0", "Tupiko", "zeek", "szeregowy_jebadełko",
+            "czorny", "GioGio", "Unikaki", "sajdek$3", "dzikus33k", "1maatiq",
+            "KiraNe", "Dżoni", "młody imbir", "Kar_czoch", "nieintereresie", "ruv",
+            "Mleczykox", "vain", "Essasito", "Never_mind", "tomczer.", "karmel",
+            "cisza", "Piopio", "Balas", "Gowbi", "Kulin06", "xAbab", "kars00wnik",
+            "SCpl", "CyDi", "Tata parkura", "Dziadek piopio"
+        ];
+
+        function sanitizeFileBaseName(rawName) {
+            return String(rawName || '').toLowerCase().replace(/\./g, '');
+        }
+
+        function getNickAvatarPath(nick) {
+            return `slimakajki/${sanitizeFileBaseName(nick)}.png`;
+        }
+
+        function getMonogram(label) {
+            const cleaned = String(label || '').trim();
+            if (/^wszyscy$/i.test(cleaned)) return 'ALL';
+            const letters = cleaned.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').slice(0, 2).toUpperCase();
+            return letters || '★';
+        }
+
+        /* ============================================================================
+           SŁOWNIK AWATARÓW
+           ============================================================================ */
+        const userAvatars = {
+            'rimuru': 'slimakajki/rimuru tokisaki.png',
+            'slimakju': 'slimakajki/slimakju.png',
+            'slimakju_2': 'slimakajki/slimakju_2.png',
+            'cybernat2000': 'slimakajki/cybernat2000.png',
+            'xabab': 'slimakajki/xabab.png',
+            'cydi': 'slimakajki/cydi.png',
+            'pioterparkur': 'slimakajki/pioterparkur.jpg',
+            'ajczok': 'slimakajki/ajczok.png',
+            'ajczok_2': 'slimakajki/ajczok_2.png',
+            'solnik_nieintereresie': ['slimakajki/solnik.png', 'slimakajki/nieintereresie.png'],
+            'nieintereresie': 'slimakajki/nieintereresie.png',
+            'peli': 'slimakajki/peli.png',
+            'the_szczuren': 'slimakajki/the_szczuren.png',
+            'axyd': 'slimakajki/axyd.png',
+            'ruv': 'slimakajki/ruvzgloszenie.png',
+            'darkin': 'slimakajki/darkin.png',
+            'dzikus33k': 'slimakajki/dzikus33k.png',
+            'maxrell': 'slimakajki/maxrell.png',
+            'kulik': 'slimakajki/kulik.png',
+            'scpl': 'slimakajki/scpl.png',
+            'solnik': 'slimakajki/solnik.png',
+            'tata_parkura': 'slimakajki/tata parkura.png',
+            'dziadek_piopio': 'slimakajki/dziadek piopio.png',
+            'nataniel': 'slimakajki/nataniel.png',
+            'wszyscy': '',
+            'unikaki': 'slimakajki/unikaki.png',
+            'piopio': 'slimakajki/piopio.png',
+            'nibyfritz': 'slimakajki/nibyfritz.png',
+            'cisza': 'slimakajki/cisza.png',
+            'balas': 'slimakajki/balas.png'
+        };
+
+        /* ============================================================================
+           KATEGORIE ZE SKIBIDI AWARDS (z dopasowanymi proporcjami: 'poster' lub 'square')
+           ============================================================================ */
+        const categories = [
+            {
+                id: 1,
+                name: "Ekipowa gra roku",
+                aspect: "poster",
+                description: "Najbardziej pamiętna ekipowa gra roku",
+                nominees: [
+                    { id: 'c1_1', name: 'Rocket League', media: 'slimakajki/rocket league.jpg' },
+                    { id: 'c1_2', name: 'Counter-Strike 2', media: 'slimakajki/cs2.jpg' },
+                    { id: 'c1_3', name: 'Fortnite', media: 'slimakajki/fortnite.jpg' },
+                    { id: 'c1_4', name: 'Marvel Rivals', media: 'slimakajki/marvel rivals.jpg' },
+                    { id: 'c1_5', name: 'Meccha Chameleon', media: 'slimakajki/meccha chameleon.webp' },
+                    { id: 'c1_6', name: 'SOS OPS!', media: 'slimakajki/sos ops.jpg' }
+                ]
+            },
+            {
+                id: 2,
+                name: "Cinema roku",
+                aspect: "poster",
+                description: "ABSOLUTE AJCZOKINEMA",
+                nominees: [
+                    { id: 'c2_1', name: 'Spermagedon', media: 'slimakajki/spermagedon.jpg' },
+                    { id: 'c2_2', name: 'Balls Up', media: 'slimakajki/balls up.jpg' },
+                    { id: 'c2_3', name: 'Jaja w Tropikach', media: 'slimakajki/jaja w tropikach.jpg' },
+                    { id: 'c2_4', name: 'Setki bobrów', media: 'slimakajki/setki bobrów.jpg' },
+                    { id: 'c2_5', name: 'Buddy', media: 'slimakajki/buddy.jpg' },
+                    { id: 'c2_6', name: 'Ajczok Movie (SpongeBob)', media: 'slimakajki/spongebob.png', exactExtOnly: true }
+                ]
+            },
+            {
+                id: 3,
+                name: "Okazcjonalny gość",
+                aspect: "square",
+                description: "Wpada rzadko, ale jak już wbije, to zostawia ślad",
+                nominees: [
+                    { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', useAvatar: true },
+                    { id: 'c3_2', name: 'Axyd', userKey: 'axyd', useAvatar: true },
+                    { id: 'c3_3', name: 'CyberNat2000', userKey: 'cybernat2000', useAvatar: true },
+                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: 'slimakajki/ruvzgloszenie.png', exactExtOnly: true },
+                    { id: 'c3_5', name: 'Darkingsh', userKey: 'darkin', useAvatar: true },
+                    { id: 'c3_6', name: 'Dzikus33k', userKey: 'dzikus33k', useAvatar: true }
+                ]
+            },
+            {
+                id: 4,
+                name: "Słowo roku",
+                aspect: "square",
+                description: "Sformułowania, które przeszły do historii",
+                nominees: [
+                    { id: 'c4_1', name: 'Ajm siołi' },
+                    { id: 'c4_2', name: 'Łot' },
+                    { id: 'c4_3', name: 'Nigger' },
+                    { id: 'c4_4', name: 'Pit-ca' },
+                    { id: 'c4_5', name: 'Kortyzol' },
+                    { id: 'c4_6', name: 'Ajczok.' }
+                ]
+            },
+            {
+                id: 5,
+                name: "Najlepsze alter ego",
+                aspect: "square",
+                description: "Przynajmniej tutaj Rimuru ma równe szanse",
+                nominees: [
+                    { id: 'c5_1', name: 'Zamasu', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/zamasu.png', exactExtOnly: true },
+                    { id: 'c5_2', name: 'Gejo satoru', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/gejosatoru.png', exactExtOnly: true },
+                    { id: 'c5_3', name: 'Filip', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/filip.png', exactExtOnly: true },
+                    { id: 'c5_4', name: 'Lox', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/lox.png', exactExtOnly: true },
+                    { id: 'c5_5', name: 'Kakaloxo', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/kakaloxo.png', exactExtOnly: true },
+                    { id: 'c5_6', name: 'LubieOrtografie', sub: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/lubieortografie.png', exactExtOnly: true }
+                ]
+            },
+            {
+                id: 6,
+                name: "GOTY",
+                aspect: "poster",
+                description: "Gra roku",
+                nominees: [
+                    { id: 'c6_1', name: 'Mewgenics', media: 'slimakajki/mewgenics.jpg', exactExtOnly: true },
+                    { id: 'c6_2', name: 'Resident Evil Requiem', media: 'slimakajki/resudent evil.jpg', exactExtOnly: true },
+                    { id: 'c6_3', name: 'Deltarune ch5', media: 'slimakajki/deltarune.jpg', exactExtOnly: true },
+                    { id: 'c6_4', name: 'GTA VI', media: 'slimakajki/gta vi.jpg', exactExtOnly: true },
+                    { id: 'c6_5', name: 'Mina The Hollower', media: 'slimakajki/mina.jpg', exactExtOnly: true },
+                    { id: 'c6_6', name: 'Meccha Chameleon', media: 'slimakajki/mechca chameleon.jpg', extraFallbacks: ['slimakajki/meccha chameleon.jpg'] }
+                ]
+            },
+            {
+                id: 7,
+                name: "Skibidi gra roku",
+                aspect: "square",
+                description: "Najlepsza skibidi produkcja",
+                nominees: [
+                    { id: 'c7_1', name: '180°', sub: 'CyberNat2000', userKey: 'cybernat2000', media: 'slimakajki/180stopni.mp4', exactExtOnly: true },
+                    { id: 'c7_2', name: "Five Nights at Piopio's", sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/Five_Nights_at_Piopios.mp4', exactExtOnly: true }
+                ]
+            },
+            {
+                id: 8,
+                name: "Cwel roku",
+                aspect: "square",
+                description: "Najzaszczytniejszy tytuł",
+                nominees: [
+                    { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', useAvatar: true },
+                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', useAvatar: true },
+                    { id: 'c8_3', name: 'Dzikus33k', userKey: 'dzikus33k', useAvatar: true },
+                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
+                    { id: 'c8_5', name: 'xAbab', userKey: 'xabab', useAvatar: true },
+                    { id: 'c8_6', name: 'Peli', userKey: 'peli', useAvatar: true }
+                ]
+            },
+            {
+                id: 9,
+                name: "Najgorsze zagranie IRL",
+                aspect: "square",
+                description: "Czasem lepiej zagrać chujowo w gierce niż w prawdziwym życiu",
+                nominees: [
+                    { id: 'c9_1', name: 'Zmiana płci xd', sub: 'CyDi', userKey: 'cydi', useAvatar: true },
+                    { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', sub: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
+                    { id: 'c9_3', name: 'Donos na biskita', sub: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c9_4', name: 'Niezdanie matury', sub: 'Rimuru Tokisaki', userKey: 'rimuru', media: 'slimakajki/niezdaniematury.jpg', exactExtOnly: true },
+                    { id: 'c9_5', name: 'Wyprawa do lasu po ratowanie streaka na tt', sub: 'Solnik + Nieintereresie', userKey: 'solnik_nieintereresie', useAvatar: true },
+                    { id: 'c9_6', name: 'Wypierdalanie się na kolegów gdy zobaczy gotke', sub: 'Peli', userKey: 'peli', useAvatar: true }
+                ]
+            },
+            {
+                id: 10,
+                name: "Generacyjna wiadomość",
+                aspect: "square",
+                description: "Wiadomości, które przeszły do historii serwera",
+                nominees: [
+                    { id: 'c10_1', name: 'Szczuren & Sobiechy', sub: 'The_Szczuren', userKey: 'the_szczuren', media: 'slimakajki/gener1.png' },
+                    { id: 'c10_2', name: 'Kebab + Warka Strong + Ninjago', sub: 'Ruv', userKey: 'ruv', media: 'slimakajki/gener2.png' },
+                    { id: 'c10_3', name: 'nieintereresie 1000 dni offline', sub: 'Balas', userKey: 'balas', media: 'slimakajki/gener3.png' },
+                    { id: 'c10_4', name: 'Narazie kupuje kwiaty jej', sub: 'Nataniel', userKey: 'nataniel', media: 'slimakajki/gener4.png' },
+                    { id: 'c10_5', name: 'Parkur.', sub: 'Peli', userKey: 'peli', media: 'slimakajki/gener5.png' },
+                    { id: 'c10_6', name: 'Kto sponsoruje grila', sub: 'Balas', userKey: 'balas', media: 'slimakajki/gener6.png' }
+                ]
+            },
+            {
+                id: 11,
+                name: "Legenda",
+                aspect: "square",
+                description: "Słyszał o nich praktycznie każdy",
+                nominees: [
+                    { id: 'c11_1', name: 'Maxrell', userKey: 'maxrell', useAvatar: true },
+                    { id: 'c11_2', name: 'SCpl', userKey: 'scpl', useAvatar: true },
+                    { id: 'c11_3', name: 'Solnik', userKey: 'solnik', useAvatar: true },
+                    { id: 'c11_4', name: 'Tata parkura', userKey: 'tata_parkura', useAvatar: true },
+                    { id: 'c11_5', name: 'Dziadek piopio', userKey: 'dziadek_piopio', useAvatar: true },
+                    { id: 'c11_6', name: 'Nataniel', userKey: 'nataniel', useAvatar: true }
+                ]
+            },
+            {
+                id: 12,
+                name: "Mem roku",
+                aspect: "square",
+                description: "Największy mem roku",
+                nominees: [
+                    { id: 'c12_1', name: 'Gril u parkura', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.mp4', exactExtOnly: true },
+                    { id: 'c12_2', name: 'Sobiechy:', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/sobiechy.gif', exactExtOnly: true },
+                    { id: 'c12_3', name: 'parkury/ajczoki/rimurki/balasy/piopiosy/sobiechy', sub: 'Wszyscy', userKey: 'wszyscy', media: 'slimakajki/mem1.png' },
+                    { id: 'c12_4', name: 'Nowy rok nowy ja / Ajczok', sub: 'Peli', userKey: 'peli', media: 'slimakajki/mem2.png' },
+                    { id: 'c12_5', name: 'Top 4 wszystkiego', sub: 'Peli', userKey: 'peli', useAvatar: true },
+                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', sub: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/ukrzyzowanieajczoka.mp4', exactExtOnly: true }
+                ]
+            },
+            {
+                id: 13,
+                name: "Gamer roku",
+                aspect: "square",
+                description: "Najlepszy gracz roku",
+                nominees: [
+                    { id: 'c13_1', name: 'Unikaki', userKey: 'unikaki', media: 'slimakajki/unikaki2.mp4', exactExtOnly: true },
+                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
+                    { id: 'c13_3', name: 'Nataniel', userKey: 'nataniel', useAvatar: true },
+                    { id: 'c13_4', name: 'Piopio', userKey: 'piopio', useAvatar: true },
+                    { id: 'c13_5', name: 'NibyFritz', userKey: 'nibyfritz', useAvatar: true },
+                    { id: 'c13_6', name: 'Cisza', userKey: 'cisza', useAvatar: true }
+                ]
+            },
+            {
+                id: 14,
+                name: "Projekt roku",
+                aspect: "square",
+                description: "Inicjatywa, która najbardziej się wyróżniła",
+                nominees: [
+                    { id: 'c14_1', name: 'Biskit7pl', sub: 'Slimakju', userKey: 'slimakju', useAvatar: true },
+                    { id: 'c14_2', name: 'Hetman + Impresja', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/hetmanimpresja.png', exactExtOnly: true },
+                    { id: 'c14_3', name: 'Rozjebanie Sobiechów', sub: 'Maxrell', userKey: 'maxrell', useAvatar: true },
+                    { id: 'c14_4', name: 'Stasiajki 2025', sub: 'Slimakju', userKey: 'slimakju', useAvatar: true },
+                    { id: 'c14_5', name: 'Ajczokajki', sub: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c14_6', name: 'Grill u Balasa', sub: 'Balas', userKey: 'balas', useAvatar: true }
+                ]
+            },
+            {
+                id: 15,
+                name: "Dusza Towarzystwa VC",
+                aspect: "square",
+                description: "Kto najlepiej trzyma vibe na kanale głosowym?",
+                nominees: [
+                    { id: 'c15_1', name: 'Piopio', userKey: 'piopio', useAvatar: true },
+                    { id: 'c15_2', name: 'Balas', userKey: 'balas', useAvatar: true },
+                    { id: 'c15_3', name: 'Peli', userKey: 'peli', useAvatar: true },
+                    { id: 'c15_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c15_5', name: 'Rimuru Tokisaki', userKey: 'rimuru', useAvatar: true },
+                    { id: 'c15_6', name: 'xAbab', userKey: 'xabab', useAvatar: true }
+                ]
+            },
+            {
+                id: 16,
+                name: "HONORABLE MENTION",
+                aspect: "square",
+                description: "Dodatkowe wyróżnienie roku",
+                nominees: honorableMentionPeople.slice(0, 6).map((nick, idx) => ({
+                    id: `c16_${idx + 1}`,
+                    name: nick,
+                    media: getNickAvatarPath(nick),
+                    exactExtOnly: true
+                }))
+            },
+            {
+                id: 17,
+                name: "SERCE SKIBIDI",
+                aspect: "square",
+                description: "NAGRODA GŁÓWNA",
+                nominees: [
+                    { id: 'c17_1', name: 'Piopio', userKey: 'piopio', useAvatar: true },
+                    { id: 'c17_2', name: 'Balas', userKey: 'balas', useAvatar: true },
+                    { id: 'c17_3', name: 'Peli', userKey: 'peli', useAvatar: true },
+                    { id: 'c17_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
+                    { id: 'c17_5', name: 'xAbab', userKey: 'xabab', media: 'slimakajki/ababglos.mp4', exactExtOnly: true },
+                    { id: 'c17_6', name: 'Slimakju', userKey: 'slimakju', useAvatar: true }
+                ]
+            }
+        ];
+
+        /* ============================================================================
+           PLACEHOLDER WYNIKÓW (losowa kolejność eliminacji + przykładowe głosy)
+           Gdy będziesz mieć prawdziwe wyniki, możesz tu ustawić dokładne `votes`
+           i `eliminationOrder` (od id nominacji odpadającej jako pierwsza).
+           ============================================================================ */
+        const categoryResults = {};
+
+        function buildPlaceholderResultsForCategory(cat) {
+            const count = cat.nominees.length;
+            // Generujemy unikalne placeholderowe liczby głosów, żeby zawsze było jasne, kto ma najmniej
+            const baseVotes = Array.from({ length: count }, (_, i) => (i + 1) * 3 + Math.floor(Math.random() * 2));
+            // Tasujemy liczby głosów, a następnie sortujemy rosnąco, aby wyznaczyć kolejność odpadania
+            for (let i = baseVotes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [baseVotes[i], baseVotes[j]] = [baseVotes[j], baseVotes[i]];
+            }
+
+            const voteMap = {};
+            cat.nominees.forEach((nom, idx) => {
+                voteMap[nom.id] = baseVotes[idx];
+            });
+
+            // Od najmniejszej liczby głosów do największej (zostaje ostatnia = zwycięzca)
+            const sortedByVotes = [...cat.nominees]
+                .sort((a, b) => voteMap[a.id] - voteMap[b.id])
+                .map(n => n.id);
+
+            return {
+                votes: voteMap,
+                eliminationOrder: sortedByVotes.slice(0, Math.max(0, count - 1)),
+                winnerId: sortedByVotes[sortedByVotes.length - 1]
+            };
+        }
+
+        categories.forEach((cat) => {
+            categoryResults[cat.id] = buildPlaceholderResultsForCategory(cat);
+        });
+
+        let currentCatIndex = 0;
+        let eliminatedCount = 0; // ile osób z `eliminationOrder` już odpadło
+        let winnerRevealed = false; // true po kliknięciu, gdy został już tylko 1 zawodnik
+
+        function isVideo(path) {
+            const lower = String(path || '').toLowerCase();
+            return lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
+        }
+
+        function resolveNomineeVisual(nom) {
+            if (nom.media) {
+                return { type: isVideo(nom.media) ? 'video' : 'image', src: nom.media, exactExtOnly: Boolean(nom.exactExtOnly), extraFallbacks: nom.extraFallbacks || [] };
+            }
+            if (nom.userKey && userAvatars[nom.userKey]) {
+                const av = userAvatars[nom.userKey];
+                if (Array.isArray(av)) {
+                    return { type: 'split', left: av[0], right: av[1] };
+                }
+                return { type: 'avatar', src: av };
+            }
+            return { type: 'placeholder', label: nom.name };
+        }
+
+        function renderVisualHtml(nom, isWinnerView = false) {
+            const vis = resolveNomineeVisual(nom);
+            const safeName = String(nom.name || '').replace(/"/g, '&quot;');
+
+            if (vis.type === 'video') {
+                return `
+                    <video src="${vis.src}" ${isWinnerView ? 'controls autoplay loop playsinline' : 'muted loop autoplay playsinline'} preload="metadata"></video>
+                `;
+            }
+
+            if (vis.type === 'split') {
+                return `
+                    <div class="split-media">
+                        <img src="${vis.left}" alt="${safeName}" onerror="this.style.display='none'">
+                        <img src="${vis.right}" alt="${safeName}" onerror="this.style.display='none'">
+                    </div>
+                `;
+            }
+
+            if (vis.type === 'image' || vis.type === 'avatar') {
+                const dotIdx = vis.src.lastIndexOf('.');
+                const basePath = dotIdx > -1 ? vis.src.slice(0, dotIdx) : vis.src;
+                const candidates = vis.exactExtOnly
+                    ? [vis.src, ...(vis.extraFallbacks || [])]
+                    : [
+                        vis.src,
+                        `${basePath}.png`,
+                        `${basePath}.jpg`,
+                        `${basePath}.jpeg`,
+                        `${basePath}.gif`,
+                        `${basePath}.webp`,
+                        ...(vis.extraFallbacks || [])
+                    ];
+                const unique = [...new Set(candidates)];
+                const encoded = encodeURIComponent(JSON.stringify(unique));
+
+                return `
+                    <img
+                        src="${unique[0]}"
+                        data-fallbacks="${encoded}"
+                        data-idx="0"
+                        alt="${safeName}"
+                        onerror="handleImgFallback(this, '${safeName.replace(/'/g, "\\'")}')"
+                    >
+                `;
+            }
+
+            return `
+                <div class="placeholder-tile">
+                    <div class="placeholder-monogram">${getMonogram(nom.name)}</div>
+                    <div class="placeholder-caption">${nom.name}</div>
+                </div>
+            `;
+        }
+
+        function handleImgFallback(imgEl, label) {
+            const raw = imgEl.getAttribute('data-fallbacks');
+            const nextIdx = parseInt(imgEl.getAttribute('data-idx') || '0', 10) + 1;
+            if (raw) {
+                try {
+                    const list = JSON.parse(decodeURIComponent(raw));
+                    if (nextIdx < list.length) {
+                        imgEl.setAttribute('data-idx', String(nextIdx));
+                        imgEl.src = list[nextIdx];
+                        return;
+                    }
+                } catch (e) {}
+            }
+            const parent = imgEl.parentElement;
+            if (parent) {
+                parent.innerHTML = `
+                    <div class="placeholder-tile">
+                        <div class="placeholder-monogram">${getMonogram(label)}</div>
+                        <div class="placeholder-caption">${label}</div>
+                    </div>
+                `;
+            }
+        }
+
+        function populateCategorySelect() {
+            const select = document.getElementById('category-select');
+            if (!select) return;
+            select.innerHTML = categories.map((cat, idx) =>
+                `<option value="${idx}">${idx + 1}. ${cat.name}</option>`
+            ).join('');
+            select.value = String(currentCatIndex);
+        }
+
+        function renderCategory() {
+            const cat = categories[currentCatIndex];
+            const res = categoryResults[cat.id];
+            const totalCats = categories.length;
+
+            document.getElementById('cat-counter').textContent = `${currentCatIndex + 1} / ${totalCats}`;
+            document.getElementById('cat-title').textContent = cat.name;
+            document.getElementById('cat-subtitle').textContent = cat.description || '';
+
+            const select = document.getElementById('category-select');
+            if (select) select.value = String(currentCatIndex);
+
+            const gridEl = document.getElementById('nominees-grid');
+            const winnerEl = document.getElementById('winner-showcase');
+            const stageEl = document.getElementById('stage');
+            const statusEl = document.getElementById('step-status');
+
+            const eliminatedSet = new Set(res.eliminationOrder.slice(0, eliminatedCount));
+            const remainingCount = cat.nominees.length - eliminatedCount;
+
+            if (winnerRevealed) {
+                const winnerNom = cat.nominees.find(n => n.id === res.winnerId) || cat.nominees[0];
+                const winnerVotes = res.votes[winnerNom.id] ?? 0;
+
+                gridEl.classList.add('fade-out');
+                stageEl.classList.add('no-click-advance');
+
+                const frameInner = document.getElementById('winner-frame-inner');
+                frameInner.className = `winner-frame-inner ${cat.aspect === 'poster' ? 'poster-winner' : 'square-winner'}`;
+
+                const mediaWrap = document.getElementById('winner-media-wrap');
+                mediaWrap.className = `winner-media-wrap ${cat.aspect === 'square' ? 'avatar-img' : ''}`;
+                mediaWrap.innerHTML = renderVisualHtml(winnerNom, true);
+
+                document.getElementById('winner-name-display').textContent = winnerNom.name;
+                document.getElementById('winner-votes-caption').textContent = `${winnerVotes} głosów (placeholder)`;
+
+                winnerEl.style.display = 'flex';
+                requestAnimationFrame(() => {
+                    winnerEl.classList.add('visible');
+                });
+
+                statusEl.textContent = `Zwycięzca ujawniony — przejdź do następnej kategorii`;
+                return;
+            }
+
+            // Widok kart w trakcie eliminacji
+            stageEl.classList.remove('no-click-advance');
+            winnerEl.classList.remove('visible');
+            winnerEl.style.display = 'none';
+            gridEl.classList.remove('fade-out');
+            gridEl.className = `nominees-grid ratio-${cat.aspect} ${cat.nominees.length === 2 ? 'two-items' : ''}`;
+
+            gridEl.innerHTML = cat.nominees.map((nom) => {
+                const isElim = eliminatedSet.has(nom.id);
+                const votes = res.votes[nom.id] ?? 0;
+                const mediaClass = `media-box ${cat.aspect === 'square' ? 'avatar-img' : ''}`;
+
+                return `
+                    <article class="nominee-card ${isElim ? 'eliminated' : 'contender'}">
+                        <div class="${mediaClass}">
+                            ${renderVisualHtml(nom, false)}
+                        </div>
+                        <div class="card-footer-info">
+                            <div>
+                                <div class="card-name">${nom.name}</div>
+                                ${nom.sub ? `<div class="card-sub">${nom.sub}</div>` : ''}
+                            </div>
+                            <span class="votes-pill">${votes} pkt</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (remainingCount > 1) {
+                statusEl.textContent = `Pozostało ${remainingCount} — kliknij, aby odpadła opcja z najmniejszą liczbą głosów`;
+            } else {
+                statusEl.textContent = `Został ostatni kandydat — kliknij, aby odsłonić zwycięzcę`;
+            }
+        }
+
+        function advanceStep() {
+            const cat = categories[currentCatIndex];
+            const res = categoryResults[cat.id];
+
+            if (winnerRevealed) {
+                return;
+            }
+
+            if (eliminatedCount < res.eliminationOrder.length) {
+                eliminatedCount++;
+                renderCategory();
+            } else {
+                winnerRevealed = true;
+                renderCategory();
+            }
+        }
+
+        function handleStageClick(event) {
+            if (event.target.closest('button, select, video')) return;
+            advanceStep();
+        }
+
+        function resetCurrentCategory() {
+            eliminatedCount = 0;
+            winnerRevealed = false;
+            renderCategory();
+        }
+
+        function jumpToCategory(indexStr) {
+            const idx = parseInt(indexStr, 10);
+            if (!isNaN(idx) && idx >= 0 && idx < categories.length) {
+                currentCatIndex = idx;
+                eliminatedCount = 0;
+                winnerRevealed = false;
+                renderCategory();
+            }
+        }
+
+        function nextCategory() {
+            if (currentCatIndex < categories.length - 1) {
+                currentCatIndex++;
+                eliminatedCount = 0;
+                winnerRevealed = false;
+                renderCategory();
+            }
+        }
+
+        function prevCategory() {
+            if (currentCatIndex > 0) {
+                currentCatIndex--;
+                eliminatedCount = 0;
+                winnerRevealed = false;
+                renderCategory();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+            if (e.key === ' ' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                advanceStep();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevCategory();
+            } else if (e.key.toLowerCase() === 'r') {
+                resetCurrentCategory();
+            }
+        });
+
+        populateCategorySelect();
+        renderCategory();
+    </script>
+</body>
+</html>
