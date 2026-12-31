@@ -149,6 +149,11 @@
             justify-content: center;
         }
 
+        .nominees-grid.four-items {
+            grid-template-columns: repeat(2, minmax(220px, 340px));
+            justify-content: center;
+        }
+
         /* Karta nominacji */
         .nominee-card {
             position: relative;
@@ -176,12 +181,12 @@
             border-color: rgba(230, 190, 106, 0.24);
         }
 
-        /* Powolne przyciemnienie + podbicie kontrastu przez 1.5s */
+        /* Opcja odpada: pozostaje widoczna, ale mocno przyciemniona i z wyższym kontrastem */
         .nominee-card.eliminated {
-            opacity: 0.18;
-            filter: brightness(0.18) contrast(2.15) grayscale(70%);
-            transform: scale(0.95);
-            border-color: rgba(255, 255, 255, 0.03);
+            opacity: 0.52;
+            filter: brightness(0.24) contrast(2.25) grayscale(65%);
+            transform: scale(0.96);
+            border-color: rgba(255, 255, 255, 0.05);
             box-shadow: none;
         }
 
@@ -194,7 +199,7 @@
 
         .nominee-card.fading-out-for-winner {
             opacity: 0 !important;
-            filter: brightness(0.12) contrast(2.2) !important;
+            filter: brightness(0.14) contrast(2.2) !important;
             transform: scale(0.92) !important;
             pointer-events: none;
         }
@@ -217,8 +222,7 @@
             max-height: 255px;
         }
 
-        .media-box img,
-        .media-box video {
+        .media-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -390,8 +394,7 @@
             height: 100%;
         }
 
-        .winner-media-wrap img,
-        .winner-media-wrap video {
+        .winner-media-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -447,9 +450,6 @@
     <!-- Muzyka napięcia grająca w tle przez cały czas -->
     <audio id="tension-music" src="slimakajki/napiecie.mp3" loop autoplay preload="auto"></audio>
 
-    <!-- Dźwięk odpadnięcia nominacji -->
-    <audio id="elim-sound" src="slimakajki/odpadniecie.wav" preload="auto"></audio>
-
     <div id="stage" class="stage-shell" onclick="handleStep()">
         <header class="category-header">
             <div class="gala-eyebrow">
@@ -483,11 +483,10 @@
     <script>
         /* ============================================================================
            SYSTEM AUDIO:
-           - napiecie.mp3: gra przez cały czas w pętli (przyciszana podczas muzyki zwycięzcy)
-           - odpadniecie.wav: gra przy każdym odpadnięciu
-           - muzyka zwycięzcy: osobny plik dla każdej kategorii (w 1. kategorii muzyka1.wav),
-             startuje gdy zaczyna się animacja wyjścia zwycięzcy na środek i płynnie
-             wycisza się na końcu
+           - napiecie.mp3: gra przez cały czas w pętli
+           - odpadniecie.wav: gra przy każdym odpadnięciu i płynnie ścisza się pod koniec
+           - muzyka zwycięzcy: osobny plik dla kategorii (w 1. muzyka1.wav), startuje
+             przy wyjściu zwycięzcy na środek i płynnie ścisza się na końcu
            ============================================================================ */
         const winnerMusicByCategory = {
             1: 'slimakajki/muzyka1.wav',
@@ -513,6 +512,7 @@
         const TENSION_DUCKED_VOLUME = 0.1;
         const WINNER_MAX_VOLUME = 0.9;
         const WINNER_FADE_OUT_SECONDS = 3.2;
+        const ELIM_FADE_OUT_SECONDS = 0.65;
 
         let winnerAudio = null;
         let winnerFadeFrame = null;
@@ -553,17 +553,59 @@
             tensionFadeFrame = requestAnimationFrame(tick);
         }
 
-        function playEliminationSound() {
+        function playEliminationSoundWithFade() {
             ensureTensionPlaying();
-            const elimEl = document.getElementById('elim-sound');
-            if (!elimEl) return;
             try {
-                elimEl.currentTime = 0;
-                elimEl.volume = 1.0;
-                const p = elimEl.play();
+                const elimAudio = new Audio('slimakajki/odpadniecie.wav');
+                elimAudio.preload = 'auto';
+                elimAudio.volume = 1.0;
+
+                let faded = false;
+                let rafId = null;
+
+                function startFade() {
+                    if (faded) return;
+                    faded = true;
+                    const startVol = elimAudio.volume;
+                    const fadeMs = ELIM_FADE_OUT_SECONDS * 1000;
+                    const startAt = performance.now();
+
+                    function step(now) {
+                        const t = Math.min(1, (now - startAt) / fadeMs);
+                        elimAudio.volume = Math.max(0, startVol * (1 - Math.pow(t, 2)));
+                        if (t < 1 && !elimAudio.paused && !elimAudio.ended) {
+                            rafId = requestAnimationFrame(step);
+                        } else {
+                            elimAudio.pause();
+                            elimAudio.volume = 0;
+                        }
+                    }
+
+                    rafId = requestAnimationFrame(step);
+                }
+
+                elimAudio.addEventListener('timeupdate', () => {
+                    if (faded) return;
+                    if (Number.isFinite(elimAudio.duration) && elimAudio.duration > ELIM_FADE_OUT_SECONDS) {
+                        if (elimAudio.duration - elimAudio.currentTime <= ELIM_FADE_OUT_SECONDS) {
+                            startFade();
+                        }
+                    }
+                });
+
+                elimAudio.addEventListener('ended', () => {
+                    if (rafId) cancelAnimationFrame(rafId);
+                });
+
+                const p = elimAudio.play();
                 if (p && typeof p.catch === 'function') {
                     p.catch(() => {});
                 }
+
+                // Bezpieczne wyciszenie pod koniec okna animacji 1.5s, jeśli plik jest dłuższy
+                setTimeout(() => {
+                    startFade();
+                }, Math.max(200, 1500 - ELIM_FADE_OUT_SECONDS * 1000));
             } catch (e) {}
         }
 
@@ -585,7 +627,7 @@
             }
 
             const startVol = audioRef.volume;
-            const fadeMs = 600;
+            const fadeMs = 650;
             const startTime = performance.now();
 
             function fadeStep(now) {
@@ -750,20 +792,20 @@
         })();
 
         /* ============================================================================
-           LISTA OSÓB DO HONORABLE MENTION
+           LISTA OSÓB DO HONORABLE MENTION (tylko z >= 1 głosem z wyników)
            ============================================================================ */
-        const honorableMentionPeople = [
-            "Solnik", "Adi", "The_Szczuren", "Slimakju", "PioterParkur", "GIGNAC",
-            "tytusek", "SzalanSzop", "_xis_", "Peli", "Japkensik", "Ajczok",
-            "Radzimir", "Krikat", "Kakashi", "mrozx", "fuzziak", "malgi913",
-            "Rimuru Tokisaki", "CyberNat2000", "nvnxa", "Kosak", "Axyd", "NibyFritz",
-            "Darkingsh", "urzytkownik0", "Tupiko", "zeek", "szeregowy_jebadełko",
-            "czorny", "GioGio", "Unikaki", "sajdek$3", "dzikus33k", "1maatiq",
-            "KiraNe", "Dżoni", "młody imbir", "Kar_czoch", "nieintereresie", "ruv",
-            "Mleczykox", "vain", "Essasito", "Never_mind", "tomczer.", "karmel",
-            "cisza", "Piopio", "Balas", "Gowbi", "Kulin06", "xAbab", "kars00wnik",
-            "SCpl", "CyDi", "Tata parkura", "Dziadek piopio"
-        ];
+        const honorableMentionVotes = [
+            { name: "Fuzziak", votes: 3 },
+            { name: "Solnik", votes: 2 },
+            { name: "The_Szczuren", votes: 2 },
+            { name: "Balas", votes: 1 },
+            { name: "xAbab", votes: 1 },
+            { name: "Slimakju", votes: 1 },
+            { name: "Ruv", votes: 1 },
+            { name: "KiraNe", votes: 1 },
+            { name: "Nieintereresie", votes: 1 },
+            { name: "Radzimir", votes: 1 }
+        ].filter(item => item.votes >= 1);
 
         function sanitizeFileBaseName(rawName) {
             return String(rawName || '').toLowerCase().replace(/\./g, '');
@@ -813,11 +855,14 @@
             'piopio': 'slimakajki/piopio.png',
             'nibyfritz': 'slimakajki/nibyfritz.png',
             'cisza': 'slimakajki/cisza.png',
-            'balas': 'slimakajki/balas.png'
+            'balas': 'slimakajki/balas.png',
+            'fuzziak': 'slimakajki/fuzziak.png',
+            'kirane': 'slimakajki/kirane.png',
+            'radzimir': 'slimakajki/radzimir.png'
         };
 
         /* ============================================================================
-           KATEGORIE ZE SKIBIDI AWARDS (z proporcjami 'poster' lub 'square')
+           KATEGORIE I WYNIKI GŁOSOWANIA (bez osobnych filmików/materiałów nadesłanych)
            ============================================================================ */
         const categories = [
             {
@@ -826,12 +871,12 @@
                 aspect: "poster",
                 description: "Najbardziej pamiętna ekipowa gra roku",
                 nominees: [
-                    { id: 'c1_1', name: 'Rocket League', media: 'slimakajki/rocket league.jpg' },
-                    { id: 'c1_2', name: 'Counter-Strike 2', media: 'slimakajki/cs2.jpg' },
-                    { id: 'c1_3', name: 'Fortnite', media: 'slimakajki/fortnite.jpg' },
-                    { id: 'c1_4', name: 'Marvel Rivals', media: 'slimakajki/marvel rivals.jpg' },
-                    { id: 'c1_5', name: 'Meccha Chameleon', media: 'slimakajki/meccha chameleon.webp' },
-                    { id: 'c1_6', name: 'SOS OPS!', media: 'slimakajki/sos ops.jpg' }
+                    { id: 'c1_1', name: 'Rocket League', votes: 6, media: 'slimakajki/rocket league.jpg' },
+                    { id: 'c1_2', name: 'Counter-Strike 2', votes: 2, media: 'slimakajki/cs2.jpg' },
+                    { id: 'c1_3', name: 'Fortnite', votes: 2, media: 'slimakajki/fortnite.jpg' },
+                    { id: 'c1_4', name: 'Marvel Rivals', votes: 0, media: 'slimakajki/marvel rivals.jpg' },
+                    { id: 'c1_5', name: 'Meccha Chameleon', votes: 4, media: 'slimakajki/meccha chameleon.webp' },
+                    { id: 'c1_6', name: 'SOS OPS!', votes: 0, media: 'slimakajki/sos ops.jpg' }
                 ]
             },
             {
@@ -840,12 +885,12 @@
                 aspect: "poster",
                 description: "ABSOLUTE AJCZOKINEMA",
                 nominees: [
-                    { id: 'c2_1', name: 'Spermagedon', media: 'slimakajki/spermagedon.jpg' },
-                    { id: 'c2_2', name: 'Balls Up', media: 'slimakajki/balls up.jpg' },
-                    { id: 'c2_3', name: 'Jaja w Tropikach', media: 'slimakajki/jaja w tropikach.jpg' },
-                    { id: 'c2_4', name: 'Setki bobrów', media: 'slimakajki/setki bobrów.jpg' },
-                    { id: 'c2_5', name: 'Buddy', media: 'slimakajki/buddy.jpg' },
-                    { id: 'c2_6', name: 'Ajczok Movie (SpongeBob)', media: 'slimakajki/spongebob.png', exactExtOnly: true }
+                    { id: 'c2_1', name: 'Spermagedon', votes: 1, media: 'slimakajki/spermagedon.jpg' },
+                    { id: 'c2_2', name: 'Balls Up', votes: 2, media: 'slimakajki/balls up.jpg' },
+                    { id: 'c2_3', name: 'Jaja w Tropikach', votes: 2, media: 'slimakajki/jaja w tropikach.jpg' },
+                    { id: 'c2_4', name: 'Setki bobrów', votes: 3, media: 'slimakajki/setki bobrów.jpg' },
+                    { id: 'c2_5', name: 'Buddy', votes: 0, media: 'slimakajki/buddy.jpg' },
+                    { id: 'c2_6', name: 'Ajczok Movie (SpongeBob)', votes: 5, media: 'slimakajki/spongebob.png', exactExtOnly: true }
                 ]
             },
             {
@@ -854,12 +899,12 @@
                 aspect: "square",
                 description: "Wpada rzadko, ale jak już wbije, to zostawia ślad",
                 nominees: [
-                    { id: 'c3_1', name: 'The Szczuren', userKey: 'the_szczuren', useAvatar: true },
-                    { id: 'c3_2', name: 'Axyd', userKey: 'axyd', useAvatar: true },
-                    { id: 'c3_3', name: 'CyberNat2000', userKey: 'cybernat2000', useAvatar: true },
-                    { id: 'c3_4', name: 'Ruv', userKey: 'ruv', media: 'slimakajki/ruvzgloszenie.png', exactExtOnly: true },
-                    { id: 'c3_5', name: 'Darkingsh', userKey: 'darkin', useAvatar: true },
-                    { id: 'c3_6', name: 'Dzikus33k', userKey: 'dzikus33k', useAvatar: true }
+                    { id: 'c3_1', name: 'The Szczuren', votes: 1, userKey: 'the_szczuren', useAvatar: true },
+                    { id: 'c3_2', name: 'Axyd', votes: 5, userKey: 'axyd', useAvatar: true },
+                    { id: 'c3_3', name: 'Cybernat', votes: 2, userKey: 'cybernat2000', useAvatar: true },
+                    { id: 'c3_4', name: 'Ruv', votes: 3, userKey: 'ruv', useAvatar: true },
+                    { id: 'c3_5', name: 'Darkin', votes: 3, userKey: 'darkin', useAvatar: true },
+                    { id: 'c3_6', name: 'Dzikus33k', votes: 0, userKey: 'dzikus33k', useAvatar: true }
                 ]
             },
             {
@@ -868,12 +913,12 @@
                 aspect: "square",
                 description: "Sformułowania, które przeszły do historii",
                 nominees: [
-                    { id: 'c4_1', name: 'Ajm siołi' },
-                    { id: 'c4_2', name: 'Łot' },
-                    { id: 'c4_3', name: 'Nigger' },
-                    { id: 'c4_4', name: 'Pit-ca' },
-                    { id: 'c4_5', name: 'Kortyzol' },
-                    { id: 'c4_6', name: 'Ajczok.' }
+                    { id: 'c4_1', name: 'Ajm siołi', votes: 1 },
+                    { id: 'c4_2', name: 'Łot', votes: 0 },
+                    { id: 'c4_3', name: 'Nigger', votes: 5 },
+                    { id: 'c4_4', name: 'Pit-ca', votes: 2 },
+                    { id: 'c4_5', name: 'Kortyzol', votes: 0 },
+                    { id: 'c4_6', name: 'Ajczok.', votes: 6 }
                 ]
             },
             {
@@ -882,12 +927,12 @@
                 aspect: "square",
                 description: "Przynajmniej tutaj Rimuru ma równe szanse",
                 nominees: [
-                    { id: 'c5_1', name: 'Zamasu', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/zamasu.png', exactExtOnly: true },
-                    { id: 'c5_2', name: 'Gejo satoru', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/gejosatoru.png', exactExtOnly: true },
-                    { id: 'c5_3', name: 'Filip', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/filip.png', exactExtOnly: true },
-                    { id: 'c5_4', name: 'Lox', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/lox.png', exactExtOnly: true },
-                    { id: 'c5_5', name: 'Kakaloxo', sub: 'Rimuru', userKey: 'rimuru', media: 'slimakajki/kakaloxo.png', exactExtOnly: true },
-                    { id: 'c5_6', name: 'LubieOrtografie', sub: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/lubieortografie.png', exactExtOnly: true }
+                    { id: 'c5_1', name: 'Zamasu', sub: 'Rimuru', votes: 3, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c5_2', name: 'Gejo satoru', sub: 'Rimuru', votes: 1, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c5_3', name: 'Filip', sub: 'Rimuru', votes: 0, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c5_4', name: 'Lox', sub: 'Rimuru', votes: 1, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c5_5', name: 'Kakaloxo', sub: 'Rimuru', votes: 0, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c5_6', name: 'LubieOrtografie', sub: 'Slimakju', votes: 8, userKey: 'slimakju', useAvatar: true }
                 ]
             },
             {
@@ -896,12 +941,12 @@
                 aspect: "poster",
                 description: "Gra roku",
                 nominees: [
-                    { id: 'c6_1', name: 'Mewgenics', media: 'slimakajki/mewgenics.jpg', exactExtOnly: true },
-                    { id: 'c6_2', name: 'Resident Evil Requiem', media: 'slimakajki/resudent evil.jpg', exactExtOnly: true },
-                    { id: 'c6_3', name: 'Deltarune ch5', media: 'slimakajki/deltarune.jpg', exactExtOnly: true },
-                    { id: 'c6_4', name: 'GTA VI', media: 'slimakajki/gta vi.jpg', exactExtOnly: true },
-                    { id: 'c6_5', name: 'Mina The Hollower', media: 'slimakajki/mina.jpg', exactExtOnly: true },
-                    { id: 'c6_6', name: 'Meccha Chameleon', media: 'slimakajki/mechca chameleon.jpg', extraFallbacks: ['slimakajki/meccha chameleon.jpg'] }
+                    { id: 'c6_1', name: 'Mewgenics', votes: 4, media: 'slimakajki/mewgenics.jpg', exactExtOnly: true },
+                    { id: 'c6_2', name: 'Resident Evil Requiem', votes: 1, media: 'slimakajki/resudent evil.jpg', exactExtOnly: true },
+                    { id: 'c6_3', name: 'Deltarune ch5', votes: 3, media: 'slimakajki/deltarune.jpg', exactExtOnly: true },
+                    { id: 'c6_4', name: 'GTA VI', votes: 3, media: 'slimakajki/gta vi.jpg', exactExtOnly: true },
+                    { id: 'c6_5', name: 'Mina The Hollower', votes: 1, media: 'slimakajki/mina.jpg', exactExtOnly: true },
+                    { id: 'c6_6', name: 'Meccha Chameleon', votes: 0, media: 'slimakajki/mechca chameleon.jpg', extraFallbacks: ['slimakajki/meccha chameleon.jpg'] }
                 ]
             },
             {
@@ -910,8 +955,8 @@
                 aspect: "square",
                 description: "Najlepsza skibidi produkcja",
                 nominees: [
-                    { id: 'c7_1', name: '180°', sub: 'CyberNat2000', userKey: 'cybernat2000', media: 'slimakajki/180stopni.mp4', exactExtOnly: true },
-                    { id: 'c7_2', name: "Five Nights at Piopio's", sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/Five_Nights_at_Piopios.mp4', exactExtOnly: true }
+                    { id: 'c7_1', name: '180°', sub: 'CyberNat2000', votes: 3, userKey: 'cybernat2000', useAvatar: true },
+                    { id: 'c7_2', name: "Five Nights at Piopio's", sub: 'xAbab', votes: 10, userKey: 'xabab', useAvatar: true }
                 ]
             },
             {
@@ -920,12 +965,12 @@
                 aspect: "square",
                 description: "Najzaszczytniejszy tytuł",
                 nominees: [
-                    { id: 'c8_1', name: 'CyberNat2000', userKey: 'cybernat2000', useAvatar: true },
-                    { id: 'c8_2', name: 'Ajczok', userKey: 'ajczok', useAvatar: true },
-                    { id: 'c8_3', name: 'Dzikus33k', userKey: 'dzikus33k', useAvatar: true },
-                    { id: 'c8_4', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
-                    { id: 'c8_5', name: 'xAbab', userKey: 'xabab', useAvatar: true },
-                    { id: 'c8_6', name: 'Peli', userKey: 'peli', useAvatar: true }
+                    { id: 'c8_1', name: 'CyberNat2000', votes: 2, userKey: 'cybernat2000', useAvatar: true },
+                    { id: 'c8_2', name: 'Ajczok', votes: 1, userKey: 'ajczok', useAvatar: true },
+                    { id: 'c8_3', name: 'Dzikus33k', votes: 1, userKey: 'dzikus33k', useAvatar: true },
+                    { id: 'c8_4', name: 'Parkur', votes: 5, userKey: 'pioterparkur', useAvatar: true },
+                    { id: 'c8_5', name: 'xAbab', votes: 2, userKey: 'xabab', useAvatar: true },
+                    { id: 'c8_6', name: 'Peli', votes: 4, userKey: 'peli', useAvatar: true }
                 ]
             },
             {
@@ -934,12 +979,12 @@
                 aspect: "square",
                 description: "Czasem lepiej zagrać chujowo w gierce niż w prawdziwym życiu",
                 nominees: [
-                    { id: 'c9_1', name: 'Zmiana płci xd', sub: 'CyDi', userKey: 'cydi', useAvatar: true },
-                    { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', sub: 'PioterParkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
-                    { id: 'c9_3', name: 'Donos na biskita', sub: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
-                    { id: 'c9_4', name: 'Niezdanie matury', sub: 'Rimuru Tokisaki', userKey: 'rimuru', media: 'slimakajki/niezdaniematury.jpg', exactExtOnly: true },
-                    { id: 'c9_5', name: 'Wyprawa do lasu po ratowanie streaka na tt', sub: 'Solnik + Nieintereresie', userKey: 'solnik_nieintereresie', useAvatar: true },
-                    { id: 'c9_6', name: 'Wypierdalanie się na kolegów gdy zobaczy gotke', sub: 'Peli', userKey: 'peli', useAvatar: true }
+                    { id: 'c9_1', name: 'Zmiana płci xd', sub: 'CyDi', votes: 0, userKey: 'cydi', useAvatar: true },
+                    { id: 'c9_2', name: 'Wybór studiów informatycznych kurwa xddd w łodzi xddd', sub: 'PioterParkur', votes: 2, userKey: 'pioterparkur', useAvatar: true },
+                    { id: 'c9_3', name: 'Donos na biskita', sub: 'Ajczok', votes: 4, userKey: 'ajczok', useAvatar: true },
+                    { id: 'c9_4', name: 'Niezdanie matury', sub: 'Rimuru Tokisaki', votes: 5, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c9_5', name: 'Wyprawa do lasu po ratowanie streaka na tt', sub: 'Solnik + Nieintereresie', votes: 2, userKey: 'solnik_nieintereresie', useAvatar: true },
+                    { id: 'c9_6', name: 'Wypierdalanie się na kolegów gdy zobaczy gotke', sub: 'Peli', votes: 1, userKey: 'peli', useAvatar: true }
                 ]
             },
             {
@@ -948,12 +993,12 @@
                 aspect: "square",
                 description: "Wiadomości, które przeszły do historii serwera",
                 nominees: [
-                    { id: 'c10_1', name: 'Szczuren & Sobiechy', sub: 'The_Szczuren', userKey: 'the_szczuren', media: 'slimakajki/gener1.png' },
-                    { id: 'c10_2', name: 'Kebab + Warka Strong + Ninjago', sub: 'Ruv', userKey: 'ruv', media: 'slimakajki/gener2.png' },
-                    { id: 'c10_3', name: 'nieintereresie 1000 dni offline', sub: 'Balas', userKey: 'balas', media: 'slimakajki/gener3.png' },
-                    { id: 'c10_4', name: 'Narazie kupuje kwiaty jej', sub: 'Nataniel', userKey: 'nataniel', media: 'slimakajki/gener4.png' },
-                    { id: 'c10_5', name: 'Parkur.', sub: 'Peli', userKey: 'peli', media: 'slimakajki/gener5.png' },
-                    { id: 'c10_6', name: 'Kto sponsoruje grila', sub: 'Balas', userKey: 'balas', media: 'slimakajki/gener6.png' }
+                    { id: 'c10_1', name: 'Szczuren i Sobiechy', sub: 'The_Szczuren', votes: 1, userKey: 'the_szczuren', useAvatar: true },
+                    { id: 'c10_2', name: 'Kebab + Warnka Strong + Ninjago', sub: 'Ruv', votes: 3, userKey: 'ruv', useAvatar: true },
+                    { id: 'c10_3', name: 'Nieintereresie 1000 dni', sub: 'Balas', votes: 0, userKey: 'balas', useAvatar: true },
+                    { id: 'c10_4', name: 'Narazie kupuje kwiaty jej', sub: 'Nataniel', votes: 1, userKey: 'nataniel', useAvatar: true },
+                    { id: 'c10_5', name: 'Parkur.', sub: 'Peli', votes: 0, userKey: 'peli', useAvatar: true },
+                    { id: 'c10_6', name: 'Kto sponsoruje grila', sub: 'Balas', votes: 8, userKey: 'balas', useAvatar: true }
                 ]
             },
             {
@@ -962,12 +1007,12 @@
                 aspect: "square",
                 description: "Słyszał o nich praktycznie każdy",
                 nominees: [
-                    { id: 'c11_1', name: 'Maxrell', userKey: 'maxrell', useAvatar: true },
-                    { id: 'c11_2', name: 'SCpl', userKey: 'scpl', useAvatar: true },
-                    { id: 'c11_3', name: 'Solnik', userKey: 'solnik', useAvatar: true },
-                    { id: 'c11_4', name: 'Tata parkura', userKey: 'tata_parkura', useAvatar: true },
-                    { id: 'c11_5', name: 'Dziadek piopio', userKey: 'dziadek_piopio', useAvatar: true },
-                    { id: 'c11_6', name: 'Nataniel', userKey: 'nataniel', useAvatar: true }
+                    { id: 'c11_1', name: 'Maxrell', votes: 5, userKey: 'maxrell', useAvatar: true },
+                    { id: 'c11_2', name: 'SCpl', votes: 2, userKey: 'scpl', useAvatar: true },
+                    { id: 'c11_3', name: 'Solnik', votes: 4, userKey: 'solnik', useAvatar: true },
+                    { id: 'c11_4', name: 'Tata parkura', votes: 1, userKey: 'tata_parkura', useAvatar: true },
+                    { id: 'c11_5', name: 'Dziadek piopio', votes: 0, userKey: 'dziadek_piopio', useAvatar: true },
+                    { id: 'c11_6', name: 'Nataniel', votes: 2, userKey: 'nataniel', useAvatar: true }
                 ]
             },
             {
@@ -976,12 +1021,12 @@
                 aspect: "square",
                 description: "Największy mem roku",
                 nominees: [
-                    { id: 'c12_1', name: 'Gril u parkura', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.mp4', exactExtOnly: true },
-                    { id: 'c12_2', name: 'Sobiechy:', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/sobiechy.gif', exactExtOnly: true },
-                    { id: 'c12_3', name: 'parkury/ajczoki/rimurki/balasy/piopiosy/sobiechy', sub: 'Wszyscy', userKey: 'wszyscy', media: 'slimakajki/mem1.png' },
-                    { id: 'c12_4', name: 'Nowy rok nowy ja / Ajczok', sub: 'Peli', userKey: 'peli', media: 'slimakajki/mem2.png' },
-                    { id: 'c12_5', name: 'Top 4 wszystkiego', sub: 'Peli', userKey: 'peli', useAvatar: true },
-                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', sub: 'Slimakju', userKey: 'slimakju', media: 'slimakajki/ukrzyzowanieajczoka.mp4', exactExtOnly: true }
+                    { id: 'c12_1', name: 'Gril u parkura', sub: 'xAbab', votes: 5, userKey: 'xabab', useAvatar: true },
+                    { id: 'c12_2', name: 'Sobiechy:', sub: 'xAbab', votes: 2, userKey: 'xabab', useAvatar: true },
+                    { id: 'c12_3', name: 'Parkury/ajczoki/rimurki/balasy/piopiosy/sobiechy', sub: 'Wszyscy', votes: 4, userKey: 'wszyscy' },
+                    { id: 'c12_4', name: 'Nowy rok nowy ja: ajczok:', sub: 'Rimuru', votes: 0, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c12_5', name: 'Top 4 wszystkiego', sub: 'Peli', votes: 0, userKey: 'peli', useAvatar: true },
+                    { id: 'c12_6', name: 'Ukrzyżowanie ajczoka', sub: 'Slimakju', votes: 3, userKey: 'slimakju', useAvatar: true }
                 ]
             },
             {
@@ -990,12 +1035,12 @@
                 aspect: "square",
                 description: "Najlepszy gracz roku",
                 nominees: [
-                    { id: 'c13_1', name: 'Unikaki', userKey: 'unikaki', media: 'slimakajki/unikaki2.mp4', exactExtOnly: true },
-                    { id: 'c13_2', name: 'Parkur', userKey: 'pioterparkur', media: 'slimakajki/parkurzgloszenie.png', exactExtOnly: true },
-                    { id: 'c13_3', name: 'Nataniel', userKey: 'nataniel', useAvatar: true },
-                    { id: 'c13_4', name: 'Piopio', userKey: 'piopio', useAvatar: true },
-                    { id: 'c13_5', name: 'NibyFritz', userKey: 'nibyfritz', useAvatar: true },
-                    { id: 'c13_6', name: 'Cisza', userKey: 'cisza', useAvatar: true }
+                    { id: 'c13_1', name: 'Unikaki', votes: 5, userKey: 'unikaki', useAvatar: true },
+                    { id: 'c13_2', name: 'Parkur', votes: 2, userKey: 'pioterparkur', useAvatar: true },
+                    { id: 'c13_3', name: 'Nataniel', votes: 0, userKey: 'nataniel', useAvatar: true },
+                    { id: 'c13_4', name: 'Piopio', votes: 7, userKey: 'piopio', useAvatar: true },
+                    { id: 'c13_5', name: 'NibyFritz', votes: 0, userKey: 'nibyfritz', useAvatar: true },
+                    { id: 'c13_6', name: 'Cisza', votes: 0, userKey: 'cisza', useAvatar: true }
                 ]
             },
             {
@@ -1004,12 +1049,12 @@
                 aspect: "square",
                 description: "Inicjatywa, która najbardziej się wyróżniła",
                 nominees: [
-                    { id: 'c14_1', name: 'Biskit7pl', sub: 'Slimakju', userKey: 'slimakju', useAvatar: true },
-                    { id: 'c14_2', name: 'Hetman + Impresja', sub: 'xAbab', userKey: 'xabab', media: 'slimakajki/hetmanimpresja.png', exactExtOnly: true },
-                    { id: 'c14_3', name: 'Rozjebanie Sobiechów', sub: 'Maxrell', userKey: 'maxrell', useAvatar: true },
-                    { id: 'c14_4', name: 'Stasiajki 2025', sub: 'Slimakju', userKey: 'slimakju', useAvatar: true },
-                    { id: 'c14_5', name: 'Ajczokajki', sub: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
-                    { id: 'c14_6', name: 'Grill u Balasa', sub: 'Balas', userKey: 'balas', useAvatar: true }
+                    { id: 'c14_1', name: 'Biskit7pl', sub: 'Slimakju', votes: 2, userKey: 'slimakju', useAvatar: true },
+                    { id: 'c14_2', name: 'Hetman + Impresja', sub: 'xAbab', votes: 4, userKey: 'xabab', useAvatar: true },
+                    { id: 'c14_3', name: 'Rozjebanie Sobiechów', sub: 'Maxrell', votes: 1, userKey: 'maxrell', useAvatar: true },
+                    { id: 'c14_4', name: 'Stasiajki 2025', sub: 'Slimakju', votes: 0, userKey: 'slimakju', useAvatar: true },
+                    { id: 'c14_5', name: 'Ajczokajki', sub: 'Ajczok', votes: 3, userKey: 'ajczok', useAvatar: true },
+                    { id: 'c14_6', name: 'Grill u Balasa', sub: 'Balas', votes: 3, userKey: 'balas', useAvatar: true }
                 ]
             },
             {
@@ -1018,12 +1063,12 @@
                 aspect: "square",
                 description: "Kto najlepiej trzyma vibe na kanale głosowym?",
                 nominees: [
-                    { id: 'c15_1', name: 'Piopio', userKey: 'piopio', useAvatar: true },
-                    { id: 'c15_2', name: 'Balas', userKey: 'balas', useAvatar: true },
-                    { id: 'c15_3', name: 'Peli', userKey: 'peli', useAvatar: true },
-                    { id: 'c15_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
-                    { id: 'c15_5', name: 'Rimuru Tokisaki', userKey: 'rimuru', useAvatar: true },
-                    { id: 'c15_6', name: 'xAbab', userKey: 'xabab', useAvatar: true }
+                    { id: 'c15_1', name: 'Piopio', votes: 4, userKey: 'piopio', useAvatar: true },
+                    { id: 'c15_2', name: 'Balas', votes: 5, userKey: 'balas', useAvatar: true },
+                    { id: 'c15_3', name: 'Peli', votes: 0, userKey: 'peli', useAvatar: true },
+                    { id: 'c15_4', name: 'Ajczok', votes: 2, userKey: 'ajczok', useAvatar: true },
+                    { id: 'c15_5', name: 'Rimuru Tokisaki', votes: 1, userKey: 'rimuru', useAvatar: true },
+                    { id: 'c15_6', name: 'xAbab', votes: 3, userKey: 'xabab', useAvatar: true }
                 ]
             },
             {
@@ -1031,10 +1076,11 @@
                 name: "HONORABLE MENTION",
                 aspect: "square",
                 description: "Dodatkowe wyróżnienie roku",
-                nominees: honorableMentionPeople.slice(0, 6).map((nick, idx) => ({
+                nominees: honorableMentionVotes.map((person, idx) => ({
                     id: `c16_${idx + 1}`,
-                    name: nick,
-                    media: getNickAvatarPath(nick),
+                    name: person.name,
+                    votes: person.votes,
+                    media: getNickAvatarPath(person.name),
                     exactExtOnly: true
                 }))
             },
@@ -1044,51 +1090,52 @@
                 aspect: "square",
                 description: "NAGRODA GŁÓWNA",
                 nominees: [
-                    { id: 'c17_1', name: 'Piopio', userKey: 'piopio', useAvatar: true },
-                    { id: 'c17_2', name: 'Balas', userKey: 'balas', useAvatar: true },
-                    { id: 'c17_3', name: 'Peli', userKey: 'peli', useAvatar: true },
-                    { id: 'c17_4', name: 'Ajczok', userKey: 'ajczok', media: 'slimakajki/ajczok.mov', exactExtOnly: true },
-                    { id: 'c17_5', name: 'xAbab', userKey: 'xabab', media: 'slimakajki/ababglos.mp4', exactExtOnly: true },
-                    { id: 'c17_6', name: 'Slimakju', userKey: 'slimakju', useAvatar: true }
+                    { id: 'c17_1', name: 'Piopio', votes: 2, userKey: 'piopio', useAvatar: true },
+                    { id: 'c17_2', name: 'Balas', votes: 4, userKey: 'balas', useAvatar: true },
+                    { id: 'c17_3', name: 'Peli', votes: 0, userKey: 'peli', useAvatar: true },
+                    { id: 'c17_4', name: 'Ajczok', votes: 1, userKey: 'ajczok', useAvatar: true },
+                    { id: 'c17_5', name: 'xAbab', votes: 7, userKey: 'xabab', useAvatar: true },
+                    { id: 'c17_6', name: 'Slimaq', votes: 1, userKey: 'slimakju', useAvatar: true }
                 ]
             }
         ];
 
         /* ============================================================================
-           PLACEHOLDER WYNIKÓW (od najmniejszej liczby głosów)
+           BUDOWANIE RUND ELIMINACJI (od najmniej głosowanego, remisy razem)
            ============================================================================ */
-        const categoryResults = {};
+        const categoryPlans = {};
 
-        function buildPlaceholderResultsForCategory(cat) {
-            const count = cat.nominees.length;
-            const scores = Array.from({ length: count }, (_, i) => (i + 1) * 3 + Math.floor(Math.random() * 2));
-            for (let i = scores.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [scores[i], scores[j]] = [scores[j], scores[i]];
-            }
+        function buildCategoryPlan(cat) {
+            const maxVotes = Math.max(...cat.nominees.map(n => n.votes));
+            const winners = cat.nominees.filter(n => n.votes === maxVotes);
+            const winnerNom = winners[0];
 
-            const voteMap = {};
-            cat.nominees.forEach((nom, idx) => {
-                voteMap[nom.id] = scores[idx];
+            // Pozostałe osoby grupujemy według liczby głosów rosnąco (remisy w jednej turze)
+            const others = cat.nominees.filter(n => n.id !== winnerNom.id);
+            const byVotes = new Map();
+
+            others.forEach((nom) => {
+                if (!byVotes.has(nom.votes)) {
+                    byVotes.set(nom.votes, []);
+                }
+                byVotes.get(nom.votes).push(nom.id);
             });
 
-            const sortedAsc = [...cat.nominees]
-                .sort((a, b) => voteMap[a.id] - voteMap[b.id])
-                .map(n => n.id);
+            const sortedVoteKeys = Array.from(byVotes.keys()).sort((a, b) => a - b);
+            const eliminationRounds = sortedVoteKeys.map(vKey => byVotes.get(vKey));
 
             return {
-                votes: voteMap,
-                eliminationOrder: sortedAsc.slice(0, Math.max(0, count - 1)),
-                winnerId: sortedAsc[sortedAsc.length - 1]
+                eliminationRounds,
+                winnerId: winnerNom.id
             };
         }
 
         categories.forEach((cat) => {
-            categoryResults[cat.id] = buildPlaceholderResultsForCategory(cat);
+            categoryPlans[cat.id] = buildCategoryPlan(cat);
         });
 
         let currentCatIndex = 0;
-        let eliminatedCount = 0;
+        let roundIndex = 0; // ile rund z `eliminationRounds` już odpadło
         let winnerRevealed = false;
         let isBusy = false;
         let pendingTimer = null;
@@ -1100,15 +1147,17 @@
             }
         }
 
-        function isVideo(path) {
-            const lower = String(path || '').toLowerCase();
-            return lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
+        function getMonogram(label) {
+            const cleaned = String(label || '').trim();
+            if (/^wszyscy$/i.test(cleaned)) return 'ALL';
+            const letters = cleaned.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, '').slice(0, 2).toUpperCase();
+            return letters || '★';
         }
 
         function resolveNomineeVisual(nom) {
             if (nom.media) {
                 return {
-                    type: isVideo(nom.media) ? 'video' : 'image',
+                    type: 'image',
                     src: nom.media,
                     exactExtOnly: Boolean(nom.exactExtOnly),
                     extraFallbacks: nom.extraFallbacks || []
@@ -1124,13 +1173,9 @@
             return { type: 'placeholder', label: nom.name };
         }
 
-        function renderVisualHtml(nom, isWinnerView = false) {
+        function renderVisualHtml(nom) {
             const vis = resolveNomineeVisual(nom);
             const safeName = String(nom.name || '').replace(/"/g, '&quot;');
-
-            if (vis.type === 'video') {
-                return `<video src="${vis.src}" ${isWinnerView ? 'autoplay loop playsinline' : 'muted loop autoplay playsinline'} preload="metadata"></video>`;
-            }
 
             if (vis.type === 'split') {
                 return `
@@ -1203,7 +1248,7 @@
 
         function mountCategoryBoard() {
             const cat = categories[currentCatIndex];
-            const res = categoryResults[cat.id];
+            const plan = categoryPlans[cat.id];
 
             document.getElementById('cat-counter').textContent = `${currentCatIndex + 1} / ${categories.length}`;
             document.getElementById('cat-title').textContent = cat.name;
@@ -1218,18 +1263,23 @@
             winnerEl.style.display = 'none';
 
             gridEl.style.display = 'grid';
-            gridEl.className = `nominees-grid ratio-${cat.aspect} ${cat.nominees.length === 2 ? 'two-items' : ''}`;
+            const layoutModifier = cat.nominees.length === 2
+                ? 'two-items'
+                : (cat.nominees.length === 4 ? 'four-items' : '');
+            gridEl.className = `nominees-grid ratio-${cat.aspect} ${layoutModifier}`;
 
-            const eliminatedSet = new Set(res.eliminationOrder.slice(0, eliminatedCount));
+            const eliminatedIds = new Set(
+                plan.eliminationRounds.slice(0, roundIndex).flat()
+            );
 
             gridEl.innerHTML = cat.nominees.map((nom) => {
-                const isElim = eliminatedSet.has(nom.id);
+                const isElim = eliminatedIds.has(nom.id);
                 const mediaClass = `media-box ${cat.aspect === 'square' ? 'avatar-img' : ''}`;
 
                 return `
                     <article class="nominee-card ${isElim ? 'eliminated' : 'contender'}" data-nom-id="${nom.id}">
                         <div class="${mediaClass}">
-                            ${renderVisualHtml(nom, false)}
+                            ${renderVisualHtml(nom)}
                         </div>
                         <div class="card-footer-info">
                             <div class="card-name">${nom.name}</div>
@@ -1242,8 +1292,8 @@
 
         function showWinnerShowcase() {
             const cat = categories[currentCatIndex];
-            const res = categoryResults[cat.id];
-            const winnerNom = cat.nominees.find(n => n.id === res.winnerId) || cat.nominees[0];
+            const plan = categoryPlans[cat.id];
+            const winnerNom = cat.nominees.find(n => n.id === plan.winnerId) || cat.nominees[0];
 
             const gridEl = document.getElementById('nominees-grid');
             const winnerEl = document.getElementById('winner-showcase');
@@ -1257,7 +1307,7 @@
 
             const mediaWrap = document.getElementById('winner-media-wrap');
             mediaWrap.className = `winner-media-wrap ${cat.aspect === 'square' ? 'avatar-img' : ''}`;
-            mediaWrap.innerHTML = renderVisualHtml(winnerNom, true);
+            mediaWrap.innerHTML = renderVisualHtml(winnerNom);
 
             document.getElementById('winner-name-display').textContent = winnerNom.name;
 
@@ -1271,8 +1321,8 @@
 
         function startWinnerCenterSequence() {
             const cat = categories[currentCatIndex];
-            const res = categoryResults[cat.id];
-            const winnerId = res.winnerId;
+            const plan = categoryPlans[cat.id];
+            const winnerId = plan.winnerId;
 
             startCategoryWinnerMusic(cat.id);
 
@@ -1318,26 +1368,28 @@
             if (isBusy || winnerRevealed) return;
 
             const cat = categories[currentCatIndex];
-            const res = categoryResults[cat.id];
+            const plan = categoryPlans[cat.id];
 
-            if (eliminatedCount < res.eliminationOrder.length) {
+            if (roundIndex < plan.eliminationRounds.length) {
                 isBusy = true;
-                const newlyEliminatedId = res.eliminationOrder[eliminatedCount];
-                eliminatedCount++;
+                const eliminatedInRound = plan.eliminationRounds[roundIndex];
+                roundIndex++;
 
-                playEliminationSound();
+                playEliminationSoundWithFade();
 
-                const cardEl = document.querySelector(`.nominee-card[data-nom-id="${newlyEliminatedId}"]`);
-                if (cardEl) {
-                    cardEl.classList.remove('contender');
-                    requestAnimationFrame(() => {
+                eliminatedInRound.forEach((elimId) => {
+                    const cardEl = document.querySelector(`.nominee-card[data-nom-id="${elimId}"]`);
+                    if (cardEl) {
+                        cardEl.classList.remove('contender');
                         requestAnimationFrame(() => {
-                            cardEl.classList.add('eliminated');
+                            requestAnimationFrame(() => {
+                                cardEl.classList.add('eliminated');
+                            });
                         });
-                    });
-                }
+                    }
+                });
 
-                const justLeftLastOne = eliminatedCount === res.eliminationOrder.length;
+                const justLeftLastOne = roundIndex === plan.eliminationRounds.length;
                 if (justLeftLastOne) {
                     pendingTimer = setTimeout(() => {
                         pendingTimer = null;
@@ -1361,7 +1413,7 @@
             stopWinnerMusic(false);
             clearPendingTimer();
             isBusy = false;
-            eliminatedCount = 0;
+            roundIndex = 0;
             winnerRevealed = false;
             currentCatIndex = newIndex;
             mountCategoryBoard();
