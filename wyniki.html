@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SKIBIDI AWARDS — WYNIKI NA ŻYWO</title>
+    <title>SKIBIDI AWARDS — WYNIKI</title>
     <style>
         :root {
-            --bg-dark: #090b10;
-            --bg-elevated: #111520;
-            --card-bg: #141926;
+            --bg-dark: #080a0f;
+            --card-bg: #131824;
             --gold: #e6be6a;
-            --gold-bright: #f7dc94;
-            --gold-dim: rgba(230, 190, 106, 0.28);
-            --text-main: #f3f5f8;
-            --text-muted: #9aa3b2;
-            --eliminated-bg: #0c0f17;
+            --gold-bright: #f8df9b;
+            --gold-deep: #8c6824;
+            --text-main: #f5f7fa;
+            --text-muted: #9ea7b8;
         }
 
         * {
@@ -24,58 +22,55 @@
         html, body {
             margin: 0;
             padding: 0;
+            width: 100%;
             min-height: 100vh;
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             overflow-x: hidden;
+            user-select: none;
         }
 
-        /* Minimalistyczne tło gali */
-        body::before {
-            content: "";
+        /* Proste minimalistyczne tło */
+        .bg-backdrop {
             position: fixed;
             inset: 0;
-            z-index: -2;
+            z-index: -3;
             background:
-                radial-gradient(circle at 50% 12%, rgba(230, 190, 106, 0.13) 0%, rgba(230, 190, 106, 0.03) 34%, transparent 62%),
-                radial-gradient(circle at 18% 85%, rgba(92, 118, 178, 0.09) 0%, transparent 48%),
-                radial-gradient(circle at 82% 80%, rgba(230, 190, 106, 0.07) 0%, transparent 50%),
-                linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+                radial-gradient(circle at 50% 18%, rgba(230, 190, 106, 0.11) 0%, rgba(230, 190, 106, 0.02) 38%, transparent 66%),
+                linear-gradient(180deg, #0a0d14 0%, #06080d 100%);
         }
 
-        body::after {
-            content: "";
+        /* Canvas z małymi partiklami w tle */
+        #particles-canvas {
             position: fixed;
             inset: 0;
-            z-index: -1;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
             pointer-events: none;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 88%);
         }
 
         .stage-shell {
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 24px 32px 18px;
+            width: 100%;
             max-width: 1440px;
             margin: 0 auto;
+            padding: 32px 36px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
             cursor: pointer;
-            user-select: none;
         }
 
-        .stage-shell.no-click-advance {
+        .stage-shell.locked {
             cursor: default;
         }
 
         /* Nagłówek kategorii */
         .category-header {
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 28px;
         }
 
         .gala-eyebrow {
@@ -87,13 +82,13 @@
             letter-spacing: 3.5px;
             text-transform: uppercase;
             color: var(--gold);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .gala-eyebrow::before,
         .gala-eyebrow::after {
             content: "";
-            width: 28px;
+            width: 26px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold));
         }
@@ -104,39 +99,39 @@
 
         .category-title {
             margin: 0;
-            font-size: clamp(28px, 4.2vw, 50px);
+            font-size: clamp(30px, 4.4vw, 54px);
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.08;
             color: #ffffff;
-            text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 10px 34px rgba(0, 0, 0, 0.7);
         }
 
         .category-subtitle {
-            margin: 8px auto 0;
-            max-width: 720px;
+            margin: 10px auto 0;
+            max-width: 740px;
             font-size: 14px;
             color: var(--text-muted);
-            font-weight: 400;
         }
 
-        /* Główny obszar kart */
+        /* Główna arena */
         .arena {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
             position: relative;
+            width: 100%;
+            min-height: 460px;
         }
 
         .nominees-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(220px, 1fr));
-            gap: 20px;
+            gap: 22px;
             width: 100%;
             max-width: 1140px;
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            position: relative;
         }
 
         .nominees-grid.two-items {
@@ -144,76 +139,71 @@
             justify-content: center;
         }
 
-        .nominees-grid.fade-out {
-            opacity: 0;
-            transform: scale(0.97);
-            pointer-events: none;
-        }
-
-        /* Pojedyncza karta nominacji */
+        /* Karta nominacji */
         .nominee-card {
             position: relative;
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+            filter: brightness(1) contrast(1);
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
             transition:
-                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.42s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
+                transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.6s ease,
+                box-shadow 0.6s ease;
             display: flex;
             flex-direction: column;
+            z-index: 1;
         }
 
         .nominee-card.contender {
             border-color: rgba(230, 190, 106, 0.22);
         }
 
+        /* Animacja przyciemniania + podbijania kontrastu przez 1.5s */
         .nominee-card.eliminated {
-            opacity: 0.14;
-            transform: scale(0.94);
-            filter: grayscale(100%) blur(0.6px);
-            background: var(--eliminated-bg);
+            opacity: 0.16;
+            filter: brightness(0.26) contrast(1.75) grayscale(75%);
+            transform: scale(0.95);
             border-color: rgba(255, 255, 255, 0.03);
             box-shadow: none;
         }
 
-        .nominee-card.eliminated::after {
-            content: "ODPADA";
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            padding: 4px 9px;
-            border-radius: 6px;
-            background: rgba(15, 18, 26, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #9aa3b2;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
+        /* Ostatnia ocalała opcja płynnie idąca na środek */
+        .nominee-card.moving-to-center {
+            z-index: 20;
+            border-color: var(--gold);
+            box-shadow: 0 0 42px rgba(230, 190, 106, 0.28), 0 24px 60px rgba(0, 0, 0, 0.75);
         }
 
-        /* Kontenery mediów o przemyślanych proporcjach (bez czarnych pasów) */
+        .nominee-card.fading-out-for-winner {
+            opacity: 0 !important;
+            filter: brightness(0.15) contrast(1.8) !important;
+            transform: scale(0.93) !important;
+            pointer-events: none;
+        }
+
+        /* Proporcje mediów: plakaty/gry pionowo, awatary/osoby kwadratowo */
         .media-box {
             width: 100%;
             position: relative;
             overflow: hidden;
-            background: #0d1017;
+            background: #0c0f17;
         }
 
-        /* Kategorie z plakatami / grami / filmami -> pionowy kadr */
         .ratio-poster .media-box {
             aspect-ratio: 3 / 4;
-            max-height: 290px;
+            max-height: 295px;
         }
 
-        /* Kategorie osobowe / awatary / hasła -> kwadratowy kadr 1:1 */
         .ratio-square .media-box {
             aspect-ratio: 1 / 1;
-            max-height: 250px;
+            max-height: 255px;
         }
 
         .media-box img,
@@ -255,11 +245,11 @@
             justify-content: center;
             padding: 16px;
             text-align: center;
-            background: linear-gradient(145deg, #171d2c 0%, #10141f 100%);
+            background: linear-gradient(145deg, #171d2c 0%, #0f131d 100%);
         }
 
         .placeholder-monogram {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 800;
             letter-spacing: 1px;
             color: var(--gold);
@@ -273,41 +263,25 @@
         }
 
         .card-footer-info {
-            padding: 12px 14px;
-            background: linear-gradient(180deg, rgba(20, 25, 38, 0.96) 0%, rgba(13, 17, 26, 0.99) 100%);
+            padding: 12px 15px;
+            background: linear-gradient(180deg, rgba(20, 25, 38, 0.96) 0%, rgba(12, 16, 25, 0.99) 100%);
             border-top: 1px solid rgba(255, 255, 255, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
         }
 
         .card-name {
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 700;
             color: var(--text-main);
             line-height: 1.25;
         }
 
         .card-sub {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             margin-top: 2px;
         }
 
-        .votes-pill {
-            flex-shrink: 0;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--gold);
-            background: rgba(230, 190, 106, 0.1);
-            border: 1px solid rgba(230, 190, 106, 0.25);
-            padding: 4px 8px;
-            border-radius: 999px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Widok zwycięzcy po przejściu */
+        /* Sekcja zwycięzcy (gdy została już tylko 1 opcja) */
         .winner-showcase {
             display: none;
             flex-direction: column;
@@ -315,88 +289,83 @@
             justify-content: center;
             width: 100%;
             opacity: 0;
-            transform: translateY(18px) scale(0.96);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(0.96);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .winner-showcase.visible {
             display: flex;
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: scale(1);
         }
 
         .winner-frame-outer {
             position: relative;
             padding: 10px;
             border-radius: 22px;
-            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, #8d6b28 100%);
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-deep) 100%);
             box-shadow:
-                0 0 60px rgba(230, 190, 106, 0.22),
-                0 28px 70px rgba(0, 0, 0, 0.78);
+                0 0 65px rgba(230, 190, 106, 0.24),
+                0 30px 75px rgba(0, 0, 0, 0.82);
         }
 
-        /* Złote wstążki na rogach ramki */
-        .ribbon {
+        /* Złote wstążki na ramce zwycięzcy */
+        .gold-ribbon-banner {
             position: absolute;
-            z-index: 6;
-            pointer-events: none;
-            background: linear-gradient(90deg, #b88b35 0%, var(--gold-bright) 50%, #a97d2b 100%);
-            color: #181205;
-            font-weight: 900;
-            font-size: 11px;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            padding: 6px 18px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-        }
-
-        .ribbon-top {
-            top: -13px;
+            top: -14px;
             left: 50%;
             transform: translateX(-50%);
+            z-index: 8;
+            padding: 7px 24px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: linear-gradient(90deg, #b68831 0%, var(--gold-bright) 50%, #a97b28 100%);
+            color: #171104;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
         }
 
-        .ribbon-left,
-        .ribbon-right {
-            top: 24px;
-            padding: 5px 14px;
+        .gold-ribbon-corner {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            padding: 5px 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #9d7222 0%, var(--gold) 50%, #9d7222 100%);
+            color: #151004;
             font-size: 10px;
-            letter-spacing: 1.6px;
-        }
-
-        .ribbon-left {
-            left: -8px;
-            border-radius: 4px 12px 12px 4px;
-            transform: rotate(-6deg);
-        }
-
-        .ribbon-right {
-            right: -8px;
-            border-radius: 12px 4px 4px 12px;
-            transform: rotate(6deg);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+            white-space: nowrap;
         }
 
         .winner-frame-inner {
             position: relative;
-            width: 340px;
-            max-width: 82vw;
+            width: 350px;
+            max-width: 84vw;
             border-radius: 14px;
             overflow: hidden;
-            background: #0d1018;
+            background: #0c0f17;
         }
 
         .winner-frame-inner.poster-winner {
             aspect-ratio: 3 / 4;
-            max-height: 56vh;
+            max-height: 58vh;
             width: auto;
-            min-width: 280px;
+            min-width: 285px;
         }
 
         .winner-frame-inner.square-winner {
             aspect-ratio: 1 / 1;
-            max-height: 54vh;
+            max-height: 56vh;
         }
 
         .winner-media-wrap {
@@ -423,118 +392,41 @@
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 36px 20px 18px;
+            padding: 44px 22px 24px;
             background: linear-gradient(
                 180deg,
-                rgba(6, 8, 13, 0) 0%,
-                rgba(6, 8, 13, 0.72) 38%,
-                rgba(5, 7, 11, 0.95) 100%
+                rgba(5, 7, 12, 0) 0%,
+                rgba(5, 7, 12, 0.74) 38%,
+                rgba(4, 6, 10, 0.96) 100%
             );
             text-align: center;
         }
 
-        .winner-badge-label {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 4px;
-        }
-
         .winner-name-display {
-            font-size: clamp(22px, 3vw, 32px);
+            font-size: clamp(23px, 3.2vw, 34px);
             font-weight: 800;
             color: #ffffff;
             line-height: 1.15;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-        }
-
-        .winner-votes-caption {
-            margin-top: 5px;
-            font-size: 12px;
-            color: var(--gold-bright);
-            opacity: 0.9;
-        }
-
-        /* Dolny pasek sterowania dla prowadzącego stream */
-        .stream-bar {
-            margin-top: 18px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: rgba(17, 21, 32, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .stream-hint {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .key-chip {
-            padding: 2px 7px;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-main);
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .stream-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .ctrl-btn,
-        .ctrl-select {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .ctrl-btn:hover,
-        .ctrl-select:hover {
-            background: rgba(230, 190, 106, 0.16);
-            border-color: var(--gold);
-        }
-
-        .ctrl-select option {
-            background: #111520;
-            color: #f3f5f8;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
         }
 
         @media (max-width: 900px) {
             .stage-shell {
-                padding: 16px;
+                padding: 18px;
             }
 
             .nominees-grid {
                 grid-template-columns: repeat(2, minmax(150px, 1fr));
-                gap: 12px;
+                gap: 14px;
             }
         }
     </style>
 </head>
 <body>
-    <div id="stage" class="stage-shell" onclick="handleStageClick(event)">
+    <div class="bg-backdrop"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <div id="stage" class="stage-shell" onclick="handleSpaceOrClick()">
         <header class="category-header">
             <div class="gala-eyebrow">
                 <span>SKIBIDI AWARDS</span>
@@ -549,38 +441,84 @@
 
             <section id="winner-showcase" class="winner-showcase" aria-live="polite">
                 <div class="winner-frame-outer">
-                    <div class="ribbon ribbon-top">ZWYCIĘZCA</div>
-                    <div class="ribbon ribbon-left">★</div>
-                    <div class="ribbon ribbon-right">★</div>
+                    <div class="gold-ribbon-banner">✦ ZWYCIĘZCA ✦</div>
+                    <div class="gold-ribbon-corner">★ LAUREAT ★</div>
 
                     <div id="winner-frame-inner" class="winner-frame-inner square-winner">
                         <div id="winner-media-wrap" class="winner-media-wrap"></div>
                         <div class="winner-scrim-bottom">
-                            <div class="winner-badge-label">LAUREAT KATEGORII</div>
                             <div id="winner-name-display" class="winner-name-display"></div>
-                            <div id="winner-votes-caption" class="winner-votes-caption"></div>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
-
-        <footer class="stream-bar" onclick="event.stopPropagation()">
-            <div class="stream-hint">
-                <span id="step-status">Kliknij dowolnie, aby wyeliminować opcję z najmniejszą liczbą głosów</span>
-                <span class="key-chip">Klik / Spacja / →</span>
-            </div>
-
-            <div class="stream-controls">
-                <select id="category-select" class="ctrl-select" onchange="jumpToCategory(this.value)"></select>
-                <button type="button" class="ctrl-btn" onclick="prevCategory()">◀ Poprzednia</button>
-                <button type="button" class="ctrl-btn" onclick="resetCurrentCategory()">↺ Reset karty</button>
-                <button type="button" class="ctrl-btn" onclick="nextCategory()">Następna ▶</button>
-            </div>
-        </footer>
     </div>
 
     <script>
+        /* ============================================================================
+           PROSTE ANIMOWANE TŁO Z PARTIKLAMI
+           ============================================================================ */
+        (function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                const count = Math.min(75, Math.max(32, Math.floor((width * height) / 26000)));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1.1 + Math.random() * 2.1,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -0.15 - Math.random() * 0.35,
+                    alpha: 0.15 + Math.random() * 0.45,
+                    phase: Math.random() * Math.PI * 2,
+                    gold: Math.random() > 0.45
+                }));
+            }
+
+            function step(time) {
+                ctx.clearRect(0, 0, width, height);
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -10) p.y = height + 10;
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    const twinkle = 0.65 + 0.35 * Math.sin(time * 0.0018 + p.phase);
+                    const a = p.alpha * twinkle;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold
+                        ? `rgba(230, 190, 106, ${a.toFixed(3)})`
+                        : `rgba(215, 226, 245, ${(a * 0.7).toFixed(3)})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            resize();
+            createParticles();
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+            requestAnimationFrame(step);
+        })();
+
         /* ============================================================================
            LISTA OSÓB DO HONORABLE MENTION
            ============================================================================ */
@@ -649,7 +587,7 @@
         };
 
         /* ============================================================================
-           KATEGORIE ZE SKIBIDI AWARDS (z dopasowanymi proporcjami: 'poster' lub 'square')
+           KATEGORIE ZE SKIBIDI AWARDS (z proporcjami 'poster' lub 'square')
            ============================================================================ */
         const categories = [
             {
@@ -887,36 +825,31 @@
         ];
 
         /* ============================================================================
-           PLACEHOLDER WYNIKÓW (losowa kolejność eliminacji + przykładowe głosy)
-           Gdy będziesz mieć prawdziwe wyniki, możesz tu ustawić dokładne `votes`
-           i `eliminationOrder` (od id nominacji odpadającej jako pierwsza).
+           PLACEHOLDER WYNIKÓW (kolejność odpadania od najmniejszej liczby głosów)
            ============================================================================ */
         const categoryResults = {};
 
         function buildPlaceholderResultsForCategory(cat) {
             const count = cat.nominees.length;
-            // Generujemy unikalne placeholderowe liczby głosów, żeby zawsze było jasne, kto ma najmniej
-            const baseVotes = Array.from({ length: count }, (_, i) => (i + 1) * 3 + Math.floor(Math.random() * 2));
-            // Tasujemy liczby głosów, a następnie sortujemy rosnąco, aby wyznaczyć kolejność odpadania
-            for (let i = baseVotes.length - 1; i > 0; i--) {
+            const scores = Array.from({ length: count }, (_, i) => (i + 1) * 3 + Math.floor(Math.random() * 2));
+            for (let i = scores.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [baseVotes[i], baseVotes[j]] = [baseVotes[j], baseVotes[i]];
+                [scores[i], scores[j]] = [scores[j], scores[i]];
             }
 
             const voteMap = {};
             cat.nominees.forEach((nom, idx) => {
-                voteMap[nom.id] = baseVotes[idx];
+                voteMap[nom.id] = scores[idx];
             });
 
-            // Od najmniejszej liczby głosów do największej (zostaje ostatnia = zwycięzca)
-            const sortedByVotes = [...cat.nominees]
+            const sortedAsc = [...cat.nominees]
                 .sort((a, b) => voteMap[a.id] - voteMap[b.id])
                 .map(n => n.id);
 
             return {
                 votes: voteMap,
-                eliminationOrder: sortedByVotes.slice(0, Math.max(0, count - 1)),
-                winnerId: sortedByVotes[sortedByVotes.length - 1]
+                eliminationOrder: sortedAsc.slice(0, Math.max(0, count - 1)),
+                winnerId: sortedAsc[sortedAsc.length - 1]
             };
         }
 
@@ -925,8 +858,9 @@
         });
 
         let currentCatIndex = 0;
-        let eliminatedCount = 0; // ile osób z `eliminationOrder` już odpadło
-        let winnerRevealed = false; // true po kliknięciu, gdy został już tylko 1 zawodnik
+        let eliminatedCount = 0;
+        let winnerRevealed = false;
+        let isAnimatingWinner = false;
 
         function isVideo(path) {
             const lower = String(path || '').toLowerCase();
@@ -935,7 +869,12 @@
 
         function resolveNomineeVisual(nom) {
             if (nom.media) {
-                return { type: isVideo(nom.media) ? 'video' : 'image', src: nom.media, exactExtOnly: Boolean(nom.exactExtOnly), extraFallbacks: nom.extraFallbacks || [] };
+                return {
+                    type: isVideo(nom.media) ? 'video' : 'image',
+                    src: nom.media,
+                    exactExtOnly: Boolean(nom.exactExtOnly),
+                    extraFallbacks: nom.extraFallbacks || []
+                };
             }
             if (nom.userKey && userAvatars[nom.userKey]) {
                 const av = userAvatars[nom.userKey];
@@ -952,9 +891,7 @@
             const safeName = String(nom.name || '').replace(/"/g, '&quot;');
 
             if (vis.type === 'video') {
-                return `
-                    <video src="${vis.src}" ${isWinnerView ? 'controls autoplay loop playsinline' : 'muted loop autoplay playsinline'} preload="metadata"></video>
-                `;
+                return `<video src="${vis.src}" ${isWinnerView ? 'autoplay loop playsinline' : 'muted loop autoplay playsinline'} preload="metadata"></video>`;
             }
 
             if (vis.type === 'split') {
@@ -1026,41 +963,25 @@
             }
         }
 
-        function populateCategorySelect() {
-            const select = document.getElementById('category-select');
-            if (!select) return;
-            select.innerHTML = categories.map((cat, idx) =>
-                `<option value="${idx}">${idx + 1}. ${cat.name}</option>`
-            ).join('');
-            select.value = String(currentCatIndex);
-        }
-
         function renderCategory() {
             const cat = categories[currentCatIndex];
             const res = categoryResults[cat.id];
-            const totalCats = categories.length;
 
-            document.getElementById('cat-counter').textContent = `${currentCatIndex + 1} / ${totalCats}`;
+            document.getElementById('cat-counter').textContent = `${currentCatIndex + 1} / ${categories.length}`;
             document.getElementById('cat-title').textContent = cat.name;
             document.getElementById('cat-subtitle').textContent = cat.description || '';
-
-            const select = document.getElementById('category-select');
-            if (select) select.value = String(currentCatIndex);
 
             const gridEl = document.getElementById('nominees-grid');
             const winnerEl = document.getElementById('winner-showcase');
             const stageEl = document.getElementById('stage');
-            const statusEl = document.getElementById('step-status');
 
             const eliminatedSet = new Set(res.eliminationOrder.slice(0, eliminatedCount));
-            const remainingCount = cat.nominees.length - eliminatedCount;
 
             if (winnerRevealed) {
                 const winnerNom = cat.nominees.find(n => n.id === res.winnerId) || cat.nominees[0];
-                const winnerVotes = res.votes[winnerNom.id] ?? 0;
 
-                gridEl.classList.add('fade-out');
-                stageEl.classList.add('no-click-advance');
+                gridEl.style.display = 'none';
+                stageEl.classList.add('locked');
 
                 const frameInner = document.getElementById('winner-frame-inner');
                 frameInner.className = `winner-frame-inner ${cat.aspect === 'poster' ? 'poster-winner' : 'square-winner'}`;
@@ -1070,122 +991,101 @@
                 mediaWrap.innerHTML = renderVisualHtml(winnerNom, true);
 
                 document.getElementById('winner-name-display').textContent = winnerNom.name;
-                document.getElementById('winner-votes-caption').textContent = `${winnerVotes} głosów (placeholder)`;
 
                 winnerEl.style.display = 'flex';
                 requestAnimationFrame(() => {
                     winnerEl.classList.add('visible');
                 });
-
-                statusEl.textContent = `Zwycięzca ujawniony — przejdź do następnej kategorii`;
                 return;
             }
 
-            // Widok kart w trakcie eliminacji
-            stageEl.classList.remove('no-click-advance');
+            stageEl.classList.remove('locked');
             winnerEl.classList.remove('visible');
             winnerEl.style.display = 'none';
-            gridEl.classList.remove('fade-out');
+            gridEl.style.display = 'grid';
             gridEl.className = `nominees-grid ratio-${cat.aspect} ${cat.nominees.length === 2 ? 'two-items' : ''}`;
 
             gridEl.innerHTML = cat.nominees.map((nom) => {
                 const isElim = eliminatedSet.has(nom.id);
-                const votes = res.votes[nom.id] ?? 0;
                 const mediaClass = `media-box ${cat.aspect === 'square' ? 'avatar-img' : ''}`;
 
                 return `
-                    <article class="nominee-card ${isElim ? 'eliminated' : 'contender'}">
+                    <article class="nominee-card ${isElim ? 'eliminated' : 'contender'}" data-nom-id="${nom.id}">
                         <div class="${mediaClass}">
                             ${renderVisualHtml(nom, false)}
                         </div>
                         <div class="card-footer-info">
-                            <div>
-                                <div class="card-name">${nom.name}</div>
-                                ${nom.sub ? `<div class="card-sub">${nom.sub}</div>` : ''}
-                            </div>
-                            <span class="votes-pill">${votes} pkt</span>
+                            <div class="card-name">${nom.name}</div>
+                            ${nom.sub ? `<div class="card-sub">${nom.sub}</div>` : ''}
                         </div>
                     </article>
                 `;
             }).join('');
-
-            if (remainingCount > 1) {
-                statusEl.textContent = `Pozostało ${remainingCount} — kliknij, aby odpadła opcja z najmniejszą liczbą głosów`;
-            } else {
-                statusEl.textContent = `Został ostatni kandydat — kliknij, aby odsłonić zwycięzcę`;
-            }
         }
 
-        function advanceStep() {
+        function animateWinnerToCenter() {
+            if (isAnimatingWinner) return;
+            isAnimatingWinner = true;
+
             const cat = categories[currentCatIndex];
             const res = categoryResults[cat.id];
+            const winnerId = res.winnerId;
 
-            if (winnerRevealed) {
-                return;
+            const gridEl = document.getElementById('nominees-grid');
+            const arenaRect = document.querySelector('.arena').getBoundingClientRect();
+            const cards = Array.from(gridEl.querySelectorAll('.nominee-card'));
+            const winnerCard = gridEl.querySelector(`.nominee-card[data-nom-id="${winnerId}"]`);
+
+            cards.forEach((card) => {
+                if (card !== winnerCard) {
+                    card.classList.add('fading-out-for-winner');
+                }
+            });
+
+            if (winnerCard) {
+                const rect = winnerCard.getBoundingClientRect();
+                const targetCenterX = arenaRect.left + arenaRect.width / 2;
+                const targetCenterY = arenaRect.top + arenaRect.height / 2;
+                const currentCenterX = rect.left + rect.width / 2;
+                const currentCenterY = rect.top + rect.height / 2;
+
+                const dx = targetCenterX - currentCenterX;
+                const dy = targetCenterY - currentCenterY;
+
+                winnerCard.classList.add('moving-to-center');
+                requestAnimationFrame(() => {
+                    winnerCard.style.transform = `translate(${dx}px, ${dy}px) scale(1.12)`;
+                });
             }
+
+            setTimeout(() => {
+                winnerRevealed = true;
+                isAnimatingWinner = false;
+                renderCategory();
+            }, 1500);
+        }
+
+        function handleSpaceOrClick() {
+            if (isAnimatingWinner || winnerRevealed) return;
+
+            const cat = categories[currentCatIndex];
+            const res = categoryResults[cat.id];
 
             if (eliminatedCount < res.eliminationOrder.length) {
                 eliminatedCount++;
                 renderCategory();
             } else {
-                winnerRevealed = true;
-                renderCategory();
-            }
-        }
-
-        function handleStageClick(event) {
-            if (event.target.closest('button, select, video')) return;
-            advanceStep();
-        }
-
-        function resetCurrentCategory() {
-            eliminatedCount = 0;
-            winnerRevealed = false;
-            renderCategory();
-        }
-
-        function jumpToCategory(indexStr) {
-            const idx = parseInt(indexStr, 10);
-            if (!isNaN(idx) && idx >= 0 && idx < categories.length) {
-                currentCatIndex = idx;
-                eliminatedCount = 0;
-                winnerRevealed = false;
-                renderCategory();
-            }
-        }
-
-        function nextCategory() {
-            if (currentCatIndex < categories.length - 1) {
-                currentCatIndex++;
-                eliminatedCount = 0;
-                winnerRevealed = false;
-                renderCategory();
-            }
-        }
-
-        function prevCategory() {
-            if (currentCatIndex > 0) {
-                currentCatIndex--;
-                eliminatedCount = 0;
-                winnerRevealed = false;
-                renderCategory();
+                animateWinnerToCenter();
             }
         }
 
         document.addEventListener('keydown', (e) => {
-            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-            if (e.key === ' ' || e.key === 'ArrowRight') {
+            if (e.code === 'Space' || e.key === ' ') {
                 e.preventDefault();
-                advanceStep();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevCategory();
-            } else if (e.key.toLowerCase() === 'r') {
-                resetCurrentCategory();
+                handleSpaceOrClick();
             }
         });
 
-        populateCategorySelect();
         renderCategory();
     </script>
 </body>
